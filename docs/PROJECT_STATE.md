@@ -5,10 +5,11 @@
 | **Project**       | GAME OF ARIAVIS (`swapnil-portfolio`)                                                                     |
 | **Owner**         | Swapnil Arya (`Aria-vis`)                                                                                 |
 | **Repository**    | `https://github.com/Aria-vis/swapnil-portfolio` (Visibility: `private`, planned to become `public` later) |
+| **Live URL**      | `https://swapnil-portfolio-psi.vercel.app` (Vercel Hobby, free tier)                                      |
 | **Local Path**    | `C:\Users\Swapnil\OneDrive\Desktop\Programming\swapnil_portfolio` (see `D-21` in `docs/DECISIONS.md`)     |
-| **Current Phase** | Phase 1 — Architecture and Foundation (In progress)                                                       |
+| **Current Phase** | Phase 1 — Complete; ready to begin Phase 2 — Creative Foundation                                          |
 | **Gate 0 Status** | Gate 0 passed: 2026-12-20, approval quote: "yes proceed"                                                  |
-| **Last Updated**  | 2026-12-20                                                                                                |
+| **Last Updated**  | 2026-12-21                                                                                                |
 
 ## Environment Verified
 
@@ -44,4 +45,4 @@
 
 ## Next Action
 
-Verify early Vercel Hobby deployment (`swapnil-portfolio`), confirm CI is green on `main`, record the `*.vercel.app` URL here, then start **Phase 2: Creative Foundation**.
+Begin **Phase 2: Creative Foundation** (self-hosted fonts, custom 24px engraved icon set, hand-built vector Sigil of Ariavis in 4 SVG forms, paper texture, shared UI components, dev style-guide route, and skinned Classic View shell).
