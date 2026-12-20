@@ -62,7 +62,10 @@
         "x": -340,
         "z": -640
       },
-      "preferredArchetypes": ["observatory", "watchtower"]
+      "preferredArchetypes": [
+        "observatory",
+        "watchtower"
+      ]
     },
     {
       "id": "ah-02",
@@ -71,7 +74,10 @@
         "x": -80,
         "z": -760
       },
-      "preferredArchetypes": ["watchtower", "ruined-abbey"]
+      "preferredArchetypes": [
+        "watchtower",
+        "ruined-abbey"
+      ]
     },
     {
       "id": "ah-03",
@@ -80,7 +86,10 @@
         "x": 240,
         "z": -680
       },
-      "preferredArchetypes": ["observatory", "ruined-abbey"]
+      "preferredArchetypes": [
+        "observatory",
+        "ruined-abbey"
+      ]
     },
     {
       "id": "ah-04",
@@ -89,7 +98,10 @@
         "x": 520,
         "z": -560
       },
-      "preferredArchetypes": ["watchtower", "observatory"]
+      "preferredArchetypes": [
+        "watchtower",
+        "observatory"
+      ]
     },
     {
       "id": "sc-01",
@@ -98,7 +110,10 @@
         "x": -420,
         "z": 720
       },
-      "preferredArchetypes": ["lighthouse-harbour", "shipyard"]
+      "preferredArchetypes": [
+        "lighthouse-harbour",
+        "shipyard"
+      ]
     },
     {
       "id": "sc-02",
@@ -107,7 +122,10 @@
         "x": -160,
         "z": 780
       },
-      "preferredArchetypes": ["shipyard", "lighthouse-harbour"]
+      "preferredArchetypes": [
+        "shipyard",
+        "lighthouse-harbour"
+      ]
     },
     {
       "id": "sc-03",
@@ -116,7 +134,10 @@
         "x": 110,
         "z": 740
       },
-      "preferredArchetypes": ["lighthouse-harbour", "bridge-fortress"]
+      "preferredArchetypes": [
+        "lighthouse-harbour",
+        "bridge-fortress"
+      ]
     },
     {
       "id": "sc-04",
@@ -125,7 +146,10 @@
         "x": -660,
         "z": 660
       },
-      "preferredArchetypes": ["shipyard", "watchtower"]
+      "preferredArchetypes": [
+        "shipyard",
+        "watchtower"
+      ]
     },
     {
       "id": "iw-01",
@@ -134,7 +158,10 @@
         "x": -720,
         "z": -260
       },
-      "preferredArchetypes": ["forge", "bridge-fortress"]
+      "preferredArchetypes": [
+        "forge",
+        "bridge-fortress"
+      ]
     },
     {
       "id": "iw-02",
@@ -143,7 +170,10 @@
         "x": -840,
         "z": -40
       },
-      "preferredArchetypes": ["waterwheel-mill", "forge"]
+      "preferredArchetypes": [
+        "waterwheel-mill",
+        "forge"
+      ]
     },
     {
       "id": "iw-03",
@@ -152,7 +182,10 @@
         "x": -460,
         "z": -120
       },
-      "preferredArchetypes": ["bridge-fortress", "watchtower"]
+      "preferredArchetypes": [
+        "bridge-fortress",
+        "watchtower"
+      ]
     },
     {
       "id": "iw-04",
@@ -161,7 +194,10 @@
         "x": -760,
         "z": 360
       },
-      "preferredArchetypes": ["waterwheel-mill", "ruined-abbey"]
+      "preferredArchetypes": [
+        "waterwheel-mill",
+        "ruined-abbey"
+      ]
     },
     {
       "id": "gp-01",
@@ -170,7 +206,10 @@
         "x": 420,
         "z": -180
       },
-      "preferredArchetypes": ["walled-hamlet", "windmill-grange"]
+      "preferredArchetypes": [
+        "walled-hamlet",
+        "windmill-grange"
+      ]
     },
     {
       "id": "gp-02",
@@ -179,7 +218,10 @@
         "x": 760,
         "z": -120
       },
-      "preferredArchetypes": ["windmill-grange", "walled-hamlet"]
+      "preferredArchetypes": [
+        "windmill-grange",
+        "walled-hamlet"
+      ]
     },
     {
       "id": "gp-03",
@@ -188,7 +230,10 @@
         "x": 840,
         "z": 220
       },
-      "preferredArchetypes": ["walled-hamlet", "bridge-fortress"]
+      "preferredArchetypes": [
+        "walled-hamlet",
+        "bridge-fortress"
+      ]
     },
     {
       "id": "gp-04",
@@ -197,7 +242,10 @@
         "x": 420,
         "z": 180
       },
-      "preferredArchetypes": ["windmill-grange", "observatory"]
+      "preferredArchetypes": [
+        "windmill-grange",
+        "observatory"
+      ]
     },
     {
       "id": "tr-01",
@@ -206,7 +254,10 @@
         "x": 340,
         "z": 540
       },
-      "preferredArchetypes": ["forge", "observatory"]
+      "preferredArchetypes": [
+        "forge",
+        "observatory"
+      ]
     },
     {
       "id": "tr-02",
@@ -215,7 +266,10 @@
         "x": 560,
         "z": 440
       },
-      "preferredArchetypes": ["observatory", "waterwheel-mill"]
+      "preferredArchetypes": [
+        "observatory",
+        "waterwheel-mill"
+      ]
     },
     {
       "id": "tr-03",
@@ -224,7 +278,10 @@
         "x": 760,
         "z": 580
       },
-      "preferredArchetypes": ["forge", "bridge-fortress"]
+      "preferredArchetypes": [
+        "forge",
+        "bridge-fortress"
+      ]
     },
     {
       "id": "tr-04",
@@ -233,7 +290,10 @@
         "x": 480,
         "z": 720
       },
-      "preferredArchetypes": ["windmill-grange", "forge"]
+      "preferredArchetypes": [
+        "windmill-grange",
+        "forge"
+      ]
     }
   ],
   "placement": {
