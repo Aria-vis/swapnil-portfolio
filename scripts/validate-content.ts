@@ -14,6 +14,8 @@ function parseArgs(argv: string[]) {
         args.set(token, next);
         i++;
       }
+    } else if (!token.startsWith('-') && !args.has('--dir')) {
+      args.set('--dir', token);
     }
   }
   return args;
