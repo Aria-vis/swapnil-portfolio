@@ -1,0 +1,30 @@
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-6) 0;
+  color: var(--c-gold);
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--c-border-gold);
+}
+
+.diamond {
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--c-gold);
+  background-color: var(--c-basalt);
+  transform: rotate(45deg);
+}
+
+.onParchment .line {
+  background-color: rgb(140 90 43 / 40%);
+}
+
+.onParchment .diamond {
+  border-color: var(--c-bronze);
+  background-color: var(--c-parchment);
+}

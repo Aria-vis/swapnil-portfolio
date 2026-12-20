@@ -1,0 +1,103 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--target-min);
+  min-width: var(--target-min);
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-standard),
+    border-color var(--dur-micro) var(--ease-standard),
+    color var(--dur-micro) var(--ease-standard),
+    transform var(--dur-micro) var(--ease-standard);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.primary {
+  background-color: var(--c-gold);
+  color: var(--c-ink);
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px),
+    0 6px
+  );
+}
+
+.primary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--c-amber);
+  color: var(--c-ink);
+}
+
+.secondary {
+  background-color: transparent;
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+}
+
+.secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: rgb(201 162 75 / 12%);
+  border-color: var(--c-amber);
+  color: var(--c-amber);
+}
+
+.tertiary {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--c-gold);
+  padding-inline: var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.tertiary:hover:not(:disabled):not([aria-disabled='true']) {
+  color: var(--c-amber);
+}
+
+.ghost {
+  background-color: rgb(26 22 19 / 70%);
+  border-color: var(--c-iron);
+  color: var(--c-bone);
+}
+
+.ghost:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: var(--c-slate-ash);
+  border-color: var(--c-gold);
+  color: var(--c-gold);
+}
+
+.iconOnly {
+  padding: 10px;
+}
+
+.onParchment.secondary {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.onParchment.secondary:hover:not(:disabled):not([aria-disabled='true']) {
+  background-color: rgb(42 33 24 / 10%);
+}
+
+.onParchment.tertiary {
+  color: var(--c-ink);
+}
