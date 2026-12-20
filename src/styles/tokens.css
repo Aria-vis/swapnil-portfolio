@@ -1,0 +1,84 @@
+:root {
+  /* Palette (Blueprint Section 5.1) */
+  --c-obsidian: #0b0a09;
+  --c-basalt: #1a1613;
+  --c-slate-ash: #2a2622;
+  --c-iron: #4a443d;
+  --c-ash: #8f877b;
+  --c-bone: #ede6d6;
+  --c-gold: #c9a24b;
+  --c-amber: #e8b04a;
+  --c-bronze: #8c5a2b;
+  --c-parchment: #e6d9b8;
+  --c-vellum: #f2e9d0;
+  --c-ink: #2a2118;
+  --c-crimson: #8e1b1f;
+  --c-verdigris: #2f6f66;
+  --c-moss: #5e7a3a;
+  --c-ember: #c8442b;
+
+  /* Semantic tokens */
+  --c-bg-page: var(--c-obsidian);
+  --c-bg-panel: var(--c-basalt);
+  --c-bg-elevated: var(--c-slate-ash);
+  --c-bg-reading: var(--c-parchment);
+  --c-text-primary: var(--c-bone);
+  --c-text-muted: var(--c-ash);
+  --c-text-on-parchment: var(--c-ink);
+  --c-text-on-gold: var(--c-ink);
+  --c-border-subtle: var(--c-iron);
+  --c-border-gold: rgb(201 162 75 / 40%);
+  --c-scrim-drawer: rgb(11 10 9 / 72%);
+  --c-scrim-hero: rgb(11 10 9 / 55%);
+  --c-focus-ring: var(--c-amber);
+
+  /* Typography (Blueprint Section 5.2) */
+  --font-display: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Serif 4', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --font-accent: 'IM Fell English', Georgia, serif;
+
+  --text-display-xl: clamp(3rem, 6vw, 5.5rem);
+  --text-h1: clamp(2rem, 3.5vw, 3rem);
+  --text-h2: 1.75rem;
+  --text-h3: 1.25rem;
+  --text-body: 1.0625rem;
+  --text-longform: 1.1875rem;
+  --text-small: 0.875rem;
+  --text-mono: 0.9375rem;
+
+  /* Motion (Blueprint Section 5.7) */
+  --dur-micro: 120ms;
+  --dur-ui: 240ms;
+  --dur-panel: 320ms;
+  --dur-scene: 1800ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-cinematic: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Spacing scale (Blueprint Section 5.8) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* Layout constraints */
+  --measure-reading: 68ch;
+  --width-dossier: 1120px;
+  --width-drawer: clamp(520px, 42vw, 720px);
+  --wayfinder-height: 64px;
+  --chamfer-size: 8px;
+  --target-min: 44px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-panel: 200ms;
+    --dur-scene: 200ms;
+  }
+}

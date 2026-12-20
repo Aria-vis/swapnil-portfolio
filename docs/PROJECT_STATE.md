@@ -1,14 +1,14 @@
 # Project State — GAME OF ARIAVIS
 
-| Field | Value |
-|---|---|
-| **Project** | GAME OF ARIAVIS (`swapnil-portfolio`) |
-| **Owner** | Swapnil Arya (`Aria-vis`) |
-| **Repository** | `https://github.com/Aria-vis/swapnil-portfolio` (Visibility: `private`, planned to become `public` later) |
-| **Local Path** | `C:\Users\Swapnil\OneDrive\Desktop\Programming\swapnil_portfolio` (see `D-21` in `docs/DECISIONS.md`) |
-| **Current Phase** | Phase 1 — Architecture and Foundation (In progress) |
-| **Gate 0 Status** | Gate 0 passed: 2026-12-20, approval quote: "yes proceed" |
-| **Last Updated** | 2026-12-20 |
+| Field             | Value                                                                                                     |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| **Project**       | GAME OF ARIAVIS (`swapnil-portfolio`)                                                                     |
+| **Owner**         | Swapnil Arya (`Aria-vis`)                                                                                 |
+| **Repository**    | `https://github.com/Aria-vis/swapnil-portfolio` (Visibility: `private`, planned to become `public` later) |
+| **Local Path**    | `C:\Users\Swapnil\OneDrive\Desktop\Programming\swapnil_portfolio` (see `D-21` in `docs/DECISIONS.md`)     |
+| **Current Phase** | Phase 1 — Architecture and Foundation (In progress)                                                       |
+| **Gate 0 Status** | Gate 0 passed: 2026-12-20, approval quote: "yes proceed"                                                  |
+| **Last Updated**  | 2026-12-20                                                                                                |
 
 ## Environment Verified
 
@@ -27,6 +27,9 @@
   - Verified `origin` remote, `main` tracking `origin/main`, and remote connectivity (`git ls-remote origin`).
   - Added repository hygiene and documentation files (`.gitignore` updated for `.vercel`, `.gitattributes`, `.editorconfig`, `README.md`, and `docs/*`) and pushed to `main`.
   - Verified zero website code (`package.json`, `src/`, `node_modules/`) exists in Phase 0.
+- **Phase 1 — Unit 1a (Foundation scaffold):**
+  - Initialized Vite + React 19 + TypeScript (strict, path aliases `@/*`), ESLint, Prettier, Vitest, and `size-limit` budgets (`docs/DECISIONS.md` `D-23`, `docs/ARCHITECTURE.md`).
+  - Added design tokens (`src/styles/tokens.css`, `src/core/tokens.ts`), centralized config (`src/core/config.ts`), safe storage helper (`src/core/storage.ts`), all 5 Zustand stores (`src/core/stores/`), `RouteToWorld` (`src/core/routeToWorld.ts`), error boundary, and Classic Layout route stubs covering every Section 7.3 route.
 
 ## Open Questions & Upcoming Notes
 
@@ -36,4 +39,4 @@
 
 ## Next Action
 
-Execute **Phase 1 — Unit 1a** (project scaffold, tooling, design tokens, stores, route stubs) on branch `phase-1-foundation`.
+Execute **Phase 1 — Unit 1b** (Zod schemas, `content/` structure, content gates in `scripts/validate-content.ts`, compiler in `scripts/build-content.ts`, development fixtures, and positive/negative fixture tests).

@@ -1,0 +1,31 @@
+regions:
+  - id: aurelian-highlands
+    name: Aurelian Highlands
+    theme: AI and Machine Learning
+    direction: north
+    terrainStyle: alpine-peaks
+    colour: '#C9A24B'
+  - id: saltglass-coast
+    name: Saltglass Coast
+    theme: Data Science
+    direction: south
+    terrainStyle: tidal-coast
+    colour: '#2F6F66'
+  - id: ironwood
+    name: Ironwood
+    theme: Backend and Systems
+    direction: west
+    terrainStyle: dark-forest
+    colour: '#8C5A2B'
+  - id: gilt-plains
+    name: Gilt Plains
+    theme: Frontend and Full-Stack Products
+    direction: east
+    terrainStyle: golden-plains
+    colour: '#E8B04A'
+  - id: tinkers-reach
+    name: "Tinker's Reach"
+    theme: Developer Tools and Algorithms
+    direction: south-east
+    terrainStyle: quarry-hills
+    colour: '#8E1B1F'

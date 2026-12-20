@@ -8,6 +8,7 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 ---
 
 ### D-20 — Keep personal Gmail in global Git author config
+
 - **Date:** 2026-12-20
 - **Context:** Blueprint Section 21.3 Step 2 recommends switching `git config --global user.email` to a GitHub noreply email before the first commit so a personal address does not appear in public commit history.
 - **Options considered:** (1) Configure GitHub noreply email and enable GitHub email-privacy blocks; (2) Keep the existing global `user.email` (`swapnilarya123456789@gmail.com`).
@@ -16,6 +17,7 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 - **Approved by:** Swapnil Arya (2026-12-20)
 
 ### D-21 — Keep local repository inside OneDrive workspace folder
+
 - **Date:** 2026-12-20
 - **Context:** Blueprint Section 21.3 Step 5 advises cloning into a plain local directory such as `C:\dev\swapnil-portfolio` outside OneDrive because OneDrive syncing can slow `node_modules` and lock files. The owner already opened `C:\Users\Swapnil\OneDrive\Desktop\Programming\swapnil_portfolio` and explicitly directed using it.
 - **Options considered:** (1) Clone to `C:\dev\swapnil-portfolio`; (2) Clone directly into `C:\Users\Swapnil\OneDrive\Desktop\Programming\swapnil_portfolio`.
@@ -24,9 +26,19 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 - **Approved by:** Swapnil Arya (2026-12-20)
 
 ### D-22 — Start repository as Private, make Public later
+
 - **Date:** 2026-12-20
 - **Context:** Blueprint Section 3.3 and Section 21.3 Step 0 recommend a public repository so recruiters can inspect the code and GitHub Actions minutes remain unmetered.
 - **Options considered:** (1) Public from day one; (2) Private during early development and switched to Public later.
 - **Decision:** Initialize `Aria-vis/swapnil-portfolio` as **Private**, with plans to switch it to **Public** later.
 - **Consequences:** GitHub Actions CI runs in Phases 1–7 count toward the free-tier monthly private-repository minutes quota until the repository is made public. Keep CI workflows lean while private.
 - **Approved by:** Swapnil Arya (2026-12-20)
+
+### D-23 — Phase 1 package selection and verified versions
+
+- **Date:** 2026-12-20
+- **Context:** Blueprint Section 18.2 requires checking current stable package compatibility before installing and pinning/recording exact versions in `docs/DECISIONS.md`. On this machine Node.js is `v22.17.0`, and future Phase 3/4 3D packages (`@react-three/fiber@9.8.2`, `@react-three/drei@10.7.9`) require React `>=19 <19.4`.
+- **Options considered:** (1) Latest bleeding-edge majors (`react-router@8.5.5` requiring Node `>=22.22.0`, `typescript@7.1.2` incompatible with `typescript-eslint@8.76.0`); (2) Latest mutually compatible stable versions for Node `22.17.0`, React `19.3.x`, and ESLint `10.x`.
+- **Decision:** Adopt `react@19.3.1`, `react-dom@19.3.1`, `react-router@7.18.8` (single `'react-router'` entry import), `zustand@5.1.0`, `zod@4.6.7`, `vite@8.4.4`, `@vitejs/plugin-react@6.3.1`, `typescript@6.0.3` (strict), `@types/react@19.3.4`, `@types/react-dom@19.3.0`, `@types/node@22.20.8`, `eslint@10.17.0`, `@eslint/js@10.0.1`, `globals@17.15.0`, `typescript-eslint@8.76.0`, `eslint-plugin-react-hooks@7.1.1`, `eslint-plugin-react-refresh@0.5.8`, `prettier@3.10.3`, `vitest@5.1.2`, `jsdom@31.3.0`, `@testing-library/react@16.3.3`, `@testing-library/dom@10.4.2`, `@testing-library/jest-dom@8.0.0`, `yaml@2.9.1`, `gray-matter@4.0.3`, `tsx@4.23.16`, `size-limit@14.3.0`, `@size-limit/file@14.3.0` (exact versions committed in `package-lock.json`).
+- **Consequences:** Full compatibility with React 19 + R3F v9 (`<19.4`) and ESLint 10 + `typescript-eslint` (`<6.1.0`). Note `jsdom@31.3.0` and `size-limit@14.3.0` emit `EBADENGINE` warnings on Node `22.17.0` (`>=22.19`/`22.22.2` requested) but execute cleanly; CI runs on latest Node 22.
+- **Approved by:** Gemini (Section 28.7 library selection within recommended stack)

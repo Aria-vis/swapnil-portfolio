@@ -1,0 +1,85 @@
+slots:
+  - id: ah-01
+    region: aurelian-highlands
+    position: { x: -340, z: -640 }
+    preferredArchetypes: [observatory, watchtower]
+  - id: ah-02
+    region: aurelian-highlands
+    position: { x: -80, z: -760 }
+    preferredArchetypes: [watchtower, ruined-abbey]
+  - id: ah-03
+    region: aurelian-highlands
+    position: { x: 240, z: -680 }
+    preferredArchetypes: [observatory, ruined-abbey]
+  - id: ah-04
+    region: aurelian-highlands
+    position: { x: 520, z: -560 }
+    preferredArchetypes: [watchtower, observatory]
+
+  - id: sc-01
+    region: saltglass-coast
+    position: { x: -420, z: 720 }
+    preferredArchetypes: [lighthouse-harbour, shipyard]
+  - id: sc-02
+    region: saltglass-coast
+    position: { x: -160, z: 780 }
+    preferredArchetypes: [shipyard, lighthouse-harbour]
+  - id: sc-03
+    region: saltglass-coast
+    position: { x: 110, z: 740 }
+    preferredArchetypes: [lighthouse-harbour, bridge-fortress]
+  - id: sc-04
+    region: saltglass-coast
+    position: { x: -660, z: 660 }
+    preferredArchetypes: [shipyard, watchtower]
+
+  - id: iw-01
+    region: ironwood
+    position: { x: -720, z: -260 }
+    preferredArchetypes: [forge, bridge-fortress]
+  - id: iw-02
+    region: ironwood
+    position: { x: -840, z: -40 }
+    preferredArchetypes: [waterwheel-mill, forge]
+  - id: iw-03
+    region: ironwood
+    position: { x: -460, z: -120 }
+    preferredArchetypes: [bridge-fortress, watchtower]
+  - id: iw-04
+    region: ironwood
+    position: { x: -760, z: 360 }
+    preferredArchetypes: [waterwheel-mill, ruined-abbey]
+
+  - id: gp-01
+    region: gilt-plains
+    position: { x: 420, z: -180 }
+    preferredArchetypes: [walled-hamlet, windmill-grange]
+  - id: gp-02
+    region: gilt-plains
+    position: { x: 760, z: -120 }
+    preferredArchetypes: [windmill-grange, walled-hamlet]
+  - id: gp-03
+    region: gilt-plains
+    position: { x: 840, z: 220 }
+    preferredArchetypes: [walled-hamlet, bridge-fortress]
+  - id: gp-04
+    region: gilt-plains
+    position: { x: 420, z: 180 }
+    preferredArchetypes: [windmill-grange, observatory]
+
+  - id: tr-01
+    region: tinkers-reach
+    position: { x: 340, z: 540 }
+    preferredArchetypes: [forge, observatory]
+  - id: tr-02
+    region: tinkers-reach
+    position: { x: 560, z: 440 }
+    preferredArchetypes: [observatory, waterwheel-mill]
+  - id: tr-03
+    region: tinkers-reach
+    position: { x: 760, z: 580 }
+    preferredArchetypes: [forge, bridge-fortress]
+  - id: tr-04
+    region: tinkers-reach
+    position: { x: 480, z: 720 }
+    preferredArchetypes: [windmill-grange, forge]

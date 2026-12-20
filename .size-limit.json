@@ -1,0 +1,20 @@
+[
+  {
+    "name": "App shell JS (main chunk, gzip)",
+    "path": "dist/assets/index-*.js",
+    "gzip": true,
+    "limit": "120 kB"
+  },
+  {
+    "name": "App shell CSS (gzip)",
+    "path": "dist/assets/index-*.css",
+    "gzip": true,
+    "limit": "50 kB"
+  },
+  {
+    "name": "Any single JS chunk (gzip)",
+    "path": "dist/assets/*.js",
+    "gzip": true,
+    "limit": "500 kB"
+  }
+]

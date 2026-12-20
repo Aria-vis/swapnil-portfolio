@@ -1,0 +1,7 @@
+dist
+node_modules
+coverage
+.vercel
+playwright-report
+test-results
+docs/GAME_OF_ARIAVIS_MASTER_BLUEPRINT.md
