@@ -35,7 +35,7 @@ export function Drawer({
         }
       }}
     >
-      <aside
+      <div
         ref={containerRef}
         role="dialog"
         aria-modal="true"
@@ -59,7 +59,7 @@ export function Drawer({
           />
         </div>
         <div className={styles.body}>{children}</div>
-      </aside>
+      </div>
     </div>
   );
 }

@@ -1,48 +1,19 @@
-# Project State — GAME OF ARIAVIS
+# Project State
 
-| Field             | Value                                                                                                     |
-| ----------------- | --------------------------------------------------------------------------------------------------------- |
-| **Project**       | GAME OF ARIAVIS (`swapnil-portfolio`)                                                                     |
-| **Owner**         | Swapnil Arya (`Aria-vis`)                                                                                 |
-| **Repository**    | `https://github.com/Aria-vis/swapnil-portfolio` (Visibility: `private`, planned to become `public` later) |
-| **Live URL**      | `https://swapnil-portfolio-psi.vercel.app` (Vercel Hobby, free tier)                                      |
-| **Local Path**    | `C:\Users\Swapnil\OneDrive\Desktop\Programming\swapnil_portfolio` (see `D-21` in `docs/DECISIONS.md`)     |
-| **Current Phase** | Phase 1 — Complete; ready to begin Phase 2 — Creative Foundation                                          |
-| **Gate 0 Status** | Gate 0 passed: 2026-12-20, approval quote: "yes proceed"                                                  |
-| **Last Updated**  | 2026-12-21                                                                                                |
+- **Active Phase:** Phase 2 — Creative Foundation (**awaiting owner Creative Checkpoint approval**)
+- **Active Branch:** `phase-2-creative` (branched off `main`)
+- **Live Production URL (Phase 1 baseline):** `https://swapnil-portfolio-psi.vercel.app`
 
-## Environment Verified
+## Completed Milestones
 
-- **OS / Editor:** Windows, VS Code (with ESLint, Prettier, and Markdown Preview Mermaid Support extensions installed)
-- **Git:** `git version 2.55.0.windows.3`
-- **Node.js / npm:** `v22.17.0` / `10.9.2`
-- **Git Config:** `user.name=Swapnil Arya`, `user.email=swapnilarya123456789@gmail.com` (`D-20`), `init.defaultBranch=main`, `core.autocrlf=true`
-
-## Completed Work
-
-- **Phase 0 (Steps 0–8):**
-  - Collected preflight answers (`Aria-vis`, tool versions, `private` initial visibility).
-  - Verified Git, Node.js, npm, and VS Code extensions.
-  - Updated global Git author name, default branch (`main`), and `core.autocrlf`.
-  - Created remote repository `Aria-vis/swapnil-portfolio` on GitHub and cloned into local workspace.
-  - Verified `origin` remote, `main` tracking `origin/main`, and remote connectivity (`git ls-remote origin`).
-  - Added repository hygiene and documentation files (`.gitignore` updated for `.vercel`, `.gitattributes`, `.editorconfig`, `README.md`, and `docs/*`) and pushed to `main`.
-  - Verified zero website code (`package.json`, `src/`, `node_modules/`) exists in Phase 0.
-- **Phase 1 — Unit 1a (Foundation scaffold):**
-  - Initialized Vite + React 19 + TypeScript (strict, path aliases `@/*`), ESLint, Prettier, Vitest, and `size-limit` budgets (`docs/DECISIONS.md` `D-23`, `docs/ARCHITECTURE.md`).
-  - Added design tokens (`src/styles/tokens.css`, `src/core/tokens.ts`), centralized config (`src/core/config.ts`), safe storage helper (`src/core/storage.ts`), all 5 Zustand stores (`src/core/stores/`), `RouteToWorld` (`src/core/routeToWorld.ts`), error boundary, and Classic Layout route stubs covering every Section 7.3 route.
-- **Phase 1 — Unit 1b (Content pipeline & gates):**
-  - Added Zod schemas (`src/content/schemas.ts`), deterministic slot & clustering resolver (`src/content/slots.ts`), Markdown H2 splitter (`src/content/markdown.ts`), and Section 19.8 build-time validator (`scripts/lib/validateContent.ts`).
-  - Added CLI scripts `scripts/validate-content.ts`, `scripts/build-content.ts`, and `scripts/check-links.ts`, initial `content/site.yaml`, `content/world/` (`regions.yaml`, `slots.yaml`), development fixtures (`content/__fixtures__/`), and positive/negative content-gate unit tests.
-- **Phase 1 — Unit 1c (CI & Vercel config):**
-  - Added GitHub Actions CI workflow (`.github/workflows/ci.yml`), themed real-404 page (`public/404.html`), and `vercel.json` (explicit known route rewrites, immutable `/assets/*` caching, strict CSP and security headers, zero catch-all rewrites).
-
-## Open Questions & Upcoming Notes
-
-- **Gate 0:** Passed (`2026-12-20`, approval quote: `"yes proceed"`).
-- **Private repo CI limit (Phase 1+):** GitHub Actions free tier has monthly minute caps while the repository stays private; standard runners become free/unlimited when switched to public.
-- **Portfolio content (`docs/CONTENT_LEDGER.md`):** Real identity, resume, projects, writing, designs, about, and contact details will be collected just-in-time during Phases 5–6.
+1. **Phase 0 (Pre-Flight & Hygiene):** Repository `Aria-vis/swapnil-portfolio` initialized with `.gitignore`, `.gitattributes`, `.editorconfig`, README, planning docs, and Gate 0 sign-off.
+2. **Phase 1 (Architectural Foundation):** Scaffolded Vite 8 + React 19 + TypeScript 6 strict SPA, CSS tokens (`src/styles/tokens.css`), 5 Zustand stores, pure `mapPathnameToWorld` router mapper, Zod content schemas + build/validation gates, CI workflow, `vercel.json`, `sitemap.xml`, `robots.txt`, and `404.html`. Verified green CI and live Vercel deployment.
+3. **Phase 2 (Creative Foundation — Units 2a, 2b, 2c):**
+   - Installed self-hosted `latin` WOFF2 fonts (`Cinzel`, `Source Serif 4` Variable, `JetBrains Mono`, `IM Fell English`) and `motion@15.0.3` with `< 100 KB` core font preloads.
+   - Built procedural House Sigil of Ariavis (`Sigil`, SVG exports, `public/favicon.svg`), surface textures, and 29 custom 24px icons (`Icon`).
+   - Built shared WCAG 2.2 AA UI primitives (`Button`, `ButtonLink`, `Chip`, `Panel`, `Divider`, `Tooltip`, `Dialog`, `Drawer`, `LightboxShell`, `Wayfinder`, `SettingsDialog`, `HelpDialog`) and skinned `ClassicLayout` and route stubs.
+   - Added computed WCAG contrast audit (`src/core/contrast.ts`, `docs/CONTRAST_REPORT.md`), dev-only Style Guide (`/style-guide`), and automated `axe-core` tests (`tests/unit/accessibility.test.tsx`).
 
 ## Next Action
 
-Begin **Phase 2: Creative Foundation** (self-hosted fonts, custom 24px engraved icon set, hand-built vector Sigil of Ariavis in 4 SVG forms, paper texture, shared UI components, dev style-guide route, and skinned Classic View shell).
+- **Owner Creative Checkpoint:** Swapnil to review `/style-guide` (Sigil of Ariavis, Obsidian & Brass / Aged Parchment palette, and typography scale) and confirm approval before beginning **Phase 3 (3D Engine, Sky & Intro Sequence)**.

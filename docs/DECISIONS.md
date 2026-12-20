@@ -51,3 +51,9 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 - **Decision:** Install `@fontsource/cinzel@5.3.1`, `@fontsource-variable/source-serif-4@5.3.2`, `@fontsource/jetbrains-mono@5.3.1`, `@fontsource/im-fell-english@5.3.1`, and `motion@15.0.3`, referencing only latin `.woff2` assets in `src/styles/fonts.css`.
 - **Consequences:** Preloaded display + body fonts total ~80 KB (under 100 KB budget), zero third-party requests occur at runtime, and secondary weights/faces load only when used.
 - **Approved by:** Gemini (Section 28.7 library selection within recommended stack)
+
+## D-25: Phase 2 Unit 2c Audit Tooling & Drawer ARIA Role Fix (2026-12-21)
+
+- **Accessibility audit tool:** Added `axe-core@4.14.1` (`devDependencies`) to audit routes, the dev-only Style Guide, and interactive overlays (`Dialog`, `Drawer`, `LightboxShell`, `SettingsDialog`, `HelpDialog`) inside Vitest + JSDOM alongside mathematical WCAG 2.2 AA contrast verification in `src/core/contrast.ts` and `docs/CONTRAST_REPORT.md`.
+- **Dev-only Style Guide exclusion:** `/style-guide` is mounted conditionally via `import.meta.env.DEV` lazy import in `src/app/routes.tsx`, so Vite tree-shakes the route and component completely out of production `dist/` builds.
+- **Drawer ARIA fix:** Replaced `<aside role="dialog">` with `<div role="dialog">` in `src/ui/Drawer.tsx` after `axe-core` flagged `aria-allowed-role` (`<aside>` cannot take `role="dialog"`).
