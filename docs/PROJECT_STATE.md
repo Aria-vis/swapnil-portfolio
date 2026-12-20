@@ -31,7 +31,7 @@
   - Initialized Vite + React 19 + TypeScript (strict, path aliases `@/*`), ESLint, Prettier, Vitest, and `size-limit` budgets (`docs/DECISIONS.md` `D-23`, `docs/ARCHITECTURE.md`).
   - Added design tokens (`src/styles/tokens.css`, `src/core/tokens.ts`), centralized config (`src/core/config.ts`), safe storage helper (`src/core/storage.ts`), all 5 Zustand stores (`src/core/stores/`), `RouteToWorld` (`src/core/routeToWorld.ts`), error boundary, and Classic Layout route stubs covering every Section 7.3 route.
 - **Phase 1 — Unit 1b (Content pipeline & gates):**
-  - Added Zod schemas (`src/content/schemas.ts`), deterministic slot & clustering resolver (`src/content/slots.ts`), Markdown H2 splitter (`src/content/markdown.ts`), and Section 19.8 build-time validator (`src/content/validate.ts`).
+  - Added Zod schemas (`src/content/schemas.ts`), deterministic slot & clustering resolver (`src/content/slots.ts`), Markdown H2 splitter (`src/content/markdown.ts`), and Section 19.8 build-time validator (`scripts/lib/validateContent.ts`).
   - Added CLI scripts `scripts/validate-content.ts`, `scripts/build-content.ts`, and `scripts/check-links.ts`, initial `content/site.yaml`, `content/world/` (`regions.yaml`, `slots.yaml`), development fixtures (`content/__fixtures__/`), and positive/negative content-gate unit tests.
 - **Phase 1 — Unit 1c (CI & Vercel config):**
   - Added GitHub Actions CI workflow (`.github/workflows/ci.yml`), themed real-404 page (`public/404.html`), and `vercel.json` (explicit known route rewrites, immutable `/assets/*` caching, strict CSP and security headers, zero catch-all rewrites).
