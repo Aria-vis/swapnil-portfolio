@@ -6,8 +6,8 @@
 | **Owner** | Swapnil Arya (`Aria-vis`) |
 | **Repository** | `https://github.com/Aria-vis/swapnil-portfolio` (Visibility: `private`, planned to become `public` later) |
 | **Local Path** | `C:\Users\Swapnil\OneDrive\Desktop\Programming\swapnil_portfolio` (see `D-21` in `docs/DECISIONS.md`) |
-| **Current Phase** | Phase 0 — Repository Initialisation (Complete; awaiting Gate 0 approval) |
-| **Gate 0 Status** | Pending owner approval |
+| **Current Phase** | Phase 1 — Architecture and Foundation (In progress) |
+| **Gate 0 Status** | Gate 0 passed: 2026-12-20, approval quote: "yes proceed" |
 | **Last Updated** | 2026-12-20 |
 
 ## Environment Verified
@@ -30,10 +30,10 @@
 
 ## Open Questions & Upcoming Notes
 
-- **Gate 0:** Explicit owner approval required before creating `package.json`, installing packages, or starting Phase 1.
+- **Gate 0:** Passed (`2026-12-20`, approval quote: `"yes proceed"`).
 - **Private repo CI limit (Phase 1+):** GitHub Actions free tier has monthly minute caps while the repository stays private; standard runners become free/unlimited when switched to public.
 - **Portfolio content (`docs/CONTENT_LEDGER.md`):** Real identity, resume, projects, writing, designs, about, and contact details will be collected just-in-time during Phases 5–6.
 
 ## Next Action
 
-Wait for Swapnil Arya's explicit Gate 0 approval (e.g., `"Approved: begin Phase 1"`), record `Gate 0 passed` here, and begin **Phase 1: Architecture and Foundation**.
+Execute **Phase 1 — Unit 1a** (project scaffold, tooling, design tokens, stores, route stubs) on branch `phase-1-foundation`.
