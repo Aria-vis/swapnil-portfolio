@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" role="img" aria-label="Development fixture banner placeholder">
+  <rect width="600" height="900" fill="#1A1613" />
+  <polygon points="300,120 480,450 300,780 120,450" fill="none" stroke="#C9A24B" stroke-width="6" />
+  <text x="300" y="458" text-anchor="middle" fill="#EDE6D6" font-family="Georgia, serif" font-size="24">FIXTURE BANNER</text>
+</svg>

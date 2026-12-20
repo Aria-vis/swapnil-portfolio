@@ -30,6 +30,9 @@
 - **Phase 1 — Unit 1a (Foundation scaffold):**
   - Initialized Vite + React 19 + TypeScript (strict, path aliases `@/*`), ESLint, Prettier, Vitest, and `size-limit` budgets (`docs/DECISIONS.md` `D-23`, `docs/ARCHITECTURE.md`).
   - Added design tokens (`src/styles/tokens.css`, `src/core/tokens.ts`), centralized config (`src/core/config.ts`), safe storage helper (`src/core/storage.ts`), all 5 Zustand stores (`src/core/stores/`), `RouteToWorld` (`src/core/routeToWorld.ts`), error boundary, and Classic Layout route stubs covering every Section 7.3 route.
+- **Phase 1 — Unit 1b (Content pipeline & gates):**
+  - Added Zod schemas (`src/content/schemas.ts`), deterministic slot & clustering resolver (`src/content/slots.ts`), Markdown H2 splitter (`src/content/markdown.ts`), and Section 19.8 build-time validator (`src/content/validate.ts`).
+  - Added CLI scripts `scripts/validate-content.ts`, `scripts/build-content.ts`, and `scripts/check-links.ts`, initial `content/site.yaml`, `content/world/` (`regions.yaml`, `slots.yaml`), development fixtures (`content/__fixtures__/`), and positive/negative content-gate unit tests.
 
 ## Open Questions & Upcoming Notes
 
@@ -39,4 +42,4 @@
 
 ## Next Action
 
-Execute **Phase 1 — Unit 1b** (Zod schemas, `content/` structure, content gates in `scripts/validate-content.ts`, compiler in `scripts/build-content.ts`, development fixtures, and positive/negative fixture tests).
+Execute **Phase 1 — Unit 1c** (GitHub Actions CI, `vercel.json` CSP/caching/real-404 config, and first Vercel deployment of the empty foundation).

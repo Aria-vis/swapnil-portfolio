@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Development fixture diagram placeholder">
+  <rect width="800" height="450" fill="#1A1613" />
+  <rect x="24" y="24" width="752" height="402" fill="none" stroke="#C9A24B" stroke-width="2" />
+  <text x="400" y="225" text-anchor="middle" fill="#EDE6D6" font-family="Georgia, serif" font-size="24">FIXTURE DIAGRAM PLACEHOLDER</text>
+</svg>

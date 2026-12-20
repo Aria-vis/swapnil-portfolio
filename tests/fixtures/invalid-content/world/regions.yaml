@@ -1,0 +1,7 @@
+regions:
+  - id: aurelian-highlands
+    name: Aurelian Highlands
+    theme: AI and Machine Learning
+    direction: north
+    terrainStyle: alpine-peaks
+    colour: '#C9A24B'

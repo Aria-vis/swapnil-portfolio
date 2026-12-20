@@ -1,0 +1,10 @@
+title: 'FIXTURE: Sample Banner'
+description: 'Development-only fixture banner used to test the Banners gallery and lightbox.'
+image: './fixture-banner.svg'
+alt: 'Development fixture heraldic diamond banner preview'
+category: 'Posters'
+createdAt: '2026-12-20'
+status: published
+ownerApproved: true
+approvedAt: '2026-12-20'
+provenance: owner-provided

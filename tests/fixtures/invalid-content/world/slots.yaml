@@ -1,0 +1,4 @@
+slots:
+  - id: ah-01
+    region: aurelian-highlands
+    position: { x: -340, z: -640 }
