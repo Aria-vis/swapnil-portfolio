@@ -42,3 +42,12 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 - **Decision:** Adopt `react@19.3.1`, `react-dom@19.3.1`, `react-router@7.18.8` (single `'react-router'` entry import), `zustand@5.1.0`, `zod@4.6.7`, `vite@8.4.4`, `@vitejs/plugin-react@6.3.1`, `typescript@6.0.3` (strict), `@types/react@19.3.4`, `@types/react-dom@19.3.0`, `@types/node@22.20.8`, `eslint@10.17.0`, `@eslint/js@10.0.1`, `globals@17.15.0`, `typescript-eslint@8.76.0`, `eslint-plugin-react-hooks@7.1.1`, `eslint-plugin-react-refresh@0.5.8`, `prettier@3.10.3`, `vitest@5.1.2`, `jsdom@31.3.0`, `@testing-library/react@16.3.3`, `@testing-library/dom@10.4.2`, `@testing-library/jest-dom@8.0.0`, `yaml@2.9.1`, `gray-matter@4.0.3`, `tsx@4.23.16`, `size-limit@14.3.0`, `@size-limit/file@14.3.0` (exact versions committed in `package-lock.json`).
 - **Consequences:** Full compatibility with React 19 + R3F v9 (`<19.4`) and ESLint 10 + `typescript-eslint` (`<6.1.0`). Note `jsdom@31.3.0` and `size-limit@14.3.0` emit `EBADENGINE` warnings on Node `22.17.0` (`>=22.19`/`22.22.2` requested) but execute cleanly; CI runs on latest Node 22.
 - **Approved by:** Gemini (Section 28.7 library selection within recommended stack)
+
+### D-24 — Phase 2 self-hosted font subsetting & Motion package versions
+
+- **Date:** 2026-12-21
+- **Context:** Blueprint Section 5.2 and Section 22.2 require self-hosted SIL OFL fonts (`Cinzel`, `Source Serif 4`, `JetBrains Mono`, `IM Fell English`) with total pre-intro font payload under 100 KB gzipped and display/body regular weights preloaded. Blueprint Section 18.2 selects `motion` (MIT) for DOM animations.
+- **Options considered:** (1) Import full multi-script CSS from Fontsource (`cyrillic`, `greek`, `vietnamese`, `.woff`); (2) Import explicit `.woff2` latin subsets only via `src/styles/fonts.css` and preload `Cinzel` 400/600 and `Source Serif 4` variable normal via `vite.config.ts`.
+- **Decision:** Install `@fontsource/cinzel@5.3.1`, `@fontsource-variable/source-serif-4@5.3.2`, `@fontsource/jetbrains-mono@5.3.1`, `@fontsource/im-fell-english@5.3.1`, and `motion@15.0.3`, referencing only latin `.woff2` assets in `src/styles/fonts.css`.
+- **Consequences:** Preloaded display + body fonts total ~80 KB (under 100 KB budget), zero third-party requests occur at runtime, and secondary weights/faces load only when used.
+- **Approved by:** Gemini (Section 28.7 library selection within recommended stack)
