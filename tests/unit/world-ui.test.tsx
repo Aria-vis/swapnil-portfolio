@@ -22,12 +22,29 @@ describe('Compass and MapHud World View controls (Sections 8.9 & 10.5)', () => {
 
   it('toggles Compass collapse state, persists pref, and shows Reset north on Map', async () => {
     const onResetNorth = vi.fn();
+    const onReplayIntro = vi.fn();
     useWorldStore.getState().setLocation('map');
 
     const router = createMemoryRouter(
       [
-        { path: '/', element: <Compass onResetNorth={onResetNorth} /> },
-        { path: '/projects', element: <Compass onResetNorth={onResetNorth} /> },
+        {
+          path: '/',
+          element: (
+            <Compass
+              onResetNorth={onResetNorth}
+              onReplayIntro={onReplayIntro}
+            />
+          ),
+        },
+        {
+          path: '/projects',
+          element: (
+            <Compass
+              onResetNorth={onResetNorth}
+              onReplayIntro={onReplayIntro}
+            />
+          ),
+        },
       ],
       { initialEntries: ['/projects'] },
     );
@@ -40,6 +57,9 @@ describe('Compass and MapHud World View controls (Sections 8.9 & 10.5)', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Reset north/i }));
     expect(onResetNorth).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(screen.getByRole('button', { name: /Replay Intro/i }));
+    expect(onReplayIntro).toHaveBeenCalledTimes(1);
 
     const results = await axe.run(container, {
       rules: { 'color-contrast': { enabled: false } },

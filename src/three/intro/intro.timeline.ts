@@ -207,23 +207,23 @@ export function evaluateIntroFrameInto(
   out.innerRingAngle = spinTime * 0.32 - 0.2;
 
   // Backlit volumetric golden sunburst glow + key light sweep
-  const preForgeGlow = smoothstep(0.75, 2.2, t) * 0.42;
-  const forgeFlare = smoothstep(3.1, 4.3, t) * 0.48;
-  const gateBlaze = smoothstep(5.6, 6.7, t) * 0.65;
+  const preForgeGlow = smoothstep(0.45, 1.85, t) * 0.55;
+  const forgeFlare = smoothstep(2.2, 3.6, t) * 0.52;
+  const gateBlaze = smoothstep(5.4, 6.7, t) * 0.65;
   out.sunburstIntensity = preForgeGlow + forgeFlare + gateBlaze;
 
-  out.keyLightIntensity = smoothstep(0.8, 2.6, t) * 0.85;
-  out.keySweepX = -9 + smoothstep(1.6, 3.8, t) * 18;
+  out.keyLightIntensity = smoothstep(0.55, 2.2, t) * 0.95;
+  out.keySweepX = -9 + smoothstep(1.2, 3.6, t) * 18;
 
   // Sigil rise & sequential ring notches + star ignition
-  out.sigilRiseY = -0.6 + easeOutSettle((t - 0.8) / 2.4) * 0.6;
-  out.notchSweepProgress = smoothstep(1.6, 3.1, t);
-  out.starIgnition = smoothstep(2.7, 3.45, t);
+  out.sigilRiseY = -0.6 + easeOutSettle((t - 0.6) / 2.2) * 0.6;
+  out.notchSweepProgress = smoothstep(1.2, 2.7, t);
+  out.starIgnition = smoothstep(2.0, 2.95, t);
 
   // Center horizontal carved plaque unfurls and letters ignite sequentially
-  out.plaqueUnfurl = easeOutSettle((t - 3.15) / 0.72);
-  out.letterForgedProgress = clamp01((t - 3.4) / 1.25);
-  out.letterCooling = smoothstep(4.45, 5.2, t);
+  out.plaqueUnfurl = easeOutSettle((t - 2.15) / 0.72);
+  out.letterForgedProgress = clamp01((t - 2.55) / 1.35);
+  out.letterCooling = smoothstep(4.2, 5.1, t);
 
   // Owner attribution cue at 5.0 s
   out.creditOpacity = smoothstep(5.0, 5.45, t) * (1 - smoothstep(6.1, 6.6, t));

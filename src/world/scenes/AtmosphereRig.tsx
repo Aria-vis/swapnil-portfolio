@@ -25,11 +25,11 @@ const PRESETS: Record<WorldLocation, LightingPreset> = {
     sunColor: '#F6E7B4',
     fogColor: '#2B241E',
     fogDensity: 0.00085,
-    sunPos: [260, 195, -520],
-    sunIntensity: 2.55,
-    hemiSky: '#8DA3B8',
-    hemiGround: '#2A2118',
-    hemiIntensity: 0.62,
+    sunPos: [260, 235, -360],
+    sunIntensity: 2.75,
+    hemiSky: '#B2C2D4',
+    hemiGround: '#5C4834',
+    hemiIntensity: 1.05,
   },
   map: {
     // Late afternoon, high clear light (Section 8.4)
@@ -139,9 +139,9 @@ export function AtmosphereRig({ location, tier }: AtmosphereRigProps) {
 
         void main() {
           vec3 dir = normalize(vWorldPos);
-          float h = clamp(dir.y * 1.35 + 0.08, 0.0, 1.0);
+          float h = clamp(dir.y * 1.35 + 0.08, 0.0001, 1.0);
           vec3 col = mix(uHorizon, uTop, pow(h, 0.65));
-          float sunAmt = max(0.0, dot(dir, normalize(uSunDir)));
+          float sunAmt = max(0.0001, dot(dir, normalize(uSunDir)));
           col += uSunColor * pow(sunAmt, 24.0) * 0.55;
           col += uSunColor * pow(sunAmt, 4.0) * 0.14;
           gl_FragColor = vec4(col, 1.0);

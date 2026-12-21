@@ -192,6 +192,15 @@ export function sampleTerrainHeight(x: number, z: number): number {
   return Math.max(WORLD_CONFIG.heightMin, Math.min(WORLD_CONFIG.heightMax, h));
 }
 
+const C_SNOW = new THREE.Color('#EDE6D6');
+const C_ROCK = new THREE.Color('#564F47');
+const C_BASALT = new THREE.Color('#35302A');
+const C_FOREST = new THREE.Color('#3B4D2B');
+const C_PLAINS = new THREE.Color('#A6833A');
+const C_MOSS = new THREE.Color('#5E7A3A');
+const C_SAND = new THREE.Color('#D4C198');
+const C_ROAD_TINT = new THREE.Color('#6F5D48');
+
 function vertexBiomeColor(
   x: number,
   z: number,
@@ -199,50 +208,41 @@ function vertexBiomeColor(
   slope: number,
   target: THREE.Color,
 ): void {
-  const cSnow = new THREE.Color('#EDE6D6');
-  const cRock = new THREE.Color('#564F47');
-  const cBasalt = new THREE.Color('#35302A');
-  const cForest = new THREE.Color('#3B4D2B');
-  const cPlains = new THREE.Color('#A6833A');
-  const cMoss = new THREE.Color('#5E7A3A');
-  const cSand = new THREE.Color('#D4C198');
-  const cRoadTint = new THREE.Color('#6F5D48');
-
   // Start with regional blend
   const giltWeight =
     smoothstep(140, 540, x) * (1 - smoothstep(220, 520, Math.abs(z)));
   const quarryWeight = smoothstep(160, 480, x) * smoothstep(260, 560, z);
   const northWeight = smoothstep(-180, -680, z);
 
-  target.copy(cForest);
-  target.lerp(cMoss, 0.35);
-  target.lerp(cPlains, giltWeight * 0.85);
-  target.lerp(cRock, quarryWeight * 0.55);
+  target.copy(C_FOREST);
+  target.lerp(C_MOSS, 0.35);
+  target.lerp(C_PLAINS, giltWeight * 0.85);
+  target.lerp(C_ROCK, quarryWeight * 0.55);
 
   if (h < 5.5) {
-    target.lerp(cSand, 0.92);
+    target.lerp(C_SAND, 0.92);
   } else if (h < 14) {
-    target.lerp(cSand, 1 - smoothstep(5.5, 14, h));
+    target.lerp(C_SAND, 1 - smoothstep(5.5, 14, h));
   }
 
   // Steep slopes show weathered basalt/granite
   const rockMask = smoothstep(0.32, 0.68, slope);
-  target.lerp(cRock, rockMask * 0.82);
+  target.lerp(C_ROCK, rockMask * 0.82);
 
   // High northern peaks get snow cap
   const snowMask = smoothstep(168, 225, h) * (0.35 + 0.65 * northWeight);
-  target.lerp(cSnow, snowMask * (1 - rockMask * 0.5));
+  target.lerp(C_SNOW, snowMask * (1 - rockMask * 0.5));
 
   // Subtle dark granite rim around Crown Tor
   const crownRim =
     smoothstep(75, 145, Math.hypot(x, z)) *
     (1 - smoothstep(145, 220, Math.hypot(x, z)));
-  target.lerp(cBasalt, crownRim * 0.45);
+  target.lerp(C_BASALT, crownRim * 0.45);
 
   // Slight path wear near roads
   const roadDist = distanceToNearestRoad(x, z);
   if (roadDist < 16) {
-    target.lerp(cRoadTint, (1 - smoothstep(6, 16, roadDist)) * 0.55);
+    target.lerp(C_ROAD_TINT, (1 - smoothstep(6, 16, roadDist)) * 0.55);
   }
 
   // Simple baked AO darkening in low coastal/valley troughs
@@ -266,26 +266,36 @@ export function buildTerrainGeometry(tier: QualityTier): THREE.BufferGeometry {
 
   const posAttr = geom.getAttribute('position') as THREE.BufferAttribute;
   const count = posAttr.count;
+  const stride = segments + 1;
+  const cellSpan = (WORLD_CONFIG.size / segments) * 2.2;
   const colors = new Float32Array(count * 3);
-  const eps = 6;
   const tmpColor = new THREE.Color();
 
   for (let i = 0; i < count; i++) {
     const x = posAttr.getX(i);
     const z = posAttr.getZ(i);
-    const h = sampleTerrainHeight(x, z);
-    posAttr.setY(i, h);
+    posAttr.setY(i, sampleTerrainHeight(x, z));
+  }
 
-    const hx =
-      sampleTerrainHeight(x + eps, z) - sampleTerrainHeight(x - eps, z);
-    const hz =
-      sampleTerrainHeight(x, z + eps) - sampleTerrainHeight(x, z - eps);
-    const slope = Math.min(1, Math.hypot(hx, hz) / (eps * 2.2));
+  for (let row = 0; row <= segments; row++) {
+    const rPrev = Math.max(0, row - 1);
+    const rNext = Math.min(segments, row + 1);
+    for (let col = 0; col <= segments; col++) {
+      const cPrev = Math.max(0, col - 1);
+      const cNext = Math.min(segments, col + 1);
+      const i = row * stride + col;
+      const h = posAttr.getY(i);
+      const hx =
+        posAttr.getY(row * stride + cNext) - posAttr.getY(row * stride + cPrev);
+      const hz =
+        posAttr.getY(rNext * stride + col) - posAttr.getY(rPrev * stride + col);
+      const slope = Math.min(1, Math.hypot(hx, hz) / cellSpan);
 
-    vertexBiomeColor(x, z, h, slope, tmpColor);
-    colors[i * 3] = tmpColor.r;
-    colors[i * 3 + 1] = tmpColor.g;
-    colors[i * 3 + 2] = tmpColor.b;
+      vertexBiomeColor(posAttr.getX(i), posAttr.getZ(i), h, slope, tmpColor);
+      colors[i * 3] = tmpColor.r;
+      colors[i * 3 + 1] = tmpColor.g;
+      colors[i * 3 + 2] = tmpColor.b;
+    }
   }
 
   geom.setAttribute('color', new THREE.BufferAttribute(colors, 3));

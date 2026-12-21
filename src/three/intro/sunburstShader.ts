@@ -40,9 +40,9 @@ export function createSunburstMaterial(): THREE.ShaderMaterial {
         float angle = atan(p.y, p.x);
 
         // Multi-frequency rotating sunbeams shooting behind emblem & plaque
-        float beamsA = pow(max(0.0, sin(angle * 10.0 + uTime * 0.25) * 0.5 + 0.5), 2.8);
-        float beamsB = pow(max(0.0, sin(angle * 19.0 - uTime * 0.18 + 1.2) * 0.5 + 0.5), 3.6);
-        float fineRays = pow(max(0.0, cos(angle * 34.0 + uTime * 0.1) * 0.5 + 0.5), 4.5);
+        float beamsA = pow(max(0.0001, sin(angle * 10.0 + uTime * 0.25) * 0.5 + 0.5), 2.8);
+        float beamsB = pow(max(0.0001, sin(angle * 19.0 - uTime * 0.18 + 1.2) * 0.5 + 0.5), 3.6);
+        float fineRays = pow(max(0.0001, cos(angle * 34.0 + uTime * 0.1) * 0.5 + 0.5), 4.5);
 
         // Emphasize vertical crown & base god-ray flares past the horizontal center bar
         float plaqueOcclude = smoothstep(0.04, 0.22, abs(p.y)) * 0.72 + 0.28;
@@ -57,11 +57,11 @@ export function createSunburstMaterial(): THREE.ShaderMaterial {
 
         float combinedRays = beamField * rayFalloff;
         vec3 color =
-          uCoreColor * (coreGlow * 0.9 + surgeCore) +
-          uRayColor * (midCorona * 0.75 + combinedRays * 0.95) +
-          uRimColor * (combinedRays * 0.35);
+          uCoreColor * (coreGlow * 1.15 + surgeCore) +
+          uRayColor * (midCorona * 0.9 + combinedRays * 1.35) +
+          uRimColor * (combinedRays * 0.45);
 
-        float alpha = clamp((coreGlow + midCorona + combinedRays) * uIntensity + surgeCore, 0.0, 1.0);
+        float alpha = clamp((coreGlow + midCorona + combinedRays * 1.15) * uIntensity + surgeCore, 0.0, 1.0);
         gl_FragColor = vec4(color * alpha, alpha);
       }
     `,
@@ -114,11 +114,12 @@ export function createTitlePlaqueMaterial(
         // Sequential sweep across title region (x in ~0.16..0.84)
         float normX = clamp((vUv.x - 0.14) / 0.72, 0.0, 1.0);
         float waveHead = smoothstep(normX - 0.08, normX + 0.02, uForgeProgress * 1.12);
-        float flareBand = exp(-pow((normX - uForgeProgress) * 9.0, 2.0)) * uFlare;
+        float flareDist = (normX - uForgeProgress) * 9.0;
+        float flareBand = exp(-(flareDist * flareDist)) * uFlare;
 
         // Glow intensity transitions from incandescent hot gold-white to warm burnished brass
-        vec3 coolMetal = mix(uGoldColor, uBurnishedColor, uCooling * 0.65);
-        vec3 hotEmissive = mix(uHotColor * 1.35, coolMetal, clamp(waveHead * 0.4 + uCooling * 0.85, 0.0, 1.0));
+        vec3 coolMetal = mix(uGoldColor, uBurnishedColor, uCooling * 0.55);
+        vec3 hotEmissive = mix(uHotColor * 1.65, coolMetal * 1.15, clamp(waveHead * 0.35 + uCooling * 0.85, 0.0, 1.0));
 
         float glyphLight = glyph * waveHead;
         vec3 plateWithFlare = basePlate + uGoldColor * flareBand * 0.38;

@@ -161,9 +161,10 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
             variant="secondary"
             onClick={() => {
               removeStorage(STORAGE_KEYS.introSeen);
-              setViewMode('intro');
               onClose();
-              void navigate('/');
+              void Promise.resolve(navigate('/')).then(() => {
+                setViewMode('intro');
+              });
             }}
           >
             Replay the Reveal

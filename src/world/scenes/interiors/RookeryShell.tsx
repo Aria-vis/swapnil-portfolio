@@ -23,17 +23,19 @@ export function RookeryShell({ tier }: { readonly tier: QualityTier }) {
     <group ref={rootRef} name="interior-rookery">
       <color attach="background" args={['#0B1018']} />
       <fogExp2 attach="fog" args={['#0B1018', 0.014]} />
-      <hemisphereLight args={['#5E7899', '#1A1613', 0.52]} />
+      <hemisphereLight args={['#7A94B8', '#2A221C', 1.0]} />
       <pointLight
         position={[2, 6, -4]}
-        intensity={24}
-        distance={34}
+        intensity={2.4}
+        decay={0}
+        distance={45}
         color="#E8B04A"
       />
       <pointLight
         position={[0, 14, -22]}
-        intensity={28}
-        distance={48}
+        intensity={2.0}
+        decay={0}
+        distance={55}
         color="#9BB6D6"
       />
 

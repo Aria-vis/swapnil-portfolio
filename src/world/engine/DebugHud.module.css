@@ -1,6 +1,6 @@
 .hud {
   position: fixed;
-  top: calc(var(--wayfinder-height) + var(--space-3));
+  top: calc(var(--wayfinder-height) + 64px);
   right: var(--space-4);
   z-index: 820;
   min-width: 220px;

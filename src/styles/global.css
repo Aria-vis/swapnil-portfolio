@@ -5,6 +5,7 @@
 }
 
 html {
+  color-scheme: dark;
   background-color: var(--c-bg-page);
   color: var(--c-text-primary);
   font-family: var(--font-body);

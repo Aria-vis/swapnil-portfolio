@@ -62,7 +62,7 @@ export function WaterPlane({ tier }: WaterPlaneProps) {
 
           if (uFresnelEnabled > 0.5) {
             vec3 viewDir = normalize(cameraPosition - vWorldPos);
-            float fresnel = pow(1.0 - max(0.0, viewDir.y), 3.2);
+            float fresnel = pow(max(0.0001, 1.0 - max(0.0, viewDir.y)), 3.2);
             col = mix(col, uRim * 0.72, fresnel * 0.32 + ripple * 0.08);
           } else {
             col += ripple * 0.035;

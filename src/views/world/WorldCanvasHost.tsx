@@ -23,6 +23,7 @@ import {
   PERFORMANCE_THRESHOLDS,
   QUALITY_TIERS,
 } from '@/core/config';
+import { clearIntroSeenStorage } from '@/core/introGate';
 import { readStorage, writeStorage } from '@/core/storage';
 import {
   useOverlayStore,
@@ -171,6 +172,7 @@ const CHAMBER_LABELS: Record<
 export function WorldCanvasHost() {
   const navigate = useNavigate();
   const toggleView = useViewStore((s) => s.toggleView);
+  const setViewMode = useViewStore((s) => s.setMode);
   const tier = useQualityStore((s) => s.tier);
   const suggestClassic = useQualityStore((s) => s.suggestClassic);
   const dismissClassicSuggestion = useQualityStore(
@@ -213,6 +215,7 @@ export function WorldCanvasHost() {
   const sessionRef = useRef<WorldFrameSessionState>(createWorldFrameSession());
   const lensDomRefs = useRef<Map<string, HTMLElement>>(new Map());
   const prevLocationRef = useRef(location);
+  const activeInteriorRef = useRef<InteriorKind | null>(activeInterior);
 
   const projects = useMemo(() => {
     const rawProjects = manifest.projects as Array<{
@@ -234,28 +237,31 @@ export function WorldCanvasHost() {
     [projects, selectedLandmarkSlug],
   );
 
-  // Sync interior residency & door mask smoothly on location changes
+  // Sync interior residency & door mask cleanly when destination location changes
   useEffect(() => {
     const targetInterior = mapLocationToInterior(location);
     sessionRef.current.activeInterior = targetInterior;
     sessionRef.current.railProgress = 0;
 
-    if (prevLocationRef.current !== location && location !== 'map') {
-      // Clear manual override vantage when switching major routes
-      const clearTimer = window.setTimeout(() => setOverrideVantage(null), 0);
-      prevLocationRef.current = location;
+    const prevLoc = prevLocationRef.current;
+    const currentInterior = activeInteriorRef.current;
+    prevLocationRef.current = location;
 
-      if (targetInterior !== activeInterior) {
+    if (prevLoc !== location && location !== 'map') {
+      const clearTimer = window.setTimeout(() => setOverrideVantage(null), 0);
+
+      if (targetInterior !== currentInterior) {
+        activeInteriorRef.current = targetInterior;
         const useImmediate =
           reduceMotion || transitions === 'off' || tier === 0;
         const swapDelay = useImmediate
           ? 60
           : transitions === 'brisk'
-            ? 280
-            : 520;
-        const revealDelay = swapDelay + 240;
+            ? 240
+            : 440;
+        const revealDelay = swapDelay + 220;
 
-        const t0 = window.setTimeout(() => setDoorMaskOpacity(0.96), 0);
+        const t0 = window.setTimeout(() => setDoorMaskOpacity(0.92), 0);
         const t1 = window.setTimeout(
           () => setActiveInterior(targetInterior),
           swapDelay,
@@ -266,23 +272,33 @@ export function WorldCanvasHost() {
           window.clearTimeout(t0);
           window.clearTimeout(t1);
           window.clearTimeout(t2);
+          setDoorMaskOpacity(0);
         };
       }
-      return () => window.clearTimeout(clearTimer);
+
+      const resetCurtain = window.setTimeout(() => setDoorMaskOpacity(0), 0);
+      return () => {
+        window.clearTimeout(clearTimer);
+        window.clearTimeout(resetCurtain);
+      };
     }
 
-    if (targetInterior !== activeInterior) {
+    if (targetInterior !== currentInterior) {
+      activeInteriorRef.current = targetInterior;
       const swapT = window.setTimeout(
         () => setActiveInterior(targetInterior),
         0,
       );
-      prevLocationRef.current = location;
-      return () => window.clearTimeout(swapT);
+      const clearCurtain = window.setTimeout(() => setDoorMaskOpacity(0), 0);
+      return () => {
+        window.clearTimeout(swapT);
+        window.clearTimeout(clearCurtain);
+      };
     }
 
-    prevLocationRef.current = location;
-    return undefined;
-  }, [activeInterior, location, reduceMotion, tier, transitions]);
+    const ensureClear = window.setTimeout(() => setDoorMaskOpacity(0), 0);
+    return () => window.clearTimeout(ensureClear);
+  }, [location, reduceMotion, tier, transitions]);
 
   // Tab visibility scheduling pause (Section 22.5)
   useEffect(() => {
@@ -323,6 +339,13 @@ export function WorldCanvasHost() {
     setOverrideVantage(null);
     void navigate('/projects');
   }, [navigate]);
+
+  const handleReplayIntro = useCallback(() => {
+    clearIntroSeenStorage();
+    void Promise.resolve(navigate('/')).then(() => {
+      setViewMode('intro');
+    });
+  }, [navigate, setViewMode]);
 
   const handleResetView = useCallback(() => {
     setRegionFilter(null);
@@ -557,6 +580,13 @@ export function WorldCanvasHost() {
                 <ButtonLink to="/contact" variant="tertiary">
                   Contact
                 </ButtonLink>
+                <Button
+                  variant="ghost"
+                  iconLeft="view-mode"
+                  onClick={handleReplayIntro}
+                >
+                  Replay Intro
+                </Button>
               </div>
               <Divider />
               <div
@@ -672,6 +702,7 @@ export function WorldCanvasHost() {
 
         <Compass
           onResetNorth={location === 'map' ? handleResetView : undefined}
+          onReplayIntro={handleReplayIntro}
         />
 
         <DebugHudOverlay snapshot={debugSnapshot} />

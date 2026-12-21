@@ -56,13 +56,14 @@ const COMPASS_NODES: readonly CompassNodeSpec[] = [
 
 export interface CompassProps {
   readonly onResetNorth?: () => void;
+  readonly onReplayIntro?: () => void;
 }
 
 /**
  * Collapsible World View orientation & quick-travel widget (Section 8.9).
  * Persistence uses usePrefsStore -> localStorage['ariavis.prefs.v1'].
  */
-export function Compass({ onResetNorth }: CompassProps) {
+export function Compass({ onResetNorth, onReplayIntro }: CompassProps) {
   const navigate = useNavigate();
   const activeLocation = useWorldStore((s) => s.location);
   const collapsed = usePrefsStore((s) => s.compassCollapsed);
@@ -105,11 +106,18 @@ export function Compass({ onResetNorth }: CompassProps) {
             })}
           </div>
 
-          {onResetNorth && activeLocation === 'map' && (
+          {(onResetNorth || onReplayIntro) && (
             <div className={styles.footerRow}>
-              <Button variant="tertiary" onClick={onResetNorth}>
-                Reset north
-              </Button>
+              {onResetNorth && activeLocation === 'map' && (
+                <Button variant="tertiary" onClick={onResetNorth}>
+                  Reset north
+                </Button>
+              )}
+              {onReplayIntro && (
+                <Button variant="tertiary" onClick={onReplayIntro}>
+                  Replay Intro
+                </Button>
+              )}
             </div>
           )}
         </>

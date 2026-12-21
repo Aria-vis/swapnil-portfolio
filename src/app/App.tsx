@@ -92,6 +92,7 @@ export function App() {
 
     const unsubscribeRouter = router.subscribe((state) => {
       if (
+        state.navigation.state === 'idle' &&
         state.location.pathname !== '/' &&
         useViewStore.getState().mode === 'intro'
       ) {

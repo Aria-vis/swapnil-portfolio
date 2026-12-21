@@ -23,23 +23,26 @@ export function ArchiveShell({ tier }: { readonly tier: QualityTier }) {
     <group ref={rootRef} name="interior-archive">
       <color attach="background" args={['#14100D']} />
       <fogExp2 attach="fog" args={['#14100D', 0.012]} />
-      <hemisphereLight args={['#D6B889', '#1D1712', 0.65]} />
+      <hemisphereLight args={['#E5C899', '#2E241C', 1.15]} />
       <pointLight
         position={[0, 12, 16]}
-        intensity={28}
-        distance={55}
+        intensity={2.4}
+        decay={0}
+        distance={75}
         color="#E8B04A"
       />
       <pointLight
         position={[0, 12, -16]}
-        intensity={28}
-        distance={55}
+        intensity={2.4}
+        decay={0}
+        distance={75}
         color="#E8B04A"
       />
       <pointLight
         position={[0, 18, 0]}
-        intensity={20}
-        distance={48}
+        intensity={1.8}
+        decay={0}
+        distance={70}
         color="#F6E7B4"
       />
 

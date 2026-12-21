@@ -29,24 +29,27 @@ export function TowerShell({ tier }: { readonly tier: QualityTier }) {
     <group ref={rootRef} name="interior-tower">
       <color attach="background" args={['#10131C']} />
       <fogExp2 attach="fog" args={['#10131C', 0.011]} />
-      <hemisphereLight args={['#4F6485', '#2A2118', 0.6]} />
+      <hemisphereLight args={['#6E85A8', '#3A2E22', 1.05]} />
       {/* Dusk gold at lower chamber -> deep blue starlight at Lantern top */}
       <pointLight
         position={[0, 10, 0]}
-        intensity={32}
-        distance={40}
+        intensity={2.5}
+        decay={0}
+        distance={55}
         color="#E8B04A"
       />
       <pointLight
         position={[0, 34, 0]}
-        intensity={22}
-        distance={40}
+        intensity={2.0}
+        decay={0}
+        distance={55}
         color="#C9A24B"
       />
       <pointLight
         position={[0, 60, 0]}
-        intensity={28}
-        distance={44}
+        intensity={2.2}
+        decay={0}
+        distance={60}
         color="#8BA9CC"
       />
 

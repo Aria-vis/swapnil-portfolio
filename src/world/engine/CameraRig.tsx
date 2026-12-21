@@ -21,6 +21,7 @@ import {
   type CameraVantage,
   type FlightPlan,
 } from './flightPlanner';
+import { mapLocationToInterior } from './interiorPrefetch';
 import { type WorldFrameSessionState } from './worldSessionState';
 
 export interface CameraRigProps {
@@ -87,10 +88,13 @@ export function CameraRig({
     const worldStore = useWorldStore.getState();
     const reducedMotion = Boolean(prefs.reduceMotion);
 
+    const targetInterior = mapLocationToInterior(location);
+    sess.activeInterior = targetInterior;
+
     const endMode: 'stationed' | 'orbit' | 'rail' =
       location === 'map'
         ? 'orbit'
-        : INTERIOR_LOCATIONS.has(location) && sess.activeInterior !== null
+        : INTERIOR_LOCATIONS.has(location) && targetInterior !== null
           ? location === 'contact'
             ? 'stationed'
             : 'rail'
@@ -175,10 +179,19 @@ export function CameraRig({
       elapsed: 0,
       endMode,
     };
+    onFadeMaskChange(0);
+    lastFadeBucketRef.current = -1;
     sess.lastVantage = destVantage;
     worldStore.setCameraMode('flight');
     worldStore.setTransitioning(true);
-  }, [getThree, location, overrideVantage, selectedLandmarkSlug, sessionRef]);
+  }, [
+    getThree,
+    location,
+    onFadeMaskChange,
+    overrideVantage,
+    selectedLandmarkSlug,
+    sessionRef,
+  ]);
 
   // Pointer, wheel & keyboard handlers on canvas with overlay input arbitration (Section 17.6)
   useEffect(() => {

@@ -23,17 +23,19 @@ export function BannerHallShell({ tier }: { readonly tier: QualityTier }) {
     <group ref={rootRef} name="interior-banner-hall">
       <color attach="background" args={['#1A1714']} />
       <fogExp2 attach="fog" args={['#1A1714', 0.01]} />
-      <hemisphereLight args={['#EDE6D6', '#2A2118', 0.85]} />
+      <hemisphereLight args={['#EDE6D6', '#3A2E22', 1.25]} />
       <pointLight
         position={[0, 18, 22]}
-        intensity={36}
-        distance={65}
+        intensity={2.4}
+        decay={0}
+        distance={85}
         color="#EDE6D6"
       />
       <pointLight
         position={[0, 18, -22]}
-        intensity={36}
-        distance={65}
+        intensity={2.4}
+        decay={0}
+        distance={85}
         color="#EDE6D6"
       />
 

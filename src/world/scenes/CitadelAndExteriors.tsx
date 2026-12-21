@@ -58,23 +58,23 @@ export function CitadelAndExteriors({
 
   const sharedMats = useMemo(() => {
     const stone = new THREE.MeshStandardMaterial({
-      color: '#5C5349',
-      roughness: 0.88,
-      metalness: 0.08,
+      color: '#7C7062',
+      roughness: 0.82,
+      metalness: 0.1,
       bumpMap: detailTexture,
       bumpScale: 0.35,
     });
     const basalt = new THREE.MeshStandardMaterial({
-      color: '#2B2520',
-      roughness: 0.82,
-      metalness: 0.14,
+      color: '#3D352E',
+      roughness: 0.78,
+      metalness: 0.16,
       bumpMap: detailTexture,
       bumpScale: 0.25,
     });
     const roof = new THREE.MeshStandardMaterial({
-      color: '#342A23',
-      roughness: 0.72,
-      metalness: 0.24,
+      color: '#4D3D31',
+      roughness: 0.68,
+      metalness: 0.26,
     });
     const brass = new THREE.MeshStandardMaterial({
       color: '#C9A24B',
@@ -200,6 +200,21 @@ export function CitadelAndExteriors({
     <group>
       {/* THE CITADEL OF ARIAVIS (~140 units wide on Crown Tor plateau) */}
       <group position={[0, crownY, 0]}>
+        {/* Warm dawn torchlight & golden bounce illuminating front battlements */}
+        <pointLight
+          position={[-32, 46, 86]}
+          intensity={1.35}
+          decay={0}
+          distance={260}
+          color="#F6E7B4"
+        />
+        <pointLight
+          position={[0, 18, 62]}
+          intensity={1.1}
+          decay={0}
+          distance={120}
+          color="#E8B04A"
+        />
         {/* Stepped Citadel foundation terrace */}
         <mesh
           position={[0, 4, 0]}
