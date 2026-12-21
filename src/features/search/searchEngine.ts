@@ -1,5 +1,8 @@
 import MiniSearch from 'minisearch';
-import generatedIndex from '@/content/generated/search-index.json';
+import {
+  mergeProjectBodies,
+  resolveWritingBody,
+} from '@/content/contentBodies';
 import { getPortfolioData } from '@/content/portfolioData';
 
 export interface SearchDocument {
@@ -15,56 +18,33 @@ export interface SearchDocument {
   readonly body: string;
 }
 
-interface RawSearchRecord {
-  kind: 'project' | 'writing' | 'design' | 'about';
-  slug: string;
-  route: string;
-  title: string;
-  category?: string;
-  summary: string;
-  tags: string[];
-  body?: string;
-}
-
 export function buildSearchDocuments(): SearchDocument[] {
-  const raw = generatedIndex as RawSearchRecord[];
   const portfolio = getPortfolioData();
 
-  // Combine generated production index with DEV fixtures only when running in dev/test
-  if (raw.length > 0 && !portfolio.usingFixtures) {
-    return raw.map((item) => ({
-      id: `${item.kind}:${item.slug}`,
-      kind: item.kind,
-      slug: item.slug,
-      route: item.route,
-      title: item.title,
-      category: item.category ?? item.kind,
-      summary: item.summary,
-      tags: item.tags ?? [],
-      tagsText: (item.tags ?? []).join(' '),
-      body: item.body ?? '',
-    }));
-  }
-
   const docs: SearchDocument[] = [
-    ...portfolio.projects.map((p) => ({
-      id: `project:${p.slug}`,
-      kind: 'project' as const,
-      slug: p.slug,
-      route: `/projects/${p.slug}`,
-      title: p.title,
-      category: p.world.region,
-      summary: p.summary,
-      tags: p.stack.map((s) => s.name),
-      tagsText: p.stack.map((s) => s.name).join(' '),
-      body: [
-        p.sections.problem,
-        p.sections.architecture,
-        p.sections.implementation,
-      ]
-        .filter(Boolean)
-        .join(' '),
-    })),
+    ...portfolio.projects.map((p) => {
+      const merged = mergeProjectBodies(p);
+      return {
+        id: `project:${p.slug}`,
+        kind: 'project' as const,
+        slug: p.slug,
+        route: `/projects/${p.slug}`,
+        title: p.title,
+        category: p.world.region,
+        summary: p.summary,
+        tags: p.stack.map((s) => s.name),
+        tagsText: p.stack.map((s) => s.name).join(' '),
+        body: [
+          merged.sections.problem,
+          merged.sections.motivation,
+          merged.sections.architecture,
+          merged.sections.methodology,
+          merged.sections.implementation,
+        ]
+          .filter(Boolean)
+          .join(' '),
+      };
+    }),
     ...portfolio.writing.map((w) => ({
       id: `writing:${w.slug}`,
       kind: 'writing' as const,
@@ -75,7 +55,7 @@ export function buildSearchDocuments(): SearchDocument[] {
       summary: w.summary,
       tags: w.tags,
       tagsText: w.tags.join(' '),
-      body: w.body,
+      body: resolveWritingBody(w.slug, w.body),
     })),
     ...portfolio.designs.map((d) => ({
       id: `design:${d.slug}`,
@@ -97,16 +77,35 @@ export function buildSearchDocuments(): SearchDocument[] {
       kind: 'about',
       slug: 'skills',
       route: '/about/skills',
-      title: 'Skills & Technical Evidence',
+      title: 'Skills & Technical Tools',
       category: 'Chronicles',
       summary:
-        'Technical categories mapped directly to documented project work.',
+        'Grouped technical capabilities linked to documented project dossiers.',
       tags: portfolio.about.skills.coreStrengths,
       tagsText: portfolio.about.skills.categories
         .flatMap((c) => c.skills)
         .join(' '),
       body: portfolio.about.skills.categories
         .map((c) => `${c.name}: ${c.skills.join(', ')}`)
+        .join(' '),
+    });
+  }
+
+  if (portfolio.about.experience) {
+    docs.push({
+      id: 'about:experience',
+      kind: 'about',
+      slug: 'experience',
+      route: '/about/experience',
+      title: 'Experience & Positions',
+      category: 'Chronicles',
+      summary: 'Roles, internships, leadership, and milestones.',
+      tags: portfolio.about.experience.items.map((i) => i.organisation),
+      tagsText: portfolio.about.experience.items
+        .map((i) => `${i.title} ${i.organisation}`)
+        .join(' '),
+      body: portfolio.about.experience.items
+        .map((i) => `${i.title} ${i.organisation} ${i.bullets.join(' ')}`)
         .join(' '),
     });
   }

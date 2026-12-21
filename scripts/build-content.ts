@@ -195,13 +195,11 @@ async function main(): Promise<void> {
   const manifest = {
     site: bundle.site,
     regions: bundle.regions,
-    slots: bundle.slots,
-    placement: bundle.placement,
+    placement: { placements: bundle.placement.placements },
     projects: resolvedProjects.map((item) => item.manifestProject),
     writing: resolvedWriting.map((item) => item.manifestWriting),
     designs: resolvedDesigns,
     about: manifestAbout,
-    routes,
   };
 
   const bodies = {
@@ -223,16 +221,6 @@ async function main(): Promise<void> {
       category: p.frontmatter.world.region,
       summary: p.frontmatter.summary,
       tags: p.frontmatter.stack.map((s) => s.name),
-      body: [
-        p.sections.problem,
-        p.sections.motivation,
-        p.sections.architecture,
-        p.sections.methodology,
-        p.sections.implementation,
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .slice(0, 4000),
     })),
     ...bundle.writing.map((w) => ({
       kind: 'writing' as const,
@@ -242,7 +230,6 @@ async function main(): Promise<void> {
       category: w.frontmatter.category,
       summary: w.frontmatter.summary,
       tags: w.frontmatter.tags ?? [w.frontmatter.category],
-      body: w.body.slice(0, 4000),
     })),
     ...bundle.designs.map((d) => ({
       kind: 'design' as const,

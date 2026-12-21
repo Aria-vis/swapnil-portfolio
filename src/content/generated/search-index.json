@@ -6,8 +6,7 @@
     "title": "Backprop",
     "category": "ironwood",
     "summary": "",
-    "tags": [],
-    "body": ""
+    "tags": []
   },
   {
     "kind": "project",
@@ -20,8 +19,7 @@
       "PyTorch",
       "Python",
       "Transformers"
-    ],
-    "body": "- Decoder-only Transformer (GPT) implemented directly in PyTorch without external modeling wrappers.\n- Incorporates FlashAttention, Weight Tying between input embeddings and output projection heads, and Pre-LayerNorm residual pathways. - Features Zero-RAM memory-mapped dataloading for large token corpora.\n- Includes a custom checkpoint importer compatible with official OpenAI GPT-2 weights."
+    ]
   },
   {
     "kind": "project",
@@ -33,8 +31,7 @@
     "tags": [
       "Python",
       "NumPy"
-    ],
-    "body": "- Built from the ground up in pure Python and NumPy without high-level ML classifier libraries.\n- Applies Laplace smoothing to handle unseen vocabulary probabilities and computes posteriors in log-probability space for numerical stability."
+    ]
   },
   {
     "kind": "project",
@@ -52,8 +49,7 @@
       "Uplift Modeling",
       "A/B Testing",
       "Streamlit"
-    ],
-    "body": "Evaluating randomized marketing experiments goes beyond average treatment effects: teams must answer whether the email worked, who responds positively, and whether targeted sending is net profitable. - Audited the Hillstrom MineThatData experiment (`n ≈ 43,000` customers) using randomization checks, covariate balance diagnostics, power analysis, and FDR-corrected subgroup tests.\n- Trained and compared XGBoost T-Learner and S-Learner uplift models via held-out Qini AUC and bootstrap cost modeling at ~$0.30/email. - Published an interactive Streamlit dashboard displaying treatment heterogeneity, Qini uplift curves, and profit-validated targeting thresholds."
+    ]
   },
   {
     "kind": "project",
@@ -72,8 +68,7 @@
       "SQLite",
       "Pytest",
       "Bootstrap Evaluation"
-    ],
-    "body": "Evaluating whether multi-step RAG query rewriting or hierarchical indexing genuinely outperforms dense retrieval requires controlled statistical benchmarking across ranking quality, query time, and LLM use rather than framework abstractions. - Core retrievers implemented directly from scratch without LangChain, LlamaIndex, or Haystack.\n- Implements 11 retrieval pipelines: BM25, dense retrieval (`BAAI/bge-small-en-v1.5` with FAISS), hybrid RRF, dense and hybrid cross-encoder reranking, Multi-Query, RAG-Fusion, HyDE, Step-Back, Query Decomposition, and KMeans-based RAPTOR.\n- Uses SHA-256 SQLite response caching and estimated uncached-latency accounting for reproducible runs. - Executed 31 dataset-method runs across SciFact, NFCorpus, and a 300-query HotpotQA subset.\n- Reported Recall@k, MRR@10, nDCG@10, and All-Gold Recall@k with paired 1,000-resample bootstrap confidence intervals and Bonferroni multiple-testing adjustment against the dense baseline. - Backed by 59 Pytest unit tests validating retrieval pipelines, SQLite SHA-256 caching, and statistical comparison harnesses."
+    ]
   },
   {
     "kind": "project",
@@ -82,8 +77,236 @@
     "title": "Vriksha",
     "category": "gilt-plains",
     "summary": "\"Google Maps for trees and plants\" across India for everyday, puja, festival, and home remedy needs.",
-    "tags": [],
-    "body": ""
+    "tags": []
+  },
+  {
+    "kind": "writing",
+    "slug": "a-fortune",
+    "route": "/writing/a-fortune",
+    "title": "A Fortune",
+    "category": "Poetry",
+    "summary": "How, I of all souls, have stumbled upon this fortune, When neither my smile nor my words are in control?",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "a-lovers-dream",
+    "route": "/writing/a-lovers-dream",
+    "title": "A Lover's Dream",
+    "category": "Poetry",
+    "summary": "Dream of thee that lies beneath, an imagination to turn into reality. Greenwood, birds, berries, and thou lust;…",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "all-over-again",
+    "route": "/writing/all-over-again",
+    "title": "All Over Again",
+    "category": "Poetry",
+    "summary": "And if life had to start all over again, I wouldn't hesitate to wish her name;",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "anchor",
+    "route": "/writing/anchor",
+    "title": "Anchor",
+    "category": "Poetry",
+    "summary": "As if from thin air conjured, thou appear, A mysterie, with charm divinely glowing;",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "apart",
+    "route": "/writing/apart",
+    "title": "Apart",
+    "category": "Poetry",
+    "summary": "Am I still there (if I ever was), Somewhere dwelling, within peaceful heart?",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "for-i-am-the-palette",
+    "route": "/writing/for-i-am-the-palette",
+    "title": "For I am the Palette, You the Colour of Life",
+    "category": "Poetry",
+    "summary": "I've seen you in shades, in whispers and gleams, And believe me, my love, you're the finest in each dream.",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "i-envy-this-distance",
+    "route": "/writing/i-envy-this-distance",
+    "title": "I Envy This Distance",
+    "category": "Poetry",
+    "summary": "I envy the shadow that tendeth thy feet, The earth that supporteth thy stride;",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "if",
+    "route": "/writing/if",
+    "title": "IF",
+    "category": "Poetry",
+    "summary": "If I were a deer, I’d be the one to go first through the untravelled bush, taking the bite of the thorns against…",
+    "tags": [
+      "Poetry",
+      "Prose Poem"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "illumination",
+    "route": "/writing/illumination",
+    "title": "Illumination",
+    "category": "Poetry",
+    "summary": "The ability to see that we all idolize, Won't exist, had there been no light.",
+    "tags": [
+      "Poetry",
+      "Reflection"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "in-the-midst-of-change",
+    "route": "/writing/in-the-midst-of-change",
+    "title": "In the Midst of Change",
+    "category": "Poetry",
+    "summary": "Some novel faces, new experiences indeed, And here I stand, in a maze of confusion, naive.",
+    "tags": [
+      "Poetry",
+      "Reflection"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "intersection",
+    "route": "/writing/intersection",
+    "title": "Intersection",
+    "category": "Poetry",
+    "summary": "Did you feel it too? When we first met You brought me out of the crowd, as if I was perfect.",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "jewel",
+    "route": "/writing/jewel",
+    "title": "Jewel",
+    "category": "Prose & Verse",
+    "summary": "You see, I read somewhere— is it not a wonder how humanity may weave endless verses of love, and yet never find…",
+    "tags": [
+      "Prose",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "nightmare",
+    "route": "/writing/nightmare",
+    "title": "Nightmare",
+    "category": "Poetry",
+    "summary": "All was just fine; I was fast asleep, Suddenly, I felt gravity dragging me deep.",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "perception",
+    "route": "/writing/perception",
+    "title": "Perception",
+    "category": "Poetry",
+    "summary": "Do you perceive me, as I’ve been perceiving you every day? The diligence, the tenderness, the emotions I convey…",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "shakespeares-birthday-tribute",
+    "route": "/writing/shakespeares-birthday-tribute",
+    "title": "Shakespeare's Birthday Tribute",
+    "category": "Literary Tribute",
+    "summary": "O noble Bard, thou art the shining light, Whose quill did dance upon the parchment white.",
+    "tags": [
+      "Tribute",
+      "Literature",
+      "Shakespeare"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "the-alchemy-of-her",
+    "route": "/writing/the-alchemy-of-her",
+    "title": "The Alchemy of Her",
+    "category": "Poetry",
+    "summary": "They speak of you in passing, slight and small, A casual word, a brief, replaceable thing;",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "the-coming-of-an-angel",
+    "route": "/writing/the-coming-of-an-angel",
+    "title": "The Coming of an Angel",
+    "category": "Poetry",
+    "summary": "Was not it wondrous, yet a mysterie too The welkin, the sea did change their hue?",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "why-shant-we-lie-beneath",
+    "route": "/writing/why-shant-we-lie-beneath",
+    "title": "Why Shan't We Lie Beneath?",
+    "category": "Poetry",
+    "summary": "Don’t you wonder if it would change— Thoughts, values, expressions restrained?",
+    "tags": [
+      "Poetry",
+      "Reflection"
+    ]
+  },
+  {
+    "kind": "writing",
+    "slug": "yearning",
+    "route": "/writing/yearning",
+    "title": "Yearning",
+    "category": "Poetry",
+    "summary": "As the days grow heavy with haste and unspoken dreams, Has not time threaded itself into a ceaseless waltz of lo…",
+    "tags": [
+      "Poetry",
+      "Verse"
+    ]
   },
   {
     "kind": "about",

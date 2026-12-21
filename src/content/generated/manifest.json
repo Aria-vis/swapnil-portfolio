@@ -91,248 +91,6 @@
       "colour": "#8E1B1F"
     }
   ],
-  "slots": [
-    {
-      "id": "ah-01",
-      "region": "aurelian-highlands",
-      "position": {
-        "x": -340,
-        "z": -640
-      },
-      "preferredArchetypes": [
-        "observatory",
-        "watchtower"
-      ]
-    },
-    {
-      "id": "ah-02",
-      "region": "aurelian-highlands",
-      "position": {
-        "x": -80,
-        "z": -760
-      },
-      "preferredArchetypes": [
-        "watchtower",
-        "ruined-abbey"
-      ]
-    },
-    {
-      "id": "ah-03",
-      "region": "aurelian-highlands",
-      "position": {
-        "x": 240,
-        "z": -680
-      },
-      "preferredArchetypes": [
-        "observatory",
-        "ruined-abbey"
-      ]
-    },
-    {
-      "id": "ah-04",
-      "region": "aurelian-highlands",
-      "position": {
-        "x": 520,
-        "z": -560
-      },
-      "preferredArchetypes": [
-        "watchtower",
-        "observatory"
-      ]
-    },
-    {
-      "id": "sc-01",
-      "region": "saltglass-coast",
-      "position": {
-        "x": -420,
-        "z": 720
-      },
-      "preferredArchetypes": [
-        "lighthouse-harbour",
-        "shipyard"
-      ]
-    },
-    {
-      "id": "sc-02",
-      "region": "saltglass-coast",
-      "position": {
-        "x": -160,
-        "z": 780
-      },
-      "preferredArchetypes": [
-        "shipyard",
-        "lighthouse-harbour"
-      ]
-    },
-    {
-      "id": "sc-03",
-      "region": "saltglass-coast",
-      "position": {
-        "x": 110,
-        "z": 740
-      },
-      "preferredArchetypes": [
-        "lighthouse-harbour",
-        "bridge-fortress"
-      ]
-    },
-    {
-      "id": "sc-04",
-      "region": "saltglass-coast",
-      "position": {
-        "x": -660,
-        "z": 660
-      },
-      "preferredArchetypes": [
-        "shipyard",
-        "watchtower"
-      ]
-    },
-    {
-      "id": "iw-01",
-      "region": "ironwood",
-      "position": {
-        "x": -720,
-        "z": -260
-      },
-      "preferredArchetypes": [
-        "forge",
-        "bridge-fortress"
-      ]
-    },
-    {
-      "id": "iw-02",
-      "region": "ironwood",
-      "position": {
-        "x": -840,
-        "z": -40
-      },
-      "preferredArchetypes": [
-        "waterwheel-mill",
-        "forge"
-      ]
-    },
-    {
-      "id": "iw-03",
-      "region": "ironwood",
-      "position": {
-        "x": -460,
-        "z": -120
-      },
-      "preferredArchetypes": [
-        "bridge-fortress",
-        "watchtower"
-      ]
-    },
-    {
-      "id": "iw-04",
-      "region": "ironwood",
-      "position": {
-        "x": -760,
-        "z": 360
-      },
-      "preferredArchetypes": [
-        "waterwheel-mill",
-        "ruined-abbey"
-      ]
-    },
-    {
-      "id": "gp-01",
-      "region": "gilt-plains",
-      "position": {
-        "x": 420,
-        "z": -180
-      },
-      "preferredArchetypes": [
-        "walled-hamlet",
-        "windmill-grange"
-      ]
-    },
-    {
-      "id": "gp-02",
-      "region": "gilt-plains",
-      "position": {
-        "x": 760,
-        "z": -120
-      },
-      "preferredArchetypes": [
-        "windmill-grange",
-        "walled-hamlet"
-      ]
-    },
-    {
-      "id": "gp-03",
-      "region": "gilt-plains",
-      "position": {
-        "x": 840,
-        "z": 220
-      },
-      "preferredArchetypes": [
-        "walled-hamlet",
-        "bridge-fortress"
-      ]
-    },
-    {
-      "id": "gp-04",
-      "region": "gilt-plains",
-      "position": {
-        "x": 420,
-        "z": 180
-      },
-      "preferredArchetypes": [
-        "windmill-grange",
-        "observatory"
-      ]
-    },
-    {
-      "id": "tr-01",
-      "region": "tinkers-reach",
-      "position": {
-        "x": 340,
-        "z": 540
-      },
-      "preferredArchetypes": [
-        "forge",
-        "observatory"
-      ]
-    },
-    {
-      "id": "tr-02",
-      "region": "tinkers-reach",
-      "position": {
-        "x": 560,
-        "z": 440
-      },
-      "preferredArchetypes": [
-        "observatory",
-        "waterwheel-mill"
-      ]
-    },
-    {
-      "id": "tr-03",
-      "region": "tinkers-reach",
-      "position": {
-        "x": 760,
-        "z": 580
-      },
-      "preferredArchetypes": [
-        "forge",
-        "bridge-fortress"
-      ]
-    },
-    {
-      "id": "tr-04",
-      "region": "tinkers-reach",
-      "position": {
-        "x": 480,
-        "z": 720
-      },
-      "preferredArchetypes": [
-        "windmill-grange",
-        "forge"
-      ]
-    }
-  ],
   "placement": {
     "placements": [
       {
@@ -407,9 +165,7 @@
         "accent": "#E8B04A",
         "placementSource": "region-slot"
       }
-    ],
-    "settlements": [],
-    "errors": []
+    ]
   },
   "projects": [
     {
@@ -615,7 +371,313 @@
       }
     }
   ],
-  "writing": [],
+  "writing": [
+    {
+      "slug": "a-fortune",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "A Fortune",
+      "category": "Poetry",
+      "publishedAt": "2026-04-10",
+      "summary": "How, I of all souls, have stumbled upon this fortune, When neither my smile nor my words are in control?",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "a-lovers-dream",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "A Lover's Dream",
+      "category": "Poetry",
+      "publishedAt": "2024-10-25",
+      "summary": "Dream of thee that lies beneath, an imagination to turn into reality. Greenwood, birds, berries, and thou lust;…",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "all-over-again",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "All Over Again",
+      "category": "Poetry",
+      "publishedAt": "2026-04-10",
+      "summary": "And if life had to start all over again, I wouldn't hesitate to wish her name;",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "anchor",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Anchor",
+      "category": "Poetry",
+      "publishedAt": "2024-11-06",
+      "summary": "As if from thin air conjured, thou appear, A mysterie, with charm divinely glowing;",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "apart",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Apart",
+      "category": "Poetry",
+      "publishedAt": "2024-10-26",
+      "summary": "Am I still there (if I ever was), Somewhere dwelling, within peaceful heart?",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "for-i-am-the-palette",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "For I am the Palette, You the Colour of Life",
+      "category": "Poetry",
+      "publishedAt": "2026-04-08",
+      "summary": "I've seen you in shades, in whispers and gleams, And believe me, my love, you're the finest in each dream.",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "i-envy-this-distance",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "I Envy This Distance",
+      "category": "Poetry",
+      "publishedAt": "2026-04-08",
+      "summary": "I envy the shadow that tendeth thy feet, The earth that supporteth thy stride;",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "if",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "IF",
+      "category": "Poetry",
+      "publishedAt": "2026-04-08",
+      "summary": "If I were a deer, I’d be the one to go first through the untravelled bush, taking the bite of the thorns against…",
+      "tags": [
+        "Poetry",
+        "Prose Poem"
+      ],
+      "readingMinutes": 2
+    },
+    {
+      "slug": "illumination",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Illumination",
+      "category": "Poetry",
+      "publishedAt": "2024-10-25",
+      "summary": "The ability to see that we all idolize, Won't exist, had there been no light.",
+      "tags": [
+        "Poetry",
+        "Reflection"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "in-the-midst-of-change",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "In the Midst of Change",
+      "category": "Poetry",
+      "publishedAt": "2024-11-08",
+      "summary": "Some novel faces, new experiences indeed, And here I stand, in a maze of confusion, naive.",
+      "tags": [
+        "Poetry",
+        "Reflection"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "intersection",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Intersection",
+      "category": "Poetry",
+      "publishedAt": "2024-10-25",
+      "summary": "Did you feel it too? When we first met You brought me out of the crowd, as if I was perfect.",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "jewel",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Jewel",
+      "category": "Prose & Verse",
+      "publishedAt": "2026-04-08",
+      "summary": "You see, I read somewhere— is it not a wonder how humanity may weave endless verses of love, and yet never find…",
+      "tags": [
+        "Prose",
+        "Verse"
+      ],
+      "readingMinutes": 2
+    },
+    {
+      "slug": "nightmare",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Nightmare",
+      "category": "Poetry",
+      "publishedAt": "2024-10-25",
+      "summary": "All was just fine; I was fast asleep, Suddenly, I felt gravity dragging me deep.",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "perception",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Perception",
+      "category": "Poetry",
+      "publishedAt": "2024-10-25",
+      "summary": "Do you perceive me, as I’ve been perceiving you every day? The diligence, the tenderness, the emotions I convey…",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "shakespeares-birthday-tribute",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Shakespeare's Birthday Tribute",
+      "category": "Literary Tribute",
+      "publishedAt": "2024-11-13",
+      "summary": "O noble Bard, thou art the shining light, Whose quill did dance upon the parchment white.",
+      "tags": [
+        "Tribute",
+        "Literature",
+        "Shakespeare"
+      ],
+      "readingMinutes": 2
+    },
+    {
+      "slug": "the-alchemy-of-her",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "The Alchemy of Her",
+      "category": "Poetry",
+      "publishedAt": "2026-12-21",
+      "summary": "They speak of you in passing, slight and small, A casual word, a brief, replaceable thing;",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "the-coming-of-an-angel",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "The Coming of an Angel",
+      "category": "Poetry",
+      "publishedAt": "2024-11-13",
+      "summary": "Was not it wondrous, yet a mysterie too The welkin, the sea did change their hue?",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "why-shant-we-lie-beneath",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Why Shan't We Lie Beneath?",
+      "category": "Poetry",
+      "publishedAt": "2024-10-26",
+      "summary": "Don’t you wonder if it would change— Thoughts, values, expressions restrained?",
+      "tags": [
+        "Poetry",
+        "Reflection"
+      ],
+      "readingMinutes": 1
+    },
+    {
+      "slug": "yearning",
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "title": "Yearning",
+      "category": "Poetry",
+      "publishedAt": "2026-04-10",
+      "summary": "As the days grow heavy with haste and unspoken dreams, Has not time threaded itself into a ceaseless waltz of lo…",
+      "tags": [
+        "Poetry",
+        "Verse"
+      ],
+      "readingMinutes": 1
+    }
+  ],
   "designs": [],
   "about": {
     "education": {
@@ -779,20 +841,5 @@
       "updatedAt": "2026-12-21",
       "contactDetailsConfirmed": true
     }
-  },
-  "routes": [
-    "/",
-    "/projects",
-    "/projects/backprop",
-    "/projects/bards-llm",
-    "/projects/naive-bayes-from-scratch",
-    "/projects/persuadable",
-    "/projects/rag-ablation-lab",
-    "/projects/vriksha",
-    "/writing",
-    "/designs",
-    "/about",
-    "/contact",
-    "/credits"
-  ]
+  }
 }

@@ -107,16 +107,20 @@ export function ArchiveShell({
         />
       </mesh>
 
-      {/* Interactive bound scrolls placed along reading alcoves */}
-      {articles.slice(0, 10).map((article, idx) => {
+      {/* Interactive bound scrolls placed along reading alcoves (2 tiers x 5 bays x 2 sides = 20 slots) */}
+      {articles.slice(0, 20).map((article, idx) => {
+        const shelfTier = Math.floor(idx / 10);
         const side = idx % 2 === 0 ? -1 : 1;
-        const bayIndex = Math.floor(idx / 2);
-        const zPos = bayZs[bayIndex % bayZs.length] ?? 0;
+        const bayIndex = Math.floor((idx % 10) / 2);
+        const zPos =
+          (bayZs[bayIndex % bayZs.length] ?? 0) +
+          (shelfTier === 1 ? 1.5 : -1.5);
+        const yPos = shelfTier === 0 ? 6.4 : 11.4;
         const isHovered = hoveredSlug === article.slug;
         return (
           <group
             key={article.slug}
-            position={[side * 14.8, 7.2, zPos]}
+            position={[side * 14.8, yPos, zPos]}
             onPointerOver={(event) => {
               event.stopPropagation();
               setHoveredSlug(article.slug);
