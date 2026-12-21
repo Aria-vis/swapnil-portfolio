@@ -26,7 +26,6 @@ interface TocItem {
 
 export function ProjectDossierView({
   project: projectProp,
-  regionName,
   prevProject,
   nextProject,
   onSelectProject,
@@ -110,8 +109,9 @@ export function ProjectDossierView({
           <section id="dossier-overview" className={styles.section}>
             <Panel surface="basalt" className={styles.heroPanel}>
               <div className={styles.metaChips}>
-                <Chip active>{regionName ?? project.world.region}</Chip>
-                <Chip>{project.world.archetype}</Chip>
+                <Chip active>
+                  {project.depth === 'showcase' ? 'Showcase' : 'Compact'}
+                </Chip>
                 {project.projectStatus && <Chip>{project.projectStatus}</Chip>}
                 {project.timeframe && <Chip>{project.timeframe}</Chip>}
                 {project.isFixture && <Chip>Dev Fixture</Chip>}

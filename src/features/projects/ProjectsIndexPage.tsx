@@ -6,27 +6,18 @@ import styles from './ProjectsIndexPage.module.css';
 
 export function ProjectsIndexPage() {
   const data = getPortfolioData();
-  const [selectedRegion, setSelectedRegion] = useState<string | null>(null);
   const [selectedDepth, setSelectedDepth] = useState<
     'all' | 'showcase' | 'compact'
   >('all');
 
-  const regionNames = useMemo(
-    () => new Map(data.regions.map((r) => [r.id, r.name])),
-    [data.regions],
-  );
-
   const visibleProjects = useMemo(() => {
     return data.projects.filter((project) => {
-      if (selectedRegion && project.world.region !== selectedRegion) {
-        return false;
-      }
       if (selectedDepth !== 'all' && project.depth !== selectedDepth) {
         return false;
       }
       return true;
     });
-  }, [data.projects, selectedDepth, selectedRegion]);
+  }, [data.projects, selectedDepth]);
 
   return (
     <div className={styles.page}>
@@ -35,7 +26,7 @@ export function ProjectsIndexPage() {
           <h1>The Map of Ariaros</h1>
           <p className={styles.subtitle}>
             Technical Projects — {data.projects.length} project
-            {data.projects.length === 1 ? '' : 's'} across Ariaros
+            {data.projects.length === 1 ? '' : 's'}
           </p>
         </div>
         <ButtonLink to="/about/resume" variant="secondary" iconLeft="resume">
@@ -46,43 +37,17 @@ export function ProjectsIndexPage() {
       <Divider />
 
       <div className={styles.filters}>
-        <div
-          className={styles.chipGroup}
-          role="group"
-          aria-label="Filter projects by region"
-        >
-          <Chip
-            active={selectedRegion === null}
-            onClick={() => setSelectedRegion(null)}
-          >
-            All Regions
-          </Chip>
-          {data.regions.map((region) => (
-            <Chip
-              key={region.id}
-              active={selectedRegion === region.id}
-              onClick={() =>
-                setSelectedRegion(
-                  selectedRegion === region.id ? null : region.id,
-                )
-              }
-            >
-              {region.name}
-            </Chip>
-          ))}
-        </div>
-
         {data.projects.length > 0 && (
           <div
             className={styles.chipGroup}
             role="group"
-            aria-label="Filter by dossier depth"
+            aria-label="Filter projects by depth"
           >
             <Chip
               active={selectedDepth === 'all'}
               onClick={() => setSelectedDepth('all')}
             >
-              All Depths
+              All Projects ({data.projects.length})
             </Chip>
             <Chip
               active={selectedDepth === 'showcase'}
@@ -105,7 +70,7 @@ export function ProjectsIndexPage() {
           <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
             {data.projects.length === 0
               ? 'Technical project dossiers are being prepared and verified before publication.'
-              : 'No projects match the current region or depth filter.'}
+              : 'No projects match the current depth filter.'}
           </p>
         </Panel>
       ) : (
@@ -114,12 +79,13 @@ export function ProjectsIndexPage() {
             <Panel key={project.slug} surface="basalt" className={styles.card}>
               <div className={styles.cardMeta}>
                 <span className={styles.regionLabel}>
-                  {regionNames.get(project.world.region) ??
-                    project.world.region}
+                  {project.depth === 'showcase' ? 'Showcase' : 'Compact'}
                 </span>
-                <span className={styles.archetype}>
-                  {project.world.archetype}
-                </span>
+                {project.projectStatus && (
+                  <span className={styles.archetype}>
+                    {project.projectStatus}
+                  </span>
+                )}
               </div>
 
               <h2 className={styles.cardTitle}>

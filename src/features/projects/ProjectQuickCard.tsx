@@ -18,7 +18,6 @@ export interface ProjectQuickCardProps {
  */
 export function ProjectQuickCard({
   project,
-  regionName,
   onOpenDossier,
   onPrev,
   onNext,
@@ -27,8 +26,9 @@ export function ProjectQuickCard({
   return (
     <div className={styles.wrap}>
       <div className={styles.badgeRow}>
-        <Chip active>{project.world.archetype}</Chip>
-        <Chip>{regionName ?? project.world.region}</Chip>
+        <Chip active>
+          {project.depth === 'showcase' ? 'Showcase' : 'Compact'}
+        </Chip>
         {project.projectStatus && <Chip>{project.projectStatus}</Chip>}
       </div>
 

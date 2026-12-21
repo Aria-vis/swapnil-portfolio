@@ -2,11 +2,11 @@
   position: fixed;
   inset: 0;
   top: var(--wayfinder-height);
-  z-index: 820;
+  z-index: 960;
   display: grid;
   place-items: center;
   padding: var(--space-4);
-  background: rgb(11 10 9 / 84%);
+  background: rgb(11 10 9 / 86%);
   backdrop-filter: blur(4px);
 }
 

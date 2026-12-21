@@ -32,9 +32,7 @@ export interface MapHudProps {
  * Includes the P0 collapsible Project Index and landmark Dossier Drawer preview.
  */
 export function MapHud({
-  regions,
   projects,
-  activeRegion,
   selectedProject,
   focusedSlug,
   onSelectRegion,
@@ -44,19 +42,21 @@ export function MapHud({
 }: MapHudProps) {
   const [indexOpen, setIndexOpen] = useState(true);
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const [depthFilter, setDepthFilter] = useState<
+    'all' | 'showcase' | 'compact'
+  >('all');
   const portfolio = useMemo(() => getPortfolioData(), []);
-  const regionNameMap = useMemo(
-    () => new Map(regions.map((r) => [r.id, r.name])),
-    [regions],
+  const depthBySlug = useMemo(
+    () => new Map(portfolio.projects.map((p) => [p.slug, p.depth])),
+    [portfolio.projects],
   );
 
-  const visibleProjects = useMemo(
-    () =>
-      activeRegion
-        ? projects.filter((p) => p.region === activeRegion)
-        : projects,
-    [activeRegion, projects],
-  );
+  const visibleProjects = useMemo(() => {
+    if (depthFilter === 'all') {
+      return projects;
+    }
+    return projects.filter((p) => depthBySlug.get(p.slug) === depthFilter);
+  }, [depthBySlug, depthFilter, projects]);
 
   const activeIndex = selectedProject
     ? visibleProjects.findIndex((p) => p.slug === selectedProject.slug)
@@ -139,25 +139,33 @@ export function MapHud({
         <div
           className={styles.chips}
           role="group"
-          aria-label="Filter projects by region"
+          aria-label="Filter highlighted projects"
         >
           <Chip
-            active={activeRegion === null}
-            onClick={() => onSelectRegion(null)}
+            active={depthFilter === 'all'}
+            onClick={() => {
+              onSelectRegion(null);
+              setDepthFilter('all');
+            }}
           >
-            All Regions
+            All Projects ({projects.length})
           </Chip>
-          {regions.map((reg) => (
-            <Chip
-              key={reg.id}
-              active={activeRegion === reg.id}
-              onClick={() =>
-                onSelectRegion(activeRegion === reg.id ? null : reg.id)
-              }
-            >
-              {reg.name}
-            </Chip>
-          ))}
+          <Chip
+            active={depthFilter === 'showcase'}
+            onClick={() =>
+              setDepthFilter(depthFilter === 'showcase' ? 'all' : 'showcase')
+            }
+          >
+            Showcase
+          </Chip>
+          <Chip
+            active={depthFilter === 'compact'}
+            onClick={() =>
+              setDepthFilter(depthFilter === 'compact' ? 'all' : 'compact')
+            }
+          >
+            Compact
+          </Chip>
         </div>
 
         <div className={styles.controls}>
@@ -216,25 +224,22 @@ export function MapHud({
       )}
 
       <Drawer
-        isOpen={selectedProject !== null}
+        isOpen={selectedProject !== null && !dossierIsOpen}
         onClose={() => {
           setExpandedSlug(null);
           onBackToMap();
         }}
         title={selectedProject?.title ?? ''}
         subtitle={
-          selectedProject
-            ? `${selectedProject.archetype} · ${
-                regionNameMap.get(selectedProject.region) ??
-                selectedProject.region
-              }`
-            : undefined
+          fullSelectedProject?.role ??
+          (fullSelectedProject?.depth === 'showcase'
+            ? 'Showcase Project'
+            : 'Project Summary')
         }
       >
         {fullSelectedProject && (
           <ProjectQuickCard
             project={fullSelectedProject}
-            regionName={regionNameMap.get(fullSelectedProject.world.region)}
             onOpenDossier={() => setExpandedSlug(fullSelectedProject.slug)}
             onPrev={handlePrev}
             onNext={handleNext}
@@ -251,11 +256,6 @@ export function MapHud({
           <LazyProjectDossierDialog
             isOpen={dossierIsOpen}
             project={fullSelectedProject}
-            regionName={
-              fullSelectedProject
-                ? regionNameMap.get(fullSelectedProject.world.region)
-                : undefined
-            }
             prevProject={
               prevWorldProject
                 ? { slug: prevWorldProject.slug, title: prevWorldProject.title }

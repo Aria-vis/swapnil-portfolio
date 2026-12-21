@@ -26,7 +26,6 @@ export function HomePage() {
     setMode('intro');
   };
 
-  const regionNames = new Map(data.regions.map((r) => [r.id, r.name]));
   const strengthList = data.about.skills?.coreStrengths?.length
     ? data.about.skills.coreStrengths.slice(0, 6)
     : data.hero.highlights.slice(0, 6);
@@ -84,8 +83,7 @@ export function HomePage() {
               >
                 <div className={styles.cardTop}>
                   <span className={styles.metaTag}>
-                    {regionNames.get(project.world.region) ??
-                      project.world.region}
+                    {project.depth === 'showcase' ? 'Showcase' : 'Project'}
                   </span>
                   {project.role && (
                     <span className={styles.metaTag}>{project.role}</span>

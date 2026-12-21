@@ -9,7 +9,7 @@ import { ProjectQuickCard } from '@/features/projects/ProjectQuickCard';
 import { ProjectsIndexPage } from '@/features/projects/ProjectsIndexPage';
 
 describe('Unit 5b: The Map of Ariaros & Project Dossiers', () => {
-  it('filters projects by region and depth on ProjectsIndexPage with zero axe violations', async () => {
+  it('filters projects cleanly without fictional region labels and passes axe audit', async () => {
     const { container } = render(
       <MemoryRouter>
         <ProjectsIndexPage />
@@ -19,13 +19,13 @@ describe('Unit 5b: The Map of Ariaros & Project Dossiers', () => {
     expect(
       screen.getByRole('heading', { name: /the map of ariaros/i }),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/aurelian highlands/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/gilt plains/i)).not.toBeInTheDocument();
 
-    const coastalChip = screen.getByRole('button', {
-      name: /saltglass coast/i,
-    });
-    fireEvent.click(coastalChip);
-    expect(coastalChip).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/persuadable/i)).toBeInTheDocument();
+    const compactChip = screen.getByRole('button', { name: 'Compact' });
+    fireEvent.click(compactChip);
+    expect(compactChip).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/vriksha/i)).toBeInTheDocument();
     expect(screen.queryByText(/rag ablation lab/i)).not.toBeInTheDocument();
 
     const audit = await axe.run(container);
