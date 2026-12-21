@@ -22,6 +22,10 @@ import {
   type FlightPlan,
 } from './flightPlanner';
 import { mapLocationToInterior } from './interiorPrefetch';
+import {
+  getInteriorInitialVantage,
+  getTowerCameraPose,
+} from '@/world/scenes/interiors/towerLayout';
 import { type WorldFrameSessionState } from './worldSessionState';
 
 export interface CameraRigProps {
@@ -29,6 +33,7 @@ export interface CameraRigProps {
   readonly overrideVantage: CameraVantage | null;
   readonly onFadeMaskChange: (opacity: number) => void;
   readonly onInterruptFlight?: () => void;
+  readonly onRailProgressChange?: (progress: number) => void;
 }
 
 const INTERIOR_LOCATIONS = new Set<WorldLocation>([
@@ -43,6 +48,7 @@ export function CameraRig({
   overrideVantage,
   onFadeMaskChange,
   onInterruptFlight,
+  onRailProgressChange,
 }: CameraRigProps) {
   const getThree = useThree((s) => s.get);
   const location = useWorldStore((s) => s.location);
@@ -82,14 +88,18 @@ export function CameraRig({
       return;
     }
 
-    const baseVantage = overrideVantage ?? getLocationVantage(location);
+    const targetInterior = mapLocationToInterior(location);
+    sess.activeInterior = targetInterior;
+
+    const baseVantage =
+      overrideVantage ??
+      (targetInterior
+        ? getInteriorInitialVantage(targetInterior, sess.railProgress)
+        : getLocationVantage(location));
     const prefs = usePrefsStore.getState();
     const qualityTier = useQualityStore.getState().tier;
     const worldStore = useWorldStore.getState();
     const reducedMotion = Boolean(prefs.reduceMotion);
-
-    const targetInterior = mapLocationToInterior(location);
-    sess.activeInterior = targetInterior;
 
     const endMode: 'stationed' | 'orbit' | 'rail' =
       location === 'map'
@@ -100,8 +110,12 @@ export function CameraRig({
             : 'rail'
           : 'stationed';
 
-    if (!initializedRef.current) {
+    if (
+      !initializedRef.current ||
+      (targetInterior !== null && !overrideVantage)
+    ) {
       initializedRef.current = true;
+      activeFlightRef.current = null;
       applyInstantCameraPose(
         getThree().camera,
         baseVantage.position,
@@ -112,6 +126,7 @@ export function CameraRig({
       sess.lastVantage = baseVantage;
       worldStore.setCameraMode(endMode);
       worldStore.setTransitioning(false);
+      onFadeMaskChange(0);
       return;
     }
 
@@ -338,11 +353,13 @@ export function CameraRig({
           CAMERA_CONFIG.stationed.dollyMax,
         );
       } else if (mode === 'rail') {
-        sess.railProgress = THREE.MathUtils.clamp(
-          sess.railProgress + Math.sign(e.deltaY) * 0.05,
+        const nextProgress = THREE.MathUtils.clamp(
+          sess.railProgress + Math.sign(e.deltaY) * 0.08,
           0,
           1,
         );
+        sess.railProgress = nextProgress;
+        onRailProgressChange?.(nextProgress);
       }
     };
 
@@ -399,7 +416,13 @@ export function CameraRig({
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
     };
-  }, [getThree, onFadeMaskChange, onInterruptFlight, sessionRef]);
+  }, [
+    getThree,
+    onFadeMaskChange,
+    onInterruptFlight,
+    onRailProgressChange,
+    sessionRef,
+  ]);
 
   useFrame((state, rawDelta) => {
     const cam = state.camera;
@@ -518,10 +541,9 @@ export function CameraRig({
     } else if (mode === 'rail') {
       // Smooth interior rail advance along active chamber axis
       if (location === 'about') {
-        const angle = sess.railProgress * Math.PI * 3.2;
-        const y = 12 + sess.railProgress * 46;
-        tmpPosRef.current.set(Math.cos(angle) * 14, y, Math.sin(angle) * 14);
-        tmpTgtRef.current.set(0, y + 2, 0);
+        const { position, target } = getTowerCameraPose(sess.railProgress);
+        tmpPosRef.current.set(position[0], position[1], position[2]);
+        tmpTgtRef.current.set(target[0], target[1], target[2]);
       } else {
         const zSpan = 34 - sess.railProgress * 68;
         tmpPosRef.current.set(0, 8.5, zSpan);

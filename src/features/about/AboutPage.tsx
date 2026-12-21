@@ -18,6 +18,8 @@ const LazyMarkdown = lazy(
 
 export interface AboutPageProps {
   readonly compact?: boolean;
+  readonly chamberOnly?: boolean;
+  readonly chamberBadge?: string;
   readonly activeChapterOverride?: AboutChapter;
   readonly onSelectChapter?: (chapter: AboutChapter) => void;
 }
@@ -39,6 +41,8 @@ const CHAPTER_LABELS: Record<
 
 export function AboutPage({
   compact = false,
+  chamberOnly = false,
+  chamberBadge,
   activeChapterOverride,
   onSelectChapter,
 }: AboutPageProps) {
@@ -100,27 +104,31 @@ export function AboutPage({
   }
 
   return (
-    <div className={compact ? styles.compactWrap : styles.page}>
-      <div className={styles.header}>
-        <div>
-          <h1>The Chronicles of Ariavis</h1>
-          <p className={styles.subtitle}>
-            About {data.ownerName} — Origin, craft, milestones, and resume
-          </p>
-        </div>
-        {data.about.resume && (
-          <a
-            href={data.about.resume.file}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.downloadCta}
-          >
-            View Resume (PDF)
-          </a>
-        )}
-      </div>
+    <div className={compact || chamberOnly ? styles.compactWrap : styles.page}>
+      {!chamberOnly && (
+        <>
+          <div className={styles.header}>
+            <div>
+              <h1>The Chronicles of Ariavis</h1>
+              <p className={styles.subtitle}>
+                About {data.ownerName} — Origin, craft, milestones, and resume
+              </p>
+            </div>
+            {data.about.resume && (
+              <a
+                href={data.about.resume.file}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.downloadCta}
+              >
+                View Resume (PDF)
+              </a>
+            )}
+          </div>
 
-      <Divider />
+          <Divider />
+        </>
+      )}
 
       {availableChapters.length === 0 && !isResumeRequested ? (
         <Panel surface="basalt">
@@ -130,8 +138,8 @@ export function AboutPage({
           </p>
         </Panel>
       ) : (
-        <div className={styles.layout}>
-          {availableChapters.length > 0 && (
+        <div className={chamberOnly ? styles.chaptersCol : styles.layout}>
+          {!chamberOnly && availableChapters.length > 0 && (
             <nav aria-label="Chronicle chapters" className={styles.chapterRail}>
               <Panel surface="basalt" compact>
                 <p className={styles.railTitle}>Tower Chambers</p>
@@ -175,6 +183,10 @@ export function AboutPage({
                 </ul>
               </Panel>
             </nav>
+          )}
+
+          {chamberOnly && chamberBadge && (
+            <p className={styles.chamberBadge}>{chamberBadge}</p>
           )}
 
           <div className={styles.chaptersCol}>

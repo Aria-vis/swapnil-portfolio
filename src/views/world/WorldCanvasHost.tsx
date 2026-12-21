@@ -25,8 +25,8 @@ import {
   PERFORMANCE_THRESHOLDS,
   QUALITY_TIERS,
 } from '@/core/config';
-import { clearIntroSeenStorage } from '@/core/introGate';
 import { isAboutChapter } from '@/core/routeToWorld';
+import { buildJourneyMilestones } from '@/core/skillsEvidence';
 import { readStorage, writeStorage } from '@/core/storage';
 import {
   useOverlayStore,
@@ -35,7 +35,8 @@ import {
   useViewStore,
   useWorldStore,
 } from '@/core/stores';
-import { Button, Chip, Compass, Panel } from '@/ui';
+import { Button, Chip, Panel } from '@/ui';
+import { TOWER_CHAMBER_META } from '@/world/scenes/interiors/towerLayout';
 import { CameraRig } from '@/world/engine/CameraRig';
 import {
   DebugHudOverlay,
@@ -187,7 +188,6 @@ export function WorldCanvasHost() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const toggleView = useViewStore((s) => s.toggleView);
-  const setViewMode = useViewStore((s) => s.setMode);
   const tier = useQualityStore((s) => s.tier);
   const suggestClassic = useQualityStore((s) => s.suggestClassic);
   const dismissClassicSuggestion = useQualityStore(
@@ -236,6 +236,7 @@ export function WorldCanvasHost() {
   const lensDomRefs = useRef<Map<string, HTMLElement>>(new Map());
   const prevLocationRef = useRef(location);
   const activeInteriorRef = useRef<InteriorKind | null>(activeInterior);
+  const wheelSyncedChapterRef = useRef<AboutChapter | null>(null);
 
   const portfolioData = useMemo(() => getPortfolioData(), []);
 
@@ -361,13 +362,6 @@ export function WorldCanvasHost() {
     setOverrideVantage(null);
     void navigate('/projects');
   }, [navigate]);
-
-  const handleReplayIntro = useCallback(() => {
-    clearIntroSeenStorage();
-    void Promise.resolve(navigate('/')).then(() => {
-      setViewMode('intro');
-    });
-  }, [navigate, setViewMode]);
 
   const handleResetView = useCallback(() => {
     setRegionFilter(null);
@@ -502,13 +496,101 @@ export function WorldCanvasHost() {
       ? Math.min(window.devicePixelRatio || 1, tierCfg.dprCap)
       : 1;
 
+  const availableAboutChapters = useMemo<AboutChapter[]>(() => {
+    const milestones = buildJourneyMilestones(
+      portfolioData.about,
+      portfolioData.projects,
+    );
+    const chapters: AboutChapter[] = [];
+    if (portfolioData.about.story) chapters.push('story');
+    if ((portfolioData.about.education?.items.length ?? 0) > 0)
+      chapters.push('education');
+    if ((portfolioData.about.skills?.categories.length ?? 0) > 0)
+      chapters.push('skills');
+    if ((portfolioData.about.experience?.items.length ?? 0) > 0)
+      chapters.push('experience');
+    if (milestones.length >= 3) chapters.push('journey');
+    if (portfolioData.about.resume) chapters.push('resume');
+    return chapters;
+  }, [portfolioData.about, portfolioData.projects]);
+
   const activeAboutChapter: AboutChapter = useMemo(() => {
     const segs = pathname.split('/').filter(Boolean);
-    if (segs[0] === 'about' && segs[1] && isAboutChapter(segs[1])) {
+    if (
+      segs[0] === 'about' &&
+      segs[1] &&
+      isAboutChapter(segs[1]) &&
+      availableAboutChapters.includes(segs[1])
+    ) {
       return segs[1];
     }
-    return 'story';
-  }, [pathname]);
+    return availableAboutChapters[0] ?? 'story';
+  }, [availableAboutChapters, pathname]);
+
+  const activeChamberIndex = useMemo(() => {
+    const idx = availableAboutChapters.indexOf(activeAboutChapter);
+    return idx >= 0 ? idx : 0;
+  }, [activeAboutChapter, availableAboutChapters]);
+
+  useEffect(() => {
+    if (location !== 'about' || availableAboutChapters.length === 0) {
+      return;
+    }
+    if (wheelSyncedChapterRef.current === activeAboutChapter) {
+      wheelSyncedChapterRef.current = null;
+      return;
+    }
+    const maxIdx = Math.max(1, availableAboutChapters.length - 1);
+    sessionRef.current.railProgress =
+      availableAboutChapters.length > 1 ? activeChamberIndex / maxIdx : 0;
+  }, [
+    location,
+    activeAboutChapter,
+    activeChamberIndex,
+    availableAboutChapters.length,
+  ]);
+
+  const handleRailProgressChange = useCallback(
+    (progress: number) => {
+      if (location !== 'about' || availableAboutChapters.length <= 1) {
+        return;
+      }
+      const nextIdx = Math.round(
+        progress * (availableAboutChapters.length - 1),
+      );
+      const nextChapter = availableAboutChapters[nextIdx];
+      if (nextChapter && nextChapter !== activeAboutChapter) {
+        wheelSyncedChapterRef.current = nextChapter;
+        void navigate(
+          nextChapter === 'story' ? '/about' : `/about/${nextChapter}`,
+        );
+      }
+    },
+    [activeAboutChapter, availableAboutChapters, location, navigate],
+  );
+
+  const handleStepChamber = useCallback(
+    (delta: -1 | 1) => {
+      if (availableAboutChapters.length === 0) {
+        return;
+      }
+      const nextIdx = Math.max(
+        0,
+        Math.min(availableAboutChapters.length - 1, activeChamberIndex + delta),
+      );
+      const nextChapter = availableAboutChapters[nextIdx];
+      if (!nextChapter) {
+        return;
+      }
+      const maxIdx = Math.max(1, availableAboutChapters.length - 1);
+      sessionRef.current.railProgress =
+        availableAboutChapters.length > 1 ? nextIdx / maxIdx : 0;
+      void navigate(
+        nextChapter === 'story' ? '/about' : `/about/${nextChapter}`,
+      );
+    },
+    [activeChamberIndex, availableAboutChapters, navigate],
+  );
 
   const activeArticle = useMemo(() => {
     if (primaryOverlay?.type !== 'reading') {
@@ -566,6 +648,7 @@ export function WorldCanvasHost() {
               sessionRef={sessionRef}
               overrideVantage={overrideVantage}
               onFadeMaskChange={setFadeOpacity}
+              onRailProgressChange={handleRailProgressChange}
             />
 
             <group visible={activeInterior === null}>
@@ -610,6 +693,7 @@ export function WorldCanvasHost() {
               {activeInterior === 'tower' && (
                 <LazyTowerShell
                   tier={tier}
+                  chapters={availableAboutChapters}
                   activeChapter={activeAboutChapter}
                   onSelectChapter={(ch) =>
                     void navigate(ch === 'story' ? '/about' : `/about/${ch}`)
@@ -679,7 +763,7 @@ export function WorldCanvasHost() {
           </>
         )}
 
-        {/* Interior Shell Orientation & Synchronized Section Panels (Unit 4e + Phase 5) */}
+        {/* Interior Shell Orientation & Synchronized Chamber / Direct Views */}
         {chamberMeta && (
           <>
             <Panel surface="basalt" className={styles.chamberCard}>
@@ -693,7 +777,9 @@ export function WorldCanvasHost() {
                   fontFamily: 'var(--font-display)',
                 }}
               >
-                {chamberMeta.plain}
+                {activeInterior === 'tower' && availableAboutChapters.length > 0
+                  ? `Chamber ${activeChamberIndex + 1} of ${availableAboutChapters.length} · ${TOWER_CHAMBER_META[activeAboutChapter].title}`
+                  : chamberMeta.plain}
               </p>
               <p
                 style={{
@@ -702,10 +788,35 @@ export function WorldCanvasHost() {
                   color: 'var(--c-text-muted)',
                 }}
               >
-                {chamberMeta.railHint}
+                {activeInterior === 'tower'
+                  ? 'Step Back or Advance Rail (or scroll wheel) to ascend and light each chamber.'
+                  : chamberMeta.railHint}
               </p>
               <div className={styles.row}>
-                {chamberMeta.hasRail && (
+                {activeInterior === 'tower' && (
+                  <>
+                    <Button
+                      variant="secondary"
+                      iconLeft="arrow-left"
+                      disabled={activeChamberIndex <= 0}
+                      onClick={() => handleStepChamber(-1)}
+                    >
+                      Step Back
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      iconRight="arrow-right"
+                      disabled={
+                        activeChamberIndex >= availableAboutChapters.length - 1
+                      }
+                      onClick={() => handleStepChamber(1)}
+                    >
+                      Advance Rail
+                    </Button>
+                  </>
+                )}
+                {(activeInterior === 'archive' ||
+                  activeInterior === 'banner-hall') && (
                   <>
                     <Button
                       variant="secondary"
@@ -731,48 +842,40 @@ export function WorldCanvasHost() {
                     >
                       Advance Rail
                     </Button>
+                    <Button
+                      variant="ghost"
+                      onClick={() => setChamberPanelOpen((open) => !open)}
+                    >
+                      {chamberPanelOpen
+                        ? 'Inspect 3D Room'
+                        : 'Open Section Panel'}
+                    </Button>
                   </>
                 )}
-                <Button
-                  variant="ghost"
-                  onClick={() => setChamberPanelOpen((open) => !open)}
-                >
-                  {chamberPanelOpen ? 'Inspect 3D Room' : 'Open Section Panel'}
-                </Button>
                 <Button variant="primary" onClick={() => void navigate('/')}>
                   Return to Realm
                 </Button>
               </div>
             </Panel>
 
-            {chamberPanelOpen && (
-              <Panel surface="basalt" className={styles.chamberPanel}>
-                <Suspense
-                  fallback={
-                    <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
-                      Opening section panel…
-                    </p>
-                  }
-                >
-                  {activeInterior === 'archive' && (
-                    <LazyWritingPage
-                      compact
-                      onSelectArticle={(slug) =>
-                        void navigate(`/writing/${slug}`)
-                      }
-                    />
-                  )}
-                  {activeInterior === 'banner-hall' && (
-                    <LazyDesignsPage
-                      compact
-                      onSelectDesign={(slug) =>
-                        void navigate(`/designs/${slug}`)
-                      }
-                    />
-                  )}
-                  {activeInterior === 'tower' && (
+            {activeInterior === 'tower' && (
+              <div
+                className={styles.chamberCenter}
+                role="region"
+                aria-label="Active chamber details"
+              >
+                <Panel surface="basalt" className={styles.chamberCenterPanel}>
+                  <Suspense
+                    fallback={
+                      <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
+                        Illuminating chamber…
+                      </p>
+                    }
+                  >
                     <LazyAboutPage
                       compact
+                      chamberOnly
+                      chamberBadge={`Chamber ${activeChamberIndex + 1} of ${Math.max(1, availableAboutChapters.length)} · ${TOWER_CHAMBER_META[activeAboutChapter].floorLabel}`}
                       activeChapterOverride={activeAboutChapter}
                       onSelectChapter={(ch) =>
                         void navigate(
@@ -780,11 +883,61 @@ export function WorldCanvasHost() {
                         )
                       }
                     />
-                  )}
-                  {activeInterior === 'rookery' && <LazyContactPage compact />}
-                </Suspense>
-              </Panel>
+                  </Suspense>
+                </Panel>
+              </div>
             )}
+
+            {activeInterior === 'rookery' && (
+              <div
+                className={styles.chamberCenter}
+                role="region"
+                aria-label="Contact channels and correspondence"
+              >
+                <Panel surface="basalt" className={styles.chamberCenterPanel}>
+                  <Suspense
+                    fallback={
+                      <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
+                        Preparing rookery dispatch…
+                      </p>
+                    }
+                  >
+                    <LazyContactPage compact />
+                  </Suspense>
+                </Panel>
+              </div>
+            )}
+
+            {chamberPanelOpen &&
+              (activeInterior === 'archive' ||
+                activeInterior === 'banner-hall') && (
+                <Panel surface="basalt" className={styles.chamberPanel}>
+                  <Suspense
+                    fallback={
+                      <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
+                        Opening section panel…
+                      </p>
+                    }
+                  >
+                    {activeInterior === 'archive' && (
+                      <LazyWritingPage
+                        compact
+                        onSelectArticle={(slug) =>
+                          void navigate(`/writing/${slug}`)
+                        }
+                      />
+                    )}
+                    {activeInterior === 'banner-hall' && (
+                      <LazyDesignsPage
+                        compact
+                        onSelectDesign={(slug) =>
+                          void navigate(`/designs/${slug}`)
+                        }
+                      />
+                    )}
+                  </Suspense>
+                </Panel>
+              )}
 
             {activeInterior === 'archive' && activeArticle && (
               <Suspense fallback={null}>
@@ -839,11 +992,6 @@ export function WorldCanvasHost() {
             {activeHintText}
           </div>
         )}
-
-        <Compass
-          onResetNorth={location === 'map' ? handleResetView : undefined}
-          onReplayIntro={handleReplayIntro}
-        />
 
         <DebugHudOverlay snapshot={debugSnapshot} />
 

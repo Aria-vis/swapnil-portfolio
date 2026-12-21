@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import axe from 'axe-core';
-import { createMemoryRouter, MemoryRouter, RouterProvider } from 'react-router';
+import { MemoryRouter } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { usePrefsStore, useWorldStore } from '@/core/stores';
-import { Compass } from '@/ui';
 import { MapHud } from '@/world/overlays/MapHud';
 import { getDevFixtureWorldProjects } from '@/content/devWorldFixtures';
 
@@ -13,62 +12,11 @@ const REGIONS = [
   { id: 'ironwood', name: 'Ironwood', theme: 'Backend & Systems' },
 ];
 
-describe('Compass and MapHud World View controls (Sections 8.9 & 10.5)', () => {
+describe('MapHud World View controls (Section 10.5)', () => {
   beforeEach(() => {
     window.localStorage.clear();
     usePrefsStore.getState().resetPrefs();
     useWorldStore.getState().reset();
-  });
-
-  it('toggles Compass collapse state, persists pref, and shows Reset north on Map', async () => {
-    const onResetNorth = vi.fn();
-    const onReplayIntro = vi.fn();
-    useWorldStore.getState().setLocation('map');
-
-    const router = createMemoryRouter(
-      [
-        {
-          path: '/',
-          element: (
-            <Compass
-              onResetNorth={onResetNorth}
-              onReplayIntro={onReplayIntro}
-            />
-          ),
-        },
-        {
-          path: '/projects',
-          element: (
-            <Compass
-              onResetNorth={onResetNorth}
-              onReplayIntro={onReplayIntro}
-            />
-          ),
-        },
-      ],
-      { initialEntries: ['/projects'] },
-    );
-
-    const { container } = render(<RouterProvider router={router} />);
-
-    expect(
-      screen.getByRole('complementary', { name: /Ariaros Compass/i }),
-    ).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /Reset north/i }));
-    expect(onResetNorth).toHaveBeenCalledTimes(1);
-
-    fireEvent.click(screen.getByRole('button', { name: /Replay Intro/i }));
-    expect(onReplayIntro).toHaveBeenCalledTimes(1);
-
-    const results = await axe.run(container, {
-      rules: { 'color-contrast': { enabled: false } },
-    });
-    expect(results.violations).toEqual([]);
-
-    fireEvent.click(screen.getByRole('button', { name: /Collapse Compass/i }));
-    expect(usePrefsStore.getState().compassCollapsed).toBe(true);
-    expect(screen.queryByRole('button', { name: /Reset north/i })).toBeNull();
   });
 
   it('filters MapHud projects and swaps Quick Card Drawer cleanly for Full Project Dossier', async () => {

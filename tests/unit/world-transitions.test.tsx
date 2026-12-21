@@ -78,6 +78,7 @@ describe('WorldView section switching & door curtain lifecycle', () => {
             { path: '/writing', element: <WorldCanvasHost /> },
             { path: '/designs', element: <WorldCanvasHost /> },
             { path: '/about', element: <WorldCanvasHost /> },
+            { path: '/about/:chapter', element: <WorldCanvasHost /> },
             { path: '/contact', element: <WorldCanvasHost /> },
           ],
         },
@@ -108,31 +109,70 @@ describe('WorldView section switching & door curtain lifecycle', () => {
     await navigateAndSettle('/writing', /Great Reading Hall/i);
     await navigateAndSettle('/designs', /The Banner Hall/i);
     await navigateAndSettle('/about', /Tower of Chronicles/i);
+    expect(
+      screen.queryByRole('button', { name: /Open Section Panel/i }),
+    ).toBeNull();
+    expect(
+      screen.getByRole('region', { name: /Active chamber details/i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Chamber 1 of 5/i)).toBeInTheDocument();
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Advance Rail/i }));
+      await Promise.resolve();
+    });
+    expect(screen.getByText(/Chamber 2 of 5/i)).toBeInTheDocument();
+
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: /Step Back/i }));
+      await Promise.resolve();
+    });
+    expect(screen.getByText(/Chamber 1 of 5/i)).toBeInTheDocument();
+
     await navigateAndSettle('/contact', /The Rookery Chamber/i);
+    expect(
+      screen.queryByRole('button', { name: /Open Section Panel/i }),
+    ).toBeNull();
+    expect(
+      screen.getByRole('region', {
+        name: /Contact channels and correspondence/i,
+      }),
+    ).toBeInTheDocument();
+
     await navigateAndSettle('/', /Swapnil Arya/i);
     expect(
       screen.getByRole('heading', { name: /swapnil arya/i }),
     ).toBeInTheDocument();
+    expect(
+      screen.queryByRole('complementary', { name: /Ariaros Compass/i }),
+    ).toBeNull();
   });
 
-  it('replays intro cleanly from hero and Compass without staying stuck in world mode', async () => {
+  it('replays intro cleanly from Settings without Compass or getting stuck in world mode', async () => {
     window.localStorage.setItem(STORAGE_KEYS.introSeen, '1');
     useViewStore.getState().setMode('world');
 
     const router = createMemoryRouter(
       [
-        { path: '/', element: <WorldCanvasHost /> },
-        { path: '/projects', element: <WorldCanvasHost /> },
+        {
+          element: <ClassicLayout />,
+          children: [
+            { path: '/', element: <WorldCanvasHost /> },
+            { path: '/projects', element: <WorldCanvasHost /> },
+          ],
+        },
       ],
       { initialEntries: ['/projects'] },
     );
 
     render(<RouterProvider router={router} />);
 
-    const replayBtns = screen.getAllByRole('button', { name: /Replay Intro/i });
-    expect(replayBtns.length).toBeGreaterThanOrEqual(1);
+    fireEvent.click(screen.getByRole('button', { name: /^Settings$/i }));
+    const replayBtn = screen.getByRole('button', {
+      name: /Replay the Reveal/i,
+    });
     await act(async () => {
-      fireEvent.click(replayBtns[0]!);
+      fireEvent.click(replayBtn);
       await Promise.resolve();
     });
 

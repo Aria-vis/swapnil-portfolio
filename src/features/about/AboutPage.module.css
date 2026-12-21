@@ -113,6 +113,15 @@
   gap: var(--space-6);
 }
 
+.chamberBadge {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
 .chapterCard {
   display: grid;
   gap: var(--space-4);

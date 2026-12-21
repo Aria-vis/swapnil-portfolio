@@ -38,6 +38,13 @@
 .compactGrid {
   display: grid;
   gap: var(--space-4);
+  align-items: start;
+}
+
+@media (min-width: 720px) {
+  .compactGrid {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.15fr);
+  }
 }
 
 .col {

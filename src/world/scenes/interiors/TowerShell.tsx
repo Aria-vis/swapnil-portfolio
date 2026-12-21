@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import {
   ABOUT_CHAPTERS,
@@ -8,34 +8,23 @@ import {
 } from '@/core/config';
 import { disposeObject3DTree } from '@/world/engine/residencyManager';
 import { InteriorDustMotes } from './InteriorShared';
+import { buildTowerChamberPlacements } from './towerLayout';
 
 export interface TowerShellProps {
   readonly tier: QualityTier;
+  readonly chapters?: readonly AboutChapter[];
   readonly activeChapter?: AboutChapter;
   readonly onSelectChapter?: (chapter: AboutChapter) => void;
   readonly onHoverChapter?: (label: string | null) => void;
 }
-
-const FLOOR_CHAPTERS: ReadonlyArray<{
-  readonly chapter: AboutChapter;
-  readonly label: string;
-  readonly y: number;
-  readonly angle: number;
-}> = [
-  { chapter: 'story', label: 'Floor I · Story', y: 8, angle: 0.4 },
-  { chapter: 'education', label: 'Floor II · Education', y: 19, angle: 1.45 },
-  { chapter: 'skills', label: 'Floor III · Skills', y: 30, angle: 2.5 },
-  { chapter: 'experience', label: 'Floor IV · Experience', y: 41, angle: 3.55 },
-  { chapter: 'journey', label: 'Floor V · Journey', y: 52, angle: 4.6 },
-  { chapter: 'resume', label: 'The Lantern · Resume', y: 63, angle: 5.65 },
-];
 
 /**
  * Tower of Chronicles (About 5 chambers + Starlight Lantern Resume — Section 8.5 & 14).
  */
 export function TowerShell({
   tier,
-  activeChapter = 'story',
+  chapters = ABOUT_CHAPTERS,
+  activeChapter,
   onSelectChapter,
   onHoverChapter,
 }: TowerShellProps) {
@@ -43,6 +32,12 @@ export function TowerShell({
   const [hoveredChapter, setHoveredChapter] = useState<AboutChapter | null>(
     null,
   );
+
+  const chamberPlacements = useMemo(
+    () => buildTowerChamberPlacements(chapters),
+    [chapters],
+  );
+  const resolvedActive = activeChapter ?? chapters[0];
 
   useEffect(() => {
     const node = rootRef.current;
@@ -69,28 +64,28 @@ export function TowerShell({
   return (
     <group ref={rootRef} name="interior-tower">
       <color attach="background" args={['#10131C']} />
-      <fogExp2 attach="fog" args={['#10131C', 0.011]} />
-      <hemisphereLight args={['#6E85A8', '#3A2E22', 1.05]} />
+      <fogExp2 attach="fog" args={['#10131C', 0.0085]} />
+      <hemisphereLight args={['#8AA2C4', '#4B3C2E', 1.35]} />
       <pointLight
-        position={[0, 10, 0]}
-        intensity={2.5}
+        position={[0, 14, 0]}
+        intensity={2.8}
         decay={0}
-        distance={55}
+        distance={65}
         color="#E8B04A"
       />
       <pointLight
-        position={[0, 34, 0]}
-        intensity={2.0}
+        position={[0, 36, 0]}
+        intensity={2.4}
         decay={0}
-        distance={55}
-        color="#C9A24B"
+        distance={65}
+        color="#D4AE5A"
       />
       <pointLight
-        position={[0, 62, 0]}
-        intensity={2.3}
+        position={[0, 58, 0]}
+        intensity={2.6}
         decay={0}
-        distance={60}
-        color="#8BA9CC"
+        distance={65}
+        color="#9CBBE0"
       />
 
       {/* Exterior cylindrical stone tower interior wall */}
@@ -108,8 +103,8 @@ export function TowerShell({
         <cylinderGeometry args={[1.6, 2.2, 74, 12]} />
         <meshStandardMaterial
           color="#C9A24B"
-          metalness={0.85}
-          roughness={0.38}
+          metalness={0.78}
+          roughness={0.35}
         />
       </mesh>
 
@@ -121,21 +116,19 @@ export function TowerShell({
           rotation={[0, -angle, 0]}
         >
           <boxGeometry args={[8.5, 0.9, 4.5]} />
-          <meshStandardMaterial color="#524A40" roughness={0.86} />
+          <meshStandardMaterial color="#5A5146" roughness={0.84} />
         </mesh>
       ))}
 
-      {/* 6 Interactive Chapter Platforms synced with /about/:chapter */}
-      {FLOOR_CHAPTERS.map(({ chapter, label, y, angle }) => {
-        if (!ABOUT_CHAPTERS.includes(chapter)) {
-          return null;
-        }
-        const active = chapter === activeChapter || chapter === hoveredChapter;
+      {/* Interactive Chapter Chambers synced with active floor */}
+      {chamberPlacements.map(({ chapter, label, y, x, z }) => {
+        const isLanded = chapter === resolvedActive;
+        const active = isLanded || chapter === hoveredChapter;
         const isLantern = chapter === 'resume';
         return (
           <group
             key={chapter}
-            position={[Math.cos(angle) * 12, y, Math.sin(angle) * 12]}
+            position={[x, y, z]}
             onPointerOver={(event) => {
               event.stopPropagation();
               setHoveredChapter(chapter);
@@ -151,23 +144,52 @@ export function TowerShell({
               onSelectChapter?.(chapter);
             }}
           >
+            {isLanded && (
+              <pointLight
+                position={[0, 4.5, 0]}
+                intensity={7}
+                distance={30}
+                decay={1.2}
+                color={isLantern ? '#9EC2EA' : '#FFD16E'}
+              />
+            )}
             <mesh>
-              <cylinderGeometry args={[3.2, 3.6, 1.1, 10]} />
+              <cylinderGeometry args={[3.3, 3.7, 1.1, 12]} />
               <meshStandardMaterial
-                color={active ? '#E8B04A' : isLantern ? '#8BA9CC' : '#6F6354'}
+                color={active ? '#F0BD59' : isLantern ? '#6D88AB' : '#5E5346'}
                 emissive={
-                  active ? '#C9A24B' : isLantern ? '#2B405C' : '#000000'
+                  isLanded
+                    ? isLantern
+                      ? '#4E80B8'
+                      : '#D99B32'
+                    : active
+                      ? '#8F6A23'
+                      : '#000000'
                 }
-                emissiveIntensity={active ? 0.5 : 0.2}
-                roughness={0.62}
+                emissiveIntensity={isLanded ? 0.85 : active ? 0.45 : 0.08}
+                roughness={0.55}
               />
             </mesh>
-            <mesh position={[0, 1.4, 0]}>
-              <octahedronGeometry args={[0.85, 0]} />
+            {isLanded && (
+              <mesh position={[0, 0.65, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[3.5, 0.14, 8, 24]} />
+                <meshBasicMaterial color={isLantern ? '#B3D4F7' : '#FFE084'} />
+              </mesh>
+            )}
+            <mesh position={[0, 1.6, 0]}>
+              <octahedronGeometry args={[0.92, 0]} />
               <meshStandardMaterial
-                color="#F2E9D0"
-                emissive={active ? '#E8B04A' : '#8BA9CC'}
-                emissiveIntensity={active ? 0.8 : 0.35}
+                color="#F6EED8"
+                emissive={
+                  isLanded
+                    ? isLantern
+                      ? '#9EC2EA'
+                      : '#FFD16E'
+                    : isLantern
+                      ? '#557396'
+                      : '#6A5B44'
+                }
+                emissiveIntensity={isLanded ? 1.35 : active ? 0.7 : 0.22}
               />
             </mesh>
           </group>
