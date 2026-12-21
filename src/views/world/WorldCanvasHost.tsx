@@ -859,53 +859,49 @@ export function WorldCanvasHost() {
             </Panel>
 
             {activeInterior === 'tower' && (
-              <div
+              <Panel
+                surface="basalt"
                 className={styles.chamberCenter}
                 role="region"
                 aria-label="Active chamber details"
               >
-                <Panel surface="basalt" className={styles.chamberCenterPanel}>
-                  <Suspense
-                    fallback={
-                      <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
-                        Illuminating chamber…
-                      </p>
+                <Suspense
+                  fallback={
+                    <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
+                      Illuminating chamber…
+                    </p>
+                  }
+                >
+                  <LazyAboutPage
+                    compact
+                    chamberOnly
+                    chamberBadge={`Chamber ${activeChamberIndex + 1} of ${Math.max(1, availableAboutChapters.length)} · ${TOWER_CHAMBER_META[activeAboutChapter].floorLabel}`}
+                    activeChapterOverride={activeAboutChapter}
+                    onSelectChapter={(ch) =>
+                      void navigate(ch === 'story' ? '/about' : `/about/${ch}`)
                     }
-                  >
-                    <LazyAboutPage
-                      compact
-                      chamberOnly
-                      chamberBadge={`Chamber ${activeChamberIndex + 1} of ${Math.max(1, availableAboutChapters.length)} · ${TOWER_CHAMBER_META[activeAboutChapter].floorLabel}`}
-                      activeChapterOverride={activeAboutChapter}
-                      onSelectChapter={(ch) =>
-                        void navigate(
-                          ch === 'story' ? '/about' : `/about/${ch}`,
-                        )
-                      }
-                    />
-                  </Suspense>
-                </Panel>
-              </div>
+                  />
+                </Suspense>
+              </Panel>
             )}
 
             {activeInterior === 'rookery' && (
-              <div
+              <Panel
+                surface="basalt"
                 className={styles.chamberCenter}
                 role="region"
                 aria-label="Contact channels and correspondence"
               >
-                <Panel surface="basalt" className={styles.chamberCenterPanel}>
-                  <Suspense
-                    fallback={
-                      <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
-                        Preparing rookery dispatch…
-                      </p>
-                    }
-                  >
-                    <LazyContactPage compact />
-                  </Suspense>
-                </Panel>
-              </div>
+                <Suspense
+                  fallback={
+                    <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
+                      Preparing rookery dispatch…
+                    </p>
+                  }
+                >
+                  <LazyContactPage compact />
+                </Suspense>
+              </Panel>
             )}
 
             {chamberPanelOpen &&

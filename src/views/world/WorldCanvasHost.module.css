@@ -90,9 +90,9 @@
 
 .chamberCard {
   position: absolute;
-  left: var(--space-6);
-  bottom: var(--space-6);
-  max-width: min(380px, 88vw);
+  left: var(--space-4);
+  bottom: var(--space-4);
+  width: min(320px, 28vw);
   z-index: 540;
   display: grid;
   gap: var(--space-2);
@@ -100,19 +100,17 @@
 
 .chamberCenter {
   position: absolute;
-  left: 50%;
-  top: 41%;
-  transform: translate(-50%, -50%);
-  width: min(820px, 88vw);
-  max-height: calc(100% - 250px);
-  z-index: 530;
-  display: grid;
-}
-
-.chamberCenterPanel {
-  max-height: 100%;
+  top: 50%;
+  left: clamp(352px, 30vw, 372px);
+  right: var(--space-6);
+  transform: translateY(-50%);
+  max-width: 860px;
+  margin-inline: auto;
+  max-height: calc(100% - var(--space-8));
   overflow-y: auto;
-  background: rgb(18 16 14 / 88%);
+  overscroll-behavior: contain;
+  z-index: 530;
+  background: rgb(18 16 14 / 90%);
   backdrop-filter: blur(8px);
 }
 

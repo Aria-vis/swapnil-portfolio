@@ -76,7 +76,8 @@
 .emailDisplay {
   margin: 0;
   font-family: var(--font-mono);
-  word-break: break-word;
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
   color: var(--c-vellum);
 }
 
