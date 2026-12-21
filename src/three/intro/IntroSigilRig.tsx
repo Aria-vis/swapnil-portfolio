@@ -368,11 +368,11 @@ export function IntroSigilRig({
 
     // Travelling specular key light + central warm solar backlight
     if (keyLightRef.current) {
-      keyLightRef.current.intensity = f.keyLightIntensity * 65;
+      keyLightRef.current.intensity = f.keyLightIntensity * 4.2;
       keyLightRef.current.position.set(f.keySweepX, 4.2, 8.5);
     }
     if (backLightRef.current) {
-      backLightRef.current.intensity = 18 + f.sunburstIntensity * 72;
+      backLightRef.current.intensity = 1.6 + f.sunburstIntensity * 3.8;
     }
 
     // Embers shader clock
@@ -413,25 +413,27 @@ export function IntroSigilRig({
   return (
     <group ref={rootGroupRef}>
       {/* Travelling warm directional/spot key + cool blue-slate fill + solar core backlight */}
+      <ambientLight intensity={0.28} color="#8C5A2B" />
       <spotLight
         ref={keyLightRef}
         position={[-9, 4.2, 8.5]}
-        angle={0.62}
+        angle={0.7}
         penumbra={0.85}
+        decay={0}
         intensity={0}
         color="#F6E7B4"
       />
       <directionalLight
         position={[6, -4, 5]}
-        intensity={0.38}
+        intensity={0.55}
         color="#7C8EA1"
       />
       <pointLight
         ref={backLightRef}
         position={[0, 0, -2.2]}
-        distance={18}
-        decay={1.4}
-        intensity={18}
+        distance={24}
+        decay={0}
+        intensity={1.6}
         color="#E8B04A"
       />
 

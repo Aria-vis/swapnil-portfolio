@@ -69,3 +69,16 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 - **Bundle Architecture:** `IntroCanvasHost` is lazy-loaded via `React.lazy`, and `vite.config.ts` splits `node_modules/three` (`three-core`) and `node_modules/@react-three` (`r3f-vendor`) into separate async chunks so app shell JS stays under `120 kB` gzipped and deep links never load WebGL bundles.
 - **Procedural Environment & Forged Title:** Uses `THREE.PMREMGenerator` from an in-memory warm/cool strip scene (no `.hdr` fetch) and renders the forged inline `"GAME OF ARIAVIS"` title via a high-DPI `Cinzel` canvas mask + custom GLSL lighting sweep on the center-crossed carved plaque (zero ~400 KB runtime typeface JSON).
 - **WCAG 2.3.1 Safety:** Peak golden light surge uses monotonic `smoothstep` easing over `>= 0.90 s` into pale gold `#F6E7B4` (`<= 0.92` opacity) before crossfading into `RealmPlaceholder`.
+
+## D-28: Phase 4 World Architecture, Single-Interior Residency & Bundle Split (2026-12-21)
+
+- **Deterministic Overworld:** Seeded terrain height-field (`WORLD_CONFIG.seed`), biome vertex colours with simple baked AO, draped road spline ribbon, and Poisson/stratified instanced conifers + boulders built in `src/world/generators/terrain.ts`.
+- **CameraRig & Travel:** Unified 4-mode rig (`Stationed`, `Orbit`, `Flight`, `Rail`) with overlay input arbitration, first-visit Cinematic spline flights vs Brisk repeat crossfades, and saved Map orbit pose restoration on landmark exit.
+- **10 Parametric Landmark Archetypes:** Seeded modular geometry builders (`src/world/generators/landmarkBuilders.ts`) staying under `3,000` (Low LOD) / `6,000` (High) triangles with simplified invisible cylinder hit proxies and a single-loop DOM `CartographersLensOverlay`.
+- **Single-Interior Residency & Chunk Isolation:** Wayfinder hover prefetch runs from zero-`three` `src/world/engine/interiorPrefetch.ts` so `index-*.js` app shell stays under `120 kB` gzipped (`WorldCanvasHost` and the 4 interior shells load strictly on demand and dispose all GPU resources via `disposeObject3DTree`).
+
+## D-29: Phase 4 Live Inspection Fixes — Curtain Cleanup, GLSL NaN Guard & Lighting (2026-12-21)
+
+- **Interior Door Mask Effect Fix:** Removed `activeInterior` from the transition `useEffect` dependency list in `src/views/world/WorldCanvasHost.tsx` (tracking via `activeInteriorRef`) so swapping interiors no longer cancels the reveal timeout or traps `doorMaskOpacity` black across subsequent route switches.
+- **ANGLE/D3D11 GLSL `pow()` Guard:** Replaced `pow(normX - uForgeProgress, 2.0)` with explicit multiplication (`flareDist * flareDist`) in `src/three/intro/sunburstShader.ts` and clamped `pow(...)` bases to `>= 0.0001` across sunburst, sky, and water shaders to avoid negative/zero-base `NaN` blackouts on Windows WebGL2.
+- **Hero Positioning, Scrollbar & Lighting:** Top-anchored `.heroCard` with responsive `clamp()` sizing so `SWAPNIL ARYA` stays below `Wayfinder`; enabled `color-scheme: dark` in `src/styles/global.css`; switched Citadel bounce and interior hall point lights to `decay={0}` for balanced illumination; added visible `Replay Intro` controls to the Home card and `Compass` plus `state.navigation.state === 'idle'` check in `src/app/App.tsx`.

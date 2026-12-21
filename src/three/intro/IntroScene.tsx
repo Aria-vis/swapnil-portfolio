@@ -154,7 +154,7 @@ export function IntroScene({
       }}
     >
       <color attach="background" args={['#0B0A09']} />
-      <fogExp2 attach="fog" args={['#0B0A09', 0.042]} />
+      <fogExp2 attach="fog" args={['#0B0A09', 0.012]} />
       <IntroSigilRig
         tier={tier}
         fontsReady={fontsReady}

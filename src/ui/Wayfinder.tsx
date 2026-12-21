@@ -15,6 +15,7 @@ export interface WayfinderProps {
   readonly resumeIsExternal?: boolean;
   readonly onOpenSettings: () => void;
   readonly onOpenHelp: () => void;
+  readonly onHoverRoute?: (route: string) => void;
   readonly hidden?: boolean;
 }
 
@@ -31,6 +32,7 @@ export function Wayfinder({
   resumeIsExternal = false,
   onOpenSettings,
   onOpenHelp,
+  onHoverRoute,
   hidden = false,
 }: WayfinderProps) {
   const { pathname } = useLocation();
@@ -78,6 +80,8 @@ export function Wayfinder({
                         <Link
                           to={item.to}
                           {...triggerProps}
+                          onMouseEnter={() => onHoverRoute?.(item.to)}
+                          onFocus={() => onHoverRoute?.(item.to)}
                           aria-current={active ? 'page' : undefined}
                           aria-label={`${item.label} (${item.fantasy})`}
                           className={`${styles.navLink} ${

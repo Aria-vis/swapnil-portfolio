@@ -1,0 +1,91 @@
+.compass {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 650;
+  border: 1px solid var(--c-border-gold);
+  background: rgb(26 22 19 / 90%);
+  color: var(--c-bone);
+  clip-path: polygon(
+    var(--chamfer-size) 0,
+    calc(100% - var(--chamfer-size)) 0,
+    100% var(--chamfer-size),
+    100% calc(100% - var(--chamfer-size)),
+    calc(100% - var(--chamfer-size)) 100%,
+    var(--chamfer-size) 100%,
+    0 calc(100% - var(--chamfer-size)),
+    0 var(--chamfer-size)
+  );
+  padding: var(--space-3);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.dialGrid {
+  margin-top: var(--space-3);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(76px, auto));
+  gap: var(--space-1);
+}
+
+.node {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 1px solid var(--c-border-subtle);
+  background: rgb(11 10 9 / 75%);
+  color: var(--c-bone);
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-micro) var(--ease-standard),
+    color var(--dur-micro) var(--ease-standard);
+}
+
+.node:hover {
+  border-color: var(--c-gold);
+  color: var(--c-amber);
+}
+
+.nodeActive {
+  border-color: var(--c-gold);
+  background: rgb(201 162 75 / 18%);
+  color: var(--c-amber);
+}
+
+.nodeSub {
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--c-ash);
+}
+
+.footerRow {
+  margin-top: var(--space-2);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+}

@@ -1,20 +1,19 @@
 # Project State
 
-- **Active Phase:** Phase 3 — Cinematic Introduction (**complete, ready for Phase 3 Creative Checkpoint review**)
-- **Active Branch:** `phase-2-creative` (branched off `main`; includes aligned Sigil + Phase 3 reveal)
-- **Live Production URL (Phase 1 baseline):** `https://swapnil-portfolio-psi.vercel.app`
+- **Active Phase:** Phase 4 — Main World (**complete, ready for Phase 4 verification & checkpoint**)
+- **Active Branch:** `phase-4-world` (branched off updated `main` `6126d1a`)
+- **Live Production URL (Phases 1–3 merged on `main`):** `https://swapnil-portfolio-psi.vercel.app`
 
 ## Completed Milestones
 
-1. **Phase 0 (Pre-Flight & Hygiene):** Repository initialized with CI hygiene, docs, and Gate 0 sign-off.
-2. **Phase 1 (Architectural Foundation):** Scaffolded Vite 8 + React 19 + TypeScript 6 strict SPA, design tokens, 5 Zustand stores, route-to-world mapper, Zod content gates, CI workflow, `vercel.json`, `sitemap.xml`, `robots.txt`, and `404.html`.
-3. **Phase 2 (Creative Foundation + D-26 Lockup Alignment):** Self-hosted `latin` WOFF2 fonts, custom icons, centered carved-plaque Sigil of Ariavis (`GAME OF ARIAVIS`), accessible shared UI kit, dev `/style-guide`, WCAG 2.2 AA contrast audit, and `axe-core` test suite.
-4. **Phase 3 (Cinematic Introduction):**
-   - Pure storyboard timeline (`src/three/intro/intro.timeline.ts`) with beats `B0..B7`, skip from `0.8s`, and monotonic pale-gold `#F6E7B4` surge (`>= 350ms`).
-   - WebGL2 + capability + responsive boot gating (`src/core/capabilities.ts`, `src/core/introGate.ts`) respecting deep-link bypass, `ariavis.intro.v1` persistence, reduced-motion, Tier 0 fallback, and `"Replay the Reveal"`.
-   - Lazy-loaded R3F 3D reveal (`src/three/intro/` + `src/features/intro/`): counter-rotating concentric hammered bronze/brass astrolabe rings, radial volumetric sunburst god-rays shader, GPU ember motes, extruded Sigil layers, and glowing forged `GAME OF ARIAVIS` center plaque with full GPU disposal on exit.
-   - `Intro2DFallback` and dawn `RealmPlaceholder` handoff surface.
+1. **Phase 0–3 (Merged on `main`):** Repository setup, Vite 8 + React 19 + TypeScript 6 foundation, CSS tokens & self-hosted WOFF2 fonts, centered carved-plaque `GAME OF ARIAVIS` Sigil, UI kit, WCAG 2.2 AA contrast & `axe-core` tests, and lazy R3F 3D sunburst + astrolabe ring opening reveal with 2D/reduced-motion fallbacks.
+2. **Phase 4 (Main World — Units 4a to 4e on `phase-4-world`):**
+   - **Unit 4a (Overworld):** Deterministic terrain (`sampleTerrainHeight`, Crown Tor plateau `y=140`, 5 region biomes, Inkwater Lake, road network ribbon, tier-capped instanced trees & boulders), 6 location atmosphere presets, GLSL Fresnel/ripple/static water, and `?debug` HUD (`window.__ARIAVIS_PERF__`).
+   - **Unit 4b (`CameraRig` & Flight Planner):** Single rig driving `Stationed`, `Orbit`, `Flight` (Catmull-Rom arcs), and `Rail` modes; Brisk/Off crossfades; overlay input arbitration; `Esc`/`Space`/click flight interrupt.
+   - **Unit 4c (Citadel & Exteriors):** Stepped Citadel of Ariavis on Crown Tor, hero terrace balustrade with hotspots, Tower of Chronicles, Archive of Inkwater, Banner Court, and The Rookery.
+   - **Unit 4d (Landmarks & Overlays):** All 10 parametric archetypes (`<= 3,000` Low / `<= 6,000` High tris) with invisible hit proxies, single-loop `CartographersLensOverlay`, `MapHud` + collapsible Project Index + Drawer preview, and collapsible `Compass` widget.
+   - **Unit 4e (Interior Framework):** Lazy single-interior residency (`ArchiveShell`, `BannerHallShell`, `TowerShell`, `RookeryShell`), door/gate curtain masks, zero-Three hover prefetcher, `webglcontextlost` recovery, and verified 20-cycle GPU resource disposal test.
 
 ## Next Action
 
-- **Phase 3 Creative Checkpoint:** Owner to preview the 3D reveal locally (`npm run dev` on `/`, clicking **Replay the Reveal** if `localStorage['ariavis.intro.v1']` is set) or via Vercel preview deployment and approve pacing/look before Phase 4 (Main 3D World Overworld & Citadel).
+- **Owner Phase 4 Review:** Test World View navigation across `/`, `/projects` (Orbit + Map HUD + landmark flights), `/writing`, `/designs`, `/about`, and `/contact` locally (`npm run dev`), then approve starting **Phase 5 (Portfolio Sections & Real Content Intake)**.

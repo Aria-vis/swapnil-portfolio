@@ -1,25 +1,41 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import manifest from '@/content/generated/manifest.json';
 import { mapPathnameToWorld } from '@/core/routeToWorld';
-import { useOverlayStore, useWorldStore } from '@/core/stores';
+import { useOverlayStore, useViewStore, useWorldStore } from '@/core/stores';
 import { HelpDialog, SettingsDialog, Wayfinder } from '@/ui';
+import {
+  mapRouteToInteriorKind,
+  prefetchInteriorChunk,
+} from '@/world/engine/interiorPrefetch';
 import styles from './ClassicLayout.module.css';
+
+const LazyWorldCanvasHost = lazy(async () => {
+  const mod = await import('@/views/world/WorldCanvasHost');
+  return { default: mod.WorldCanvasHost };
+});
 
 export function ClassicLayout() {
   const { pathname } = useLocation();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
 
-  const setLocation = useWorldStore((state) => state.setLocation);
-  const openPrimary = useOverlayStore((state) => state.openPrimary);
-  const closePrimary = useOverlayStore((state) => state.closePrimary);
+  const viewMode = useViewStore((s) => s.mode);
+  const setLocation = useWorldStore((s) => s.setLocation);
+  const setSelectedLandmark = useWorldStore((s) => s.setSelectedLandmark);
+  const openPrimary = useOverlayStore((s) => s.openPrimary);
+  const closePrimary = useOverlayStore((s) => s.closePrimary);
 
   const mapped = mapPathnameToWorld(pathname);
 
   useEffect(() => {
     if (mapped.location) {
       setLocation(mapped.location);
+    }
+    if (mapped.overlay?.type === 'dossier') {
+      setSelectedLandmark(mapped.overlay.slug);
+    } else {
+      setSelectedLandmark(null);
     }
     if (mapped.overlay) {
       openPrimary(mapped.overlay);
@@ -32,6 +48,7 @@ export function ClassicLayout() {
     mapped.overlay,
     mapped.title,
     setLocation,
+    setSelectedLandmark,
     openPrimary,
     closePrimary,
   ]);
@@ -54,7 +71,23 @@ export function ClassicLayout() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const handleHoverRoute = useCallback(
+    (route: string) => {
+      if (viewMode !== 'world') {
+        return;
+      }
+      const kind = mapRouteToInteriorKind(route);
+      if (kind) {
+        prefetchInteriorChunk(kind);
+      }
+    },
+    [viewMode],
+  );
+
   const links = manifest.site.links as { github?: string };
+  const isUtilityRoute = pathname === '/credits' || pathname === '/style-guide';
+  const isNotFound = mapped.plainLabel === 'Not Found';
+  const showWorldStage = viewMode === 'world' && !isUtilityRoute && !isNotFound;
 
   return (
     <div className={styles.layout}>
@@ -68,26 +101,38 @@ export function ClassicLayout() {
 
       <Wayfinder
         githubUrl={links.github}
+        onHoverRoute={handleHoverRoute}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenHelp={() => setHelpOpen(true)}
       />
 
       <main id="main-content" tabIndex={-1} className={styles.main}>
-        <Outlet />
+        {showWorldStage ? (
+          <Suspense fallback={<Outlet />}>
+            <LazyWorldCanvasHost />
+          </Suspense>
+        ) : (
+          <Outlet />
+        )}
       </main>
 
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <p className={styles.ipLine}>
-            GAME OF ARIAVIS is an original fantasy setting. It is not affiliated
-            with or endorsed by HBO or the authors of A Song of Ice and Fire.
-          </p>
-          <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
-            <Link to="/credits">Credits &amp; Licences</Link>
-            {import.meta.env.DEV && <Link to="/style-guide">Style Guide</Link>}
+      {!showWorldStage && (
+        <footer className={styles.footer}>
+          <div className={styles.footerInner}>
+            <p className={styles.ipLine}>
+              GAME OF ARIAVIS is an original fantasy setting. It is not
+              affiliated with or endorsed by HBO or the authors of A Song of Ice
+              and Fire.
+            </p>
+            <div style={{ display: 'flex', gap: 'var(--space-4)' }}>
+              <Link to="/credits">Credits &amp; Licences</Link>
+              {import.meta.env.DEV && (
+                <Link to="/style-guide">Style Guide</Link>
+              )}
+            </div>
           </div>
-        </div>
-      </footer>
+        </footer>
+      )}
 
       <SettingsDialog
         isOpen={settingsOpen}
