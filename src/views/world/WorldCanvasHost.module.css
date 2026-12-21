@@ -115,7 +115,7 @@
 .chamberTower {
   position: absolute;
   top: 50%;
-  left: clamp(304px, 25vw, 316px);
+  right: var(--space-6);
   transform: translateY(-50%);
   width: min(540px, 44vw);
   max-height: calc(100% - var(--space-8));
