@@ -52,5 +52,19 @@ export default defineConfig({
   build: {
     target: 'es2022',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, '/');
+          if (normalized.includes('/node_modules/three/')) {
+            return 'three-core';
+          }
+          if (normalized.includes('/node_modules/@react-three/')) {
+            return 'r3f-vendor';
+          }
+          return undefined;
+        },
+      },
+    },
   },
 });

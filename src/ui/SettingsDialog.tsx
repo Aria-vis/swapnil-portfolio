@@ -161,9 +161,7 @@ export function SettingsDialog({ isOpen, onClose }: SettingsDialogProps) {
             variant="secondary"
             onClick={() => {
               removeStorage(STORAGE_KEYS.introSeen);
-              if (canUseWorld) {
-                setViewMode('intro');
-              }
+              setViewMode('intro');
               onClose();
               void navigate('/');
             }}

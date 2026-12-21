@@ -1,7 +1,7 @@
 /**
- * Pure mathematical geometry for the Sigil of Ariavis (Blueprint Section 5.5).
+ * Pure mathematical geometry for the Sigil of Ariavis (Blueprint Section 5.5 + Owner D-26 lockup).
  * Artboard: 1000 x 1000, centre at (500, 500).
- * Ribbon extends to x = -150..1150 (total width 1300, centred near y = 760).
+ * Center plaque extends to x = -160..1160 (total width 1320, centred across y = 500).
  * All elements are strictly symmetric across x = 500 with zero animal/creature motifs.
  */
 
@@ -216,25 +216,26 @@ export function buildWingBladesFaceted(): { light: string; dark: string } {
 
 /**
  * Mountain-gate "A": outer strokes meeting at (500, 240) with feet centred at
- * (330, 720) and (670, 720), upper lancet eye, and pointed gate opening peaking at (500, 560).
+ * (318, 756) and (682, 756), upper lancet eye above the center plaque, and lower
+ * pointed gate portal opening from (500, 560) beneath the title bar.
  */
 export function buildMountainGateAPath(): string {
   const outer = [
     'M 500 240',
-    'L 708 720',
-    'L 632 720',
-    'Q 586 604 500 560',
-    'Q 414 604 368 720',
-    'L 292 720',
+    'L 720 756',
+    'L 642 756',
+    'Q 590 612 500 560',
+    'Q 410 612 358 756',
+    'L 280 756',
     'Z',
   ].join(' ');
 
-  // Counter-clockwise upper lancet cutout above the pointed gate arch
+  // Counter-clockwise upper lancet cutout visible above the centered bar
   const lancetHole = [
-    'M 500 356',
-    'L 442 508',
-    'Q 472 490 500 486',
-    'Q 528 490 558 508',
+    'M 500 332',
+    'L 452 430',
+    'Q 476 418 500 416',
+    'Q 524 418 548 430',
     'Z',
   ].join(' ');
 
@@ -246,57 +247,55 @@ export function buildMountainGateFacets(): {
   dark: string;
   archHighlight: string;
 } {
-  // Left bevel (outer half of left leg) + inner right facet lit from upper-left
   const leftLight = [
     'M 500 240',
-    'L 500 356',
-    'L 442 508',
-    'L 398 594',
-    'L 330 720',
-    'L 292 720',
+    'L 500 332',
+    'L 452 430',
+    'L 392 608',
+    'L 318 756',
+    'L 280 756',
     'Z',
   ].join(' ');
 
   const leftDark = [
-    'M 500 356',
-    'L 442 508',
-    'L 414 604',
-    'L 368 720',
-    'L 330 720',
-    'L 398 594',
+    'M 500 332',
+    'L 452 430',
+    'L 410 612',
+    'L 358 756',
+    'L 318 756',
+    'L 392 608',
     'Z',
   ].join(' ');
 
   const rightLight = [
     'M 500 240',
-    'L 500 356',
-    'L 558 508',
-    'L 602 594',
-    'L 670 720',
-    'L 632 720',
-    'Q 586 604 500 560',
-    'Q 548 532 558 508',
+    'L 500 332',
+    'L 548 430',
+    'L 608 608',
+    'L 682 756',
+    'L 642 756',
+    'Q 590 612 500 560',
+    'Q 556 520 562 496',
     'Z',
   ].join(' ');
 
   const rightDark = [
     'M 500 240',
-    'L 708 720',
-    'L 670 720',
-    'L 602 594',
-    'L 558 508',
-    'L 500 356',
+    'L 720 756',
+    'L 682 756',
+    'L 608 608',
+    'L 548 430',
+    'L 500 332',
     'Z',
   ].join(' ');
 
-  // Pointed gate arch lintel bridging the two legs above (500, 560)
   const archHighlight = [
-    'M 420 530',
-    'Q 462 492 500 484',
-    'Q 538 492 580 530',
-    'L 596 576',
-    'Q 550 560 500 560',
-    'Q 450 560 404 576',
+    'M 414 558',
+    'Q 456 516 500 510',
+    'Q 544 516 586 558',
+    'L 596 594',
+    'Q 550 562 500 560',
+    'Q 450 562 404 594',
     'Z',
   ].join(' ');
 
@@ -308,24 +307,36 @@ export function buildMountainGateFacets(): {
 }
 
 /**
- * Horizontal swallow-tailed ribbon: 1300 wide (-150..1150) by 150 tall (685..835),
- * centred around y = 760, with folded end tabs underneath.
+ * Center-crossed carved obsidian-brass plaque: 1320 wide (-160..1160) by 132 tall (434..566),
+ * chamfered ends bisecting the medallion across y = 500, matching the center title lockup.
  */
 export function buildRibbonPath(): string {
   return [
-    'M -150 685',
-    'L 1150 685',
-    'L 1094 760',
-    'L 1150 835',
-    'L -150 835',
-    'L -94 760',
+    'M -160 434',
+    'L 1160 434',
+    'L 1118 500',
+    'L 1160 566',
+    'L -160 566',
+    'L -118 500',
+    'Z',
+  ].join(' ');
+}
+
+export function buildRibbonTrimPath(): string {
+  return [
+    'M -126 446',
+    'L 1126 446',
+    'L 1094 500',
+    'L 1126 554',
+    'L -126 554',
+    'L -94 500',
     'Z',
   ].join(' ');
 }
 
 export function buildRibbonFoldsPath(): string {
   return [
-    'M -94 835 L -24 835 L -24 866 Z',
-    'M 1094 835 L 1024 835 L 1024 866 Z',
+    'M -160 434 L -118 500 L -160 566 L -126 554 L -94 500 L -126 446 Z',
+    'M 1160 434 L 1118 500 L 1160 566 L 1126 554 L 1094 500 L 1126 446 Z',
   ].join(' ');
 }

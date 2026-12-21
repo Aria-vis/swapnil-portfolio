@@ -9,6 +9,7 @@ import {
   buildOuterRingPath,
   buildRibbonFoldsPath,
   buildRibbonPath,
+  buildRibbonTrimPath,
   buildStarFacets,
   buildStarPath,
   buildWingBladesFaceted,
@@ -32,6 +33,7 @@ const wingFacets = buildWingBladesFaceted();
 const mountainGate = buildMountainGateAPath();
 const mountainFacets = buildMountainGateFacets();
 const ribbon = buildRibbonPath();
+const ribbonTrim = buildRibbonTrimPath();
 const ribbonFolds = buildRibbonFoldsPath();
 
 const sigilFullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 0 1360 1000" role="img" aria-label="Sigil of Ariavis">
@@ -63,10 +65,10 @@ const sigilFullSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 0 13
   <path d="${mountainFacets.dark}" fill="url(#sigil-bronze)" />
   <path d="${mountainFacets.light}" fill="url(#sigil-gold)" />
   <path d="${mountainFacets.archHighlight}" fill="#C9A24B" />
-  <path d="${ribbonFolds}" fill="#5C3A1A" />
   <path d="${ribbon}" fill="url(#sigil-ribbon)" stroke="#C9A24B" stroke-width="8" />
-  <text x="500" y="725" text-anchor="middle" fill="#C9A24B" font-family="Cinzel, Georgia, serif" font-size="28" font-weight="600" letter-spacing="12">GAME OF</text>
-  <text x="500" y="798" text-anchor="middle" fill="#EDE6D6" font-family="Cinzel, Georgia, serif" font-size="74" font-weight="700" letter-spacing="10">ARIAVIS</text>
+  <path d="${ribbonFolds}" fill="#8C5A2B" opacity="0.85" />
+  <path d="${ribbonTrim}" fill="none" stroke="#8C5A2B" stroke-width="2.5" opacity="0.8" />
+  <text x="500" y="522" text-anchor="middle" fill="#EDE6D6" font-family="Cinzel, Georgia, serif" font-size="64" font-weight="700" letter-spacing="8">GAME <tspan fill="#E8B04A" font-size="35" font-weight="600" dy="-7">OF</tspan><tspan dy="7"> ARIAVIS</tspan></text>
 </svg>
 `;
 
@@ -81,8 +83,9 @@ const sigilMonoSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-180 0 13
     <path d="${mountainGate}" />
     <path d="${ribbonFolds}" opacity="0.55" />
     <path d="${ribbon}" fill="none" stroke="currentColor" stroke-width="10" />
-    <path d="${ribbon}" opacity="0.18" />
-    <text x="500" y="784" text-anchor="middle" fill="currentColor" font-family="Cinzel, Georgia, serif" font-size="78" font-weight="700" letter-spacing="12">ARIAVIS</text>
+    <path d="${ribbonTrim}" fill="none" stroke="currentColor" stroke-width="3" opacity="0.55" />
+    <path d="${ribbon}" opacity="0.14" />
+    <text x="500" y="522" text-anchor="middle" fill="currentColor" font-family="Cinzel, Georgia, serif" font-size="62" font-weight="700" letter-spacing="8">GAME <tspan font-size="34" font-weight="600" dy="-7">OF</tspan><tspan dy="7"> ARIAVIS</tspan></text>
   </g>
 </svg>
 `;

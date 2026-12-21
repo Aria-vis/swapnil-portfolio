@@ -8,6 +8,7 @@ import {
   buildOuterRingPath,
   buildRibbonFoldsPath,
   buildRibbonPath,
+  buildRibbonTrimPath,
   buildStarFacets,
   buildStarPath,
   buildWingBladesFaceted,
@@ -36,6 +37,7 @@ const WING_FACETS = buildWingBladesFaceted();
 const MOUNTAIN_GATE = buildMountainGateAPath();
 const MOUNTAIN_FACETS = buildMountainGateFacets();
 const RIBBON = buildRibbonPath();
+const RIBBON_TRIM = buildRibbonTrimPath();
 const RIBBON_FOLDS = buildRibbonFoldsPath();
 
 export function Sigil({
@@ -111,19 +113,30 @@ export function Sigil({
                 stroke="currentColor"
                 strokeWidth="10"
               />
-              <path d={RIBBON} opacity={0.18} />
+              <path
+                d={RIBBON_TRIM}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                opacity={0.55}
+              />
+              <path d={RIBBON} opacity={0.14} />
               {showTitle && (
                 <text
                   x="500"
-                  y="784"
+                  y="522"
                   textAnchor="middle"
                   fill="currentColor"
                   fontFamily="Cinzel, Georgia, serif"
-                  fontSize="78"
+                  fontSize="62"
                   fontWeight="700"
-                  letterSpacing="12"
+                  letterSpacing="8"
                 >
-                  ARIAVIS
+                  GAME{' '}
+                  <tspan fontSize="34" fontWeight="600" dy="-7">
+                    OF
+                  </tspan>
+                  <tspan dy="7"> ARIAVIS</tspan>
                 </text>
               )}
             </>
@@ -185,40 +198,37 @@ export function Sigil({
 
       {showRibbon && (
         <g>
-          <path d={RIBBON_FOLDS} fill="#5C3A1A" />
           <path
             d={RIBBON}
             fill={`url(#${ribbonGradId})`}
             stroke="#C9A24B"
             strokeWidth="8"
           />
+          <path d={RIBBON_FOLDS} fill="#8C5A2B" opacity={0.85} />
+          <path
+            d={RIBBON_TRIM}
+            fill="none"
+            stroke="#8C5A2B"
+            strokeWidth="2.5"
+            opacity={0.8}
+          />
           {showTitle && (
-            <>
-              <text
-                x="500"
-                y="725"
-                textAnchor="middle"
-                fill="#C9A24B"
-                fontFamily="Cinzel, Georgia, serif"
-                fontSize="28"
-                fontWeight="600"
-                letterSpacing="12"
-              >
-                GAME OF
-              </text>
-              <text
-                x="500"
-                y="798"
-                textAnchor="middle"
-                fill="#EDE6D6"
-                fontFamily="Cinzel, Georgia, serif"
-                fontSize="74"
-                fontWeight="700"
-                letterSpacing="10"
-              >
-                ARIAVIS
-              </text>
-            </>
+            <text
+              x="500"
+              y="522"
+              textAnchor="middle"
+              fill="#EDE6D6"
+              fontFamily="Cinzel, Georgia, serif"
+              fontSize="64"
+              fontWeight="700"
+              letterSpacing="8"
+            >
+              GAME{' '}
+              <tspan fill="#E8B04A" fontSize="35" fontWeight="600" dy="-7">
+                OF
+              </tspan>
+              <tspan dy="7"> ARIAVIS</tspan>
+            </text>
           )}
         </g>
       )}

@@ -1,6 +1,9 @@
 import { Link, useParams } from 'react-router';
 import { ABOUT_CHAPTERS } from '@/core/config';
+import { clearIntroSeenStorage } from '@/core/introGate';
 import { isAboutChapter } from '@/core/routeToWorld';
+import { useViewStore } from '@/core/stores';
+import { RealmPlaceholder } from '@/features/realm-placeholder/RealmPlaceholder';
 import { Divider, Panel } from '@/ui';
 
 interface StubSectionProps {
@@ -36,11 +39,25 @@ function StubSection({
 }
 
 export function HomeStub() {
+  const mode = useViewStore((s) => s.mode);
+  const setMode = useViewStore((s) => s.setMode);
+
+  if (mode === 'world') {
+    return (
+      <RealmPlaceholder
+        onReplayIntro={() => {
+          clearIntroSeenStorage();
+          setMode('intro');
+        }}
+      />
+    );
+  }
+
   return (
     <StubSection
       fantasyTitle="The Realm of Ariavis"
       plainLabel="Home — Swapnil Arya"
-      description="Phase 1 architectural foundation. Portfolio sections, 3D scenes, and owner-supplied content will be built incrementally in Phases 2–6."
+      description="Phase 1–3 foundation. Portfolio sections and the interactive 3D world will be built incrementally in Phases 4–6."
     />
   );
 }

@@ -57,3 +57,15 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 - **Accessibility audit tool:** Added `axe-core@4.14.1` (`devDependencies`) to audit routes, the dev-only Style Guide, and interactive overlays (`Dialog`, `Drawer`, `LightboxShell`, `SettingsDialog`, `HelpDialog`) inside Vitest + JSDOM alongside mathematical WCAG 2.2 AA contrast verification in `src/core/contrast.ts` and `docs/CONTRAST_REPORT.md`.
 - **Dev-only Style Guide exclusion:** `/style-guide` is mounted conditionally via `import.meta.env.DEV` lazy import in `src/app/routes.tsx`, so Vite tree-shakes the route and component completely out of production `dist/` builds.
 - **Drawer ARIA fix:** Replaced `<aside role="dialog">` with `<div role="dialog">` in `src/ui/Drawer.tsx` after `axe-core` flagged `aria-allowed-role` (`<aside>` cannot take `role="dialog"`).
+
+## D-26: Centered Engraved Plaque Lockup for "GAME OF ARIAVIS" (2026-12-21)
+
+- **Owner Creative Checkpoint:** Swapnil approved the Phase 2 colour palette, `Cinzel` / `Source Serif 4` typography, and centered obsidian-and-brass title bar layout (`GAME OF ARIAVIS` inline across the center axis of the Sigil and 3D opening sequence).
+- **IP Compliance:** Retains 100% original Ariavis heraldic geometry (compass notches, arched mountain gate "A", wing-blades, eight-pointed star, geometric concentric brass/bronze rings) with self-hosted `Cinzel` typography and zero show animal motifs or copyrighted artwork.
+
+## D-27: Phase 3 Three.js Stack, Procedural Lighting & Title Baking (2026-12-21)
+
+- **Packages:** `three@0.187.0`, `@types/three@0.187.0`, `@react-three/fiber@9.8.2`, `@react-three/drei@10.7.9` (React 19 compatible versions; zero `postprocessing` bloat).
+- **Bundle Architecture:** `IntroCanvasHost` is lazy-loaded via `React.lazy`, and `vite.config.ts` splits `node_modules/three` (`three-core`) and `node_modules/@react-three` (`r3f-vendor`) into separate async chunks so app shell JS stays under `120 kB` gzipped and deep links never load WebGL bundles.
+- **Procedural Environment & Forged Title:** Uses `THREE.PMREMGenerator` from an in-memory warm/cool strip scene (no `.hdr` fetch) and renders the forged inline `"GAME OF ARIAVIS"` title via a high-DPI `Cinzel` canvas mask + custom GLSL lighting sweep on the center-crossed carved plaque (zero ~400 KB runtime typeface JSON).
+- **WCAG 2.3.1 Safety:** Peak golden light surge uses monotonic `smoothstep` easing over `>= 0.90 s` into pale gold `#F6E7B4` (`<= 0.92` opacity) before crossfading into `RealmPlaceholder`.

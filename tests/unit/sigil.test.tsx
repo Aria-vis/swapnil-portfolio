@@ -66,6 +66,10 @@ describe('Sigil of Ariavis (Section 5.5)', () => {
       screen.getByRole('img', { name: 'Sigil of Ariavis' }),
     ).toBeInTheDocument();
 
+    rerender(<Sigil variant="full" showRibbon showTitle />);
+    expect(screen.getByText(/GAME/i)).toBeInTheDocument();
+    expect(screen.getByText(/ARIAVIS/i)).toBeInTheDocument();
+
     rerender(<Sigil variant="mono" />);
     expect(
       screen.getByRole('img', { name: 'Sigil of Ariavis' }),

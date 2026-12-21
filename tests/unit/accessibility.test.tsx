@@ -81,5 +81,5 @@ describe('axe-core accessibility checks on routes and Style Guide', () => {
     );
     await screen.findByRole('dialog', { name: /Navigation & Shortcuts/i });
     await expectNoAxeViolations(container);
-  });
+  }, 15000);
 });

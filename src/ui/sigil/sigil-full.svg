@@ -24,11 +24,11 @@
   <path d="M 414 412 Q 263 354 152 344 L 406 434 Z M 586 412 Q 737 354 848 344 L 594 434 Z M 392 468 Q 243 427 134 434 L 384 490 Z M 608 468 Q 757 427 866 434 L 616 490 Z M 370 524 Q 234 498 138 520 L 362 545 Z M 630 524 Q 766 498 862 520 L 638 545 Z M 348 578 Q 235 564 162 598 L 341 598 Z M 652 578 Q 765 564 838 598 L 659 598 Z M 328 630 Q 244 624 200 666 L 322 649 Z M 672 630 Q 756 624 800 666 L 678 649 Z" fill="url(#sigil-gold)" />
   <path d="M 500 170 L 500 124 L 504.21 159.84 Z M 500 170 L 519.8 150.2 L 510.16 165.79 Z M 500 170 L 546 170 L 510.16 174.21 Z M 500 170 L 519.8 189.8 L 504.21 180.16 Z M 500 170 L 500 216 L 495.79 180.16 Z M 500 170 L 480.2 189.8 L 489.84 174.21 Z M 500 170 L 454 170 L 489.84 165.79 Z M 500 170 L 480.2 150.2 L 495.79 159.84 Z" fill="#8C5A2B" />
   <path d="M 500 170 L 495.79 159.84 L 500 124 Z M 500 170 L 504.21 159.84 L 519.8 150.2 Z M 500 170 L 510.16 165.79 L 546 170 Z M 500 170 L 510.16 174.21 L 519.8 189.8 Z M 500 170 L 504.21 180.16 L 500 216 Z M 500 170 L 495.79 180.16 L 480.2 189.8 Z M 500 170 L 489.84 174.21 L 454 170 Z M 500 170 L 489.84 165.79 L 480.2 150.2 Z" fill="#E8B04A" />
-  <path d="M 500 356 L 442 508 L 414 604 L 368 720 L 330 720 L 398 594 Z M 500 240 L 708 720 L 670 720 L 602 594 L 558 508 L 500 356 Z" fill="url(#sigil-bronze)" />
-  <path d="M 500 240 L 500 356 L 442 508 L 398 594 L 330 720 L 292 720 Z M 500 240 L 500 356 L 558 508 L 602 594 L 670 720 L 632 720 Q 586 604 500 560 Q 548 532 558 508 Z" fill="url(#sigil-gold)" />
-  <path d="M 420 530 Q 462 492 500 484 Q 538 492 580 530 L 596 576 Q 550 560 500 560 Q 450 560 404 576 Z" fill="#C9A24B" />
-  <path d="M -94 835 L -24 835 L -24 866 Z M 1094 835 L 1024 835 L 1024 866 Z" fill="#5C3A1A" />
-  <path d="M -150 685 L 1150 685 L 1094 760 L 1150 835 L -150 835 L -94 760 Z" fill="url(#sigil-ribbon)" stroke="#C9A24B" stroke-width="8" />
-  <text x="500" y="725" text-anchor="middle" fill="#C9A24B" font-family="Cinzel, Georgia, serif" font-size="28" font-weight="600" letter-spacing="12">GAME OF</text>
-  <text x="500" y="798" text-anchor="middle" fill="#EDE6D6" font-family="Cinzel, Georgia, serif" font-size="74" font-weight="700" letter-spacing="10">ARIAVIS</text>
+  <path d="M 500 332 L 452 430 L 410 612 L 358 756 L 318 756 L 392 608 Z M 500 240 L 720 756 L 682 756 L 608 608 L 548 430 L 500 332 Z" fill="url(#sigil-bronze)" />
+  <path d="M 500 240 L 500 332 L 452 430 L 392 608 L 318 756 L 280 756 Z M 500 240 L 500 332 L 548 430 L 608 608 L 682 756 L 642 756 Q 590 612 500 560 Q 556 520 562 496 Z" fill="url(#sigil-gold)" />
+  <path d="M 414 558 Q 456 516 500 510 Q 544 516 586 558 L 596 594 Q 550 562 500 560 Q 450 562 404 594 Z" fill="#C9A24B" />
+  <path d="M -160 434 L 1160 434 L 1118 500 L 1160 566 L -160 566 L -118 500 Z" fill="url(#sigil-ribbon)" stroke="#C9A24B" stroke-width="8" />
+  <path d="M -160 434 L -118 500 L -160 566 L -126 554 L -94 500 L -126 446 Z M 1160 434 L 1118 500 L 1160 566 L 1126 554 L 1094 500 L 1126 446 Z" fill="#8C5A2B" opacity="0.85" />
+  <path d="M -126 446 L 1126 446 L 1094 500 L 1126 554 L -126 554 L -94 500 Z" fill="none" stroke="#8C5A2B" stroke-width="2.5" opacity="0.8" />
+  <text x="500" y="522" text-anchor="middle" fill="#EDE6D6" font-family="Cinzel, Georgia, serif" font-size="64" font-weight="700" letter-spacing="8">GAME <tspan fill="#E8B04A" font-size="35" font-weight="600" dy="-7">OF</tspan><tspan dy="7"> ARIAVIS</tspan></text>
 </svg>
