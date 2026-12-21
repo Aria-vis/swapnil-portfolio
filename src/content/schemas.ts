@@ -104,14 +104,14 @@ export const projectResourceSchema = z.object({
 export const projectFrontmatterSchema = envelopeSchema
   .extend({
     title: z.string().min(1),
-    summary: z.string().min(1).max(240),
+    summary: z.string().max(240).optional().default(''),
     depth: z.enum(['showcase', 'compact']),
     featured: z.boolean().optional().default(false),
     rank: z.number().int().optional(),
     role: z.string().min(1).optional(),
     timeframe: z.string().optional(),
     projectStatus: z.string().optional(),
-    stack: z.array(stackItemSchema).min(1),
+    stack: z.array(stackItemSchema).optional().default([]),
     links: z.object({
       repo: httpsUrlSchema.optional(),
       repoNote: z.string().min(1).optional(),

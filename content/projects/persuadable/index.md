@@ -1,8 +1,9 @@
 ---
-title: Persuadable – Uplift Modeling for Email Targeting
+title: Persuadable
 summary: >-
-  Causal inference and uplift modeling system comparing T-Learner and S-Learner
-  XGBoost models with bootstrap cost validation on a 43k randomized email campaign.
+  Causal analysis of the Hillstrom MineThatData randomized email campaign
+  (~43,000 customers): testing treatment lift, subgroup targeting, and uplift
+  economics.
 depth: showcase
 featured: true
 rank: 2
@@ -35,31 +36,32 @@ contributions:
 results:
   - metric: Visit Lift (Randomized Campaign)
     value: +4.5 pp
-    context: 'Estimated across n = 43k campaign records with 95% CI (3.9 to 5.2), randomization/balance checks, FDR-corrected subgroup tests, power analysis, and $0.42 additional spend per customer.'
+    context: 'Estimated across ~43,000 customers in the Hillstrom MineThatData experiment (95% CI: 3.9 to 5.2) with $0.42 additional spend per customer.'
   - metric: Uplift Discrimination (Qini AUC)
     value: '2.5x (0.045 vs. 0.018)'
-    context: 'S-Learner vs. T-Learner XGBoost uplift models evaluated strictly on held-out split.'
+    context: 'S-Learner vs. T-Learner XGBoost uplift models evaluated strictly on held-out data.'
   - metric: Incremental Net Value
     value: '$95 / 1,000 customers'
-    context: 'Bootstrap-validated cost curve analysis at ~$0.30/email targeting cost (95% interval: $36 to $151) outperforming blanket emailing.'
+    context: 'Bootstrap-validated cost analysis at ~$0.30/email (95% interval: $36 to $151), outperforming blanket emailing.'
 world:
   region: saltglass-coast
   archetype: lighthouse-harbour
   accent: '#2F6F66'
-status: review
-ownerApproved: false
+status: published
+ownerApproved: true
+approvedAt: '2026-12-21'
 provenance: owner-provided
 ---
 
 ## Problem
 
-Blanket promotional campaigns send messages even to customers who will not convert or who buy regardless, wasting messaging spend and obscuring heterogeneous treatment effects.
+Evaluating randomized marketing experiments goes beyond average treatment effects: teams must answer whether the email worked, who responds positively, and whether targeted sending is net profitable.
 
 ## Methodology
 
-- Audited campaign randomization (`n = 43k`) with covariate balance checks, power analysis, and false-discovery-rate (FDR) corrected subgroup tests.
-- Trained and compared XGBoost T-Learner and S-Learner meta-learners evaluated via held-out Qini AUC curves and bootstrap cost sensitivity analysis (~$0.30/email).
+- Audited the Hillstrom MineThatData experiment (`n ≈ 43,000` customers) using randomization checks, covariate balance diagnostics, power analysis, and FDR-corrected subgroup tests.
+- Trained and compared XGBoost T-Learner and S-Learner uplift models via held-out Qini AUC and bootstrap cost modeling at ~$0.30/email.
 
 ## Implementation
 
-- Deployed an interactive Streamlit application allowing inspection of treatment effect heterogeneity, Qini uplift curves, and cost-validated targeting thresholds.
+- Published an interactive Streamlit dashboard displaying treatment heterogeneity, Qini uplift curves, and profit-validated targeting thresholds.

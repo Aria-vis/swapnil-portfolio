@@ -7,8 +7,9 @@
     "tabTitle": "Swapnil Arya — Game of Ariavis",
     "seoDefaultDescription": "Personal portfolio of Swapnil Arya — AI/ML systems, retrieval benchmarking, NLP, and causal evaluation.",
     "hero": {
-      "status": "review",
-      "ownerApproved": false,
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
       "provenance": "owner-edited-with-assistance",
       "headline": "AIML Undergrad Student",
       "valueProposition": "I build framework-free information retrieval systems, NLP pipelines grounded in neural networks and transformer architectures, and causal ML models backed by rigorous statistical evaluation. I help AI and data teams move past unverified prototypes by shipping reproducible, benchmark-tested systems—from hybrid RAG architectures to uplift models—that prove measurable impact.",
@@ -333,11 +334,287 @@
     }
   ],
   "placement": {
-    "placements": [],
+    "placements": [
+      {
+        "slug": "backprop",
+        "region": "ironwood",
+        "archetype": "watchtower",
+        "slotId": "iw-01",
+        "position": {
+          "x": -720,
+          "z": -260
+        },
+        "accent": "#8C5A2B",
+        "placementSource": "region-slot"
+      },
+      {
+        "slug": "naive-bayes-from-scratch",
+        "region": "ironwood",
+        "archetype": "forge",
+        "slotId": "iw-02",
+        "position": {
+          "x": -840,
+          "z": -40
+        },
+        "accent": "#8C5A2B",
+        "placementSource": "region-slot"
+      },
+      {
+        "slug": "bards-llm",
+        "region": "tinkers-reach",
+        "archetype": "windmill-grange",
+        "slotId": "tr-01",
+        "position": {
+          "x": 340,
+          "z": 540
+        },
+        "accent": "#8E1B1F",
+        "placementSource": "region-slot"
+      },
+      {
+        "slug": "persuadable",
+        "region": "saltglass-coast",
+        "archetype": "lighthouse-harbour",
+        "slotId": "sc-01",
+        "position": {
+          "x": -420,
+          "z": 720
+        },
+        "accent": "#2F6F66",
+        "placementSource": "region-slot"
+      },
+      {
+        "slug": "rag-ablation-lab",
+        "region": "aurelian-highlands",
+        "archetype": "observatory",
+        "slotId": "ah-01",
+        "position": {
+          "x": -340,
+          "z": -640
+        },
+        "accent": "#C9A24B",
+        "placementSource": "region-slot"
+      },
+      {
+        "slug": "vriksha",
+        "region": "gilt-plains",
+        "archetype": "walled-hamlet",
+        "slotId": "gp-01",
+        "position": {
+          "x": 420,
+          "z": -180
+        },
+        "accent": "#E8B04A",
+        "placementSource": "region-slot"
+      }
+    ],
     "settlements": [],
     "errors": []
   },
-  "projects": [],
+  "projects": [
+    {
+      "slug": "backprop",
+      "title": "Backprop",
+      "summary": "",
+      "depth": "compact",
+      "featured": false,
+      "rank": 6,
+      "stack": [],
+      "links": {
+        "repo": "https://github.com/Aria-vis/Backprop"
+      },
+      "world": {
+        "region": "ironwood",
+        "archetype": "watchtower",
+        "accent": "#8C5A2B"
+      }
+    },
+    {
+      "slug": "bards-llm",
+      "title": "Bard's LLM",
+      "summary": "Lightweight decoder-only Transformer (GPT) built from scratch in PyTorch with FlashAttention, Weight Tying, Pre-LayerNorm pathways, Zero-RAM mmap dataloading, and GPT-2 weight import.",
+      "depth": "showcase",
+      "featured": true,
+      "rank": 3,
+      "role": "Creator",
+      "projectStatus": "Shipped",
+      "stack": [
+        {
+          "name": "PyTorch",
+          "group": "Deep Learning"
+        },
+        {
+          "name": "Python",
+          "group": "Core"
+        },
+        {
+          "name": "Transformers",
+          "group": "Architecture"
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Aria-vis/Bards-LLM"
+      },
+      "world": {
+        "region": "tinkers-reach",
+        "archetype": "windmill-grange",
+        "accent": "#8E1B1F"
+      }
+    },
+    {
+      "slug": "naive-bayes-from-scratch",
+      "title": "Naive Bayes From Scratch",
+      "summary": "Pure Python and NumPy implementation of a Multinomial Naive Bayes classifier built from the ground up with Laplace smoothing and log probabilities.",
+      "depth": "compact",
+      "featured": false,
+      "rank": 5,
+      "stack": [
+        {
+          "name": "Python",
+          "group": "Core"
+        },
+        {
+          "name": "NumPy",
+          "group": "Math & Computation"
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Aria-vis/naive-bayes-from-scratch"
+      },
+      "world": {
+        "region": "ironwood",
+        "archetype": "forge",
+        "accent": "#8C5A2B"
+      }
+    },
+    {
+      "slug": "persuadable",
+      "title": "Persuadable",
+      "summary": "Causal analysis of the Hillstrom MineThatData randomized email campaign (~43,000 customers): testing treatment lift, subgroup targeting, and uplift economics.",
+      "depth": "showcase",
+      "featured": true,
+      "rank": 2,
+      "role": "Creator",
+      "projectStatus": "Shipped",
+      "stack": [
+        {
+          "name": "Python",
+          "group": "Core"
+        },
+        {
+          "name": "XGBoost",
+          "group": "Modeling"
+        },
+        {
+          "name": "Scikit-learn",
+          "group": "Modeling"
+        },
+        {
+          "name": "Statsmodels",
+          "group": "Statistics"
+        },
+        {
+          "name": "Causal Inference",
+          "group": "Methodology"
+        },
+        {
+          "name": "Uplift Modeling",
+          "group": "Methodology"
+        },
+        {
+          "name": "A/B Testing",
+          "group": "Evaluation"
+        },
+        {
+          "name": "Streamlit",
+          "group": "Deployment"
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Aria-vis/persuadable",
+        "live": "https://persuadable-hrpt27qpmi2kehmlsg5ss2.streamlit.app/"
+      },
+      "world": {
+        "region": "saltglass-coast",
+        "archetype": "lighthouse-harbour",
+        "accent": "#2F6F66"
+      }
+    },
+    {
+      "slug": "rag-ablation-lab",
+      "title": "RAG Ablation Lab",
+      "summary": "Framework-free retrieval benchmark comparing 11 search methods on public datasets across ranking quality, query time, LLM use, and statistical comparisons against dense search.",
+      "depth": "showcase",
+      "featured": true,
+      "rank": 1,
+      "role": "Creator & Sole Researcher",
+      "projectStatus": "Shipped",
+      "stack": [
+        {
+          "name": "Python",
+          "group": "Core"
+        },
+        {
+          "name": "FAISS",
+          "group": "Retrieval"
+        },
+        {
+          "name": "Sentence-Transformers",
+          "group": "Retrieval"
+        },
+        {
+          "name": "BM25",
+          "group": "Retrieval"
+        },
+        {
+          "name": "Cross-Encoder Reranking",
+          "group": "Retrieval"
+        },
+        {
+          "name": "Reciprocal Rank Fusion",
+          "group": "Retrieval"
+        },
+        {
+          "name": "SQLite",
+          "group": "Tooling"
+        },
+        {
+          "name": "Pytest",
+          "group": "Testing"
+        },
+        {
+          "name": "Bootstrap Evaluation",
+          "group": "Evaluation"
+        }
+      ],
+      "links": {
+        "repo": "https://github.com/Aria-vis/rag_ablation_lab"
+      },
+      "world": {
+        "region": "aurelian-highlands",
+        "archetype": "observatory",
+        "accent": "#C9A24B"
+      }
+    },
+    {
+      "slug": "vriksha",
+      "title": "Vriksha",
+      "summary": "\"Google Maps for trees and plants\" across India for everyday, puja, festival, and home remedy needs.",
+      "depth": "compact",
+      "featured": false,
+      "rank": 4,
+      "stack": [],
+      "links": {
+        "repo": "https://github.com/Aria-vis/Vriksha",
+        "live": "https://vriksha-eight.vercel.app/"
+      },
+      "world": {
+        "region": "gilt-plains",
+        "archetype": "walled-hamlet",
+        "accent": "#E8B04A"
+      }
+    }
+  ],
   "writing": [],
   "designs": [],
   "about": {
@@ -441,8 +718,9 @@
       ]
     },
     "experience": {
-      "status": "review",
-      "ownerApproved": false,
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
       "provenance": "owner-provided",
       "items": [
         {
@@ -505,6 +783,12 @@
   "routes": [
     "/",
     "/projects",
+    "/projects/backprop",
+    "/projects/bards-llm",
+    "/projects/naive-bayes-from-scratch",
+    "/projects/persuadable",
+    "/projects/rag-ablation-lab",
+    "/projects/vriksha",
     "/writing",
     "/designs",
     "/about",

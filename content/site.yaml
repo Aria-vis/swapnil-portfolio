@@ -5,8 +5,9 @@ siteUrl: https://swapnil-portfolio-psi.vercel.app
 tabTitle: Swapnil Arya — Game of Ariavis
 seoDefaultDescription: Personal portfolio of Swapnil Arya — AI/ML systems, retrieval benchmarking, NLP, and causal evaluation.
 hero:
-  status: review
-  ownerApproved: false
+  status: published
+  ownerApproved: true
+  approvedAt: '2026-12-21'
   provenance: owner-edited-with-assistance
   headline: AIML Undergrad Student
   valueProposition: >-

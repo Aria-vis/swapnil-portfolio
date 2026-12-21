@@ -68,13 +68,31 @@ async function main(): Promise<void> {
       );
 
       return {
-        slug: p.slug,
-        ...p.frontmatter,
-        architecture: p.frontmatter.architecture
-          ? { ...p.frontmatter.architecture, diagram }
-          : undefined,
-        media,
-        sections: p.sections,
+        manifestProject: {
+          slug: p.slug,
+          title: p.frontmatter.title,
+          summary: p.frontmatter.summary,
+          depth: p.frontmatter.depth,
+          featured: p.frontmatter.featured,
+          rank: p.frontmatter.rank,
+          role: p.frontmatter.role,
+          timeframe: p.frontmatter.timeframe,
+          projectStatus: p.frontmatter.projectStatus,
+          stack: p.frontmatter.stack,
+          links: p.frontmatter.links,
+          world: p.frontmatter.world,
+        },
+        bodyDetail: {
+          slug: p.slug,
+          contributions: p.frontmatter.contributions ?? [],
+          results: p.frontmatter.results ?? [],
+          architecture: p.frontmatter.architecture
+            ? { ...p.frontmatter.architecture, diagram }
+            : undefined,
+          media,
+          resources: p.frontmatter.resources ?? [],
+          sections: p.sections,
+        },
       };
     }),
   );
@@ -91,10 +109,16 @@ async function main(): Promise<void> {
             })
           ).publicSrc
         : undefined;
+      const wordCount = w.body.trim().split(/\s+/).filter(Boolean).length;
+      const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
       return {
+        manifestWriting: {
+          slug: w.slug,
+          ...w.frontmatter,
+          cover,
+          readingMinutes,
+        },
         slug: w.slug,
-        ...w.frontmatter,
-        cover,
         body: w.body,
       };
     }),
@@ -158,16 +182,36 @@ async function main(): Promise<void> {
     '/credits',
   ];
 
+  const manifestAbout = {
+    ...resolvedAbout,
+    story: resolvedAbout.story
+      ? {
+          frontmatter: resolvedAbout.story.frontmatter,
+          body: resolvedAbout.story.body.slice(0, 280),
+        }
+      : undefined,
+  };
+
   const manifest = {
     site: bundle.site,
     regions: bundle.regions,
     slots: bundle.slots,
     placement: bundle.placement,
-    projects: resolvedProjects,
-    writing: resolvedWriting,
+    projects: resolvedProjects.map((item) => item.manifestProject),
+    writing: resolvedWriting.map((item) => item.manifestWriting),
     designs: resolvedDesigns,
-    about: resolvedAbout,
+    about: manifestAbout,
     routes,
+  };
+
+  const bodies = {
+    projects: Object.fromEntries(
+      resolvedProjects.map((item) => [item.bodyDetail.slug, item.bodyDetail]),
+    ),
+    writing: Object.fromEntries(
+      resolvedWriting.map((item) => [item.slug, item.body]),
+    ),
+    aboutStory: resolvedAbout.story?.body ?? '',
   };
 
   const searchIndex = [
@@ -251,6 +295,12 @@ async function main(): Promise<void> {
   writeFileSync(
     join(generatedDir, 'manifest.json'),
     `${JSON.stringify(manifest, null, 2)}\n`,
+    'utf8',
+  );
+
+  writeFileSync(
+    join(generatedDir, 'bodies.json'),
+    `${JSON.stringify(bodies, null, 2)}\n`,
     'utf8',
   );
 

@@ -90,6 +90,7 @@ interface RawManifestWriting {
   canonicalUrl?: string;
   tags?: string[];
   body?: string;
+  readingMinutes?: number;
 }
 
 interface RawManifestDesign {
@@ -325,7 +326,7 @@ export function getPortfolioData(): PortfolioData {
       canonicalUrl: w.canonicalUrl,
       tags: w.tags ?? [],
       body: w.body ?? '',
-      readingMinutes: estimateReadingMinutes(w.body ?? ''),
+      readingMinutes: w.readingMinutes ?? estimateReadingMinutes(w.body ?? ''),
       isFixture: false,
     }))
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));

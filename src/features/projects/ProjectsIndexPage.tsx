@@ -131,7 +131,9 @@ export function ProjectsIndexPage() {
                 </Link>
               </h2>
 
-              <p className={styles.cardSummary}>{project.summary}</p>
+              {project.summary && (
+                <p className={styles.cardSummary}>{project.summary}</p>
+              )}
 
               {(project.role || project.timeframe) && (
                 <p className={styles.roleLine}>
@@ -141,11 +143,13 @@ export function ProjectsIndexPage() {
                 </p>
               )}
 
-              <div className={styles.stackRow}>
-                {project.stack.slice(0, 4).map((tech) => (
-                  <Chip key={tech.name}>{tech.name}</Chip>
-                ))}
-              </div>
+              {project.stack.length > 0 && (
+                <div className={styles.stackRow}>
+                  {project.stack.slice(0, 4).map((tech) => (
+                    <Chip key={tech.name}>{tech.name}</Chip>
+                  ))}
+                </div>
+              )}
 
               <div className={styles.cardActions}>
                 <ButtonLink

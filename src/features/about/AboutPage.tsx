@@ -1,5 +1,6 @@
 import { lazy, Suspense, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router';
+import { resolveAboutStoryBody } from '@/content/contentBodies';
 import { getPortfolioData } from '@/content/portfolioData';
 import type { AboutChapter } from '@/core/config';
 import { isAboutChapter } from '@/core/routeToWorld';
@@ -110,10 +111,11 @@ export function AboutPage({
         {data.about.resume && (
           <a
             href={data.about.resume.file}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className={styles.downloadCta}
           >
-            Download Resume (PDF)
+            View Resume (PDF)
           </a>
         )}
       </div>
@@ -188,7 +190,9 @@ export function AboutPage({
                   />
                 )}
                 <Suspense fallback={<p>Loading story…</p>}>
-                  <LazyMarkdown content={data.about.story.body} />
+                  <LazyMarkdown
+                    content={resolveAboutStoryBody(data.about.story.body)}
+                  />
                 </Suspense>
               </Panel>
             )}
@@ -388,10 +392,11 @@ export function AboutPage({
                       <div className={styles.chips}>
                         <a
                           href={data.about.resume.file}
-                          download
+                          target="_blank"
+                          rel="noopener noreferrer"
                           className={styles.downloadCta}
                         >
-                          Download Resume (PDF)
+                          Open Resume (New Tab)
                         </a>
                         <Button
                           variant="secondary"
@@ -407,17 +412,11 @@ export function AboutPage({
                     </div>
 
                     {!data.about.resume.isFixture && (
-                      <object
-                        data={data.about.resume.file}
-                        type="application/pdf"
+                      <iframe
+                        src={data.about.resume.file}
                         className={styles.pdfFrame}
-                        aria-label="Embedded resume PDF preview"
-                      >
-                        <p className={styles.note}>
-                          Inline PDF preview unavailable in this browser. Use
-                          the Download Resume (PDF) link above.
-                        </p>
-                      </object>
+                        title="Swapnil Arya Resume PDF"
+                      />
                     )}
 
                     <Divider />

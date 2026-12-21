@@ -1,0 +1,111 @@
+{
+  "projects": {
+    "backprop": {
+      "slug": "backprop",
+      "contributions": [],
+      "results": [],
+      "media": [],
+      "resources": [],
+      "sections": {}
+    },
+    "bards-llm": {
+      "slug": "bards-llm",
+      "contributions": [
+        "Built a lightweight, high-performance decoder-only Transformer (GPT) from scratch in PyTorch designed for both pedagogical clarity and systems engineering.",
+        "Implemented FlashAttention, Weight Tying, Pre-LayerNorm residual pathways, Zero-RAM memory-mapped dataloading, and a custom checkpoint importer for official OpenAI GPT-2 weights."
+      ],
+      "results": [],
+      "media": [],
+      "resources": [],
+      "sections": {
+        "architecture": "- Decoder-only Transformer (GPT) implemented directly in PyTorch without external modeling wrappers.\n- Incorporates FlashAttention, Weight Tying between input embeddings and output projection heads, and Pre-LayerNorm residual pathways.",
+        "implementation": "- Features Zero-RAM memory-mapped dataloading for large token corpora.\n- Includes a custom checkpoint importer compatible with official OpenAI GPT-2 weights."
+      }
+    },
+    "naive-bayes-from-scratch": {
+      "slug": "naive-bayes-from-scratch",
+      "contributions": [],
+      "results": [],
+      "media": [],
+      "resources": [],
+      "sections": {
+        "implementation": "- Built from the ground up in pure Python and NumPy without high-level ML classifier libraries.\n- Applies Laplace smoothing to handle unseen vocabulary probabilities and computes posteriors in log-probability space for numerical stability."
+      }
+    },
+    "persuadable": {
+      "slug": "persuadable",
+      "contributions": [
+        "Analyzed a randomized email campaign (n = 43k) using randomization and balance checks, FDR-corrected subgroup tests, and power analysis; estimated a 4.5 percentage-point increase in visits (95% CI: 3.9 to 5.2) and $0.42 additional spend per customer.",
+        "Built T-Learner and S-Learner uplift models using XGBoost, evaluated with Qini AUC on held-out data; S-Learner achieved 2.5x the Qini AUC of T-Learner (0.045 vs. 0.018), enabling individualized customer targeting.",
+        "Conducted bootstrap-validated cost analysis showing model-based targeting outperformed blanket emailing at approximately $0.30 per email, generating an estimated $95 incremental value per 1,000 customers (95% interval: $36 to $151)."
+      ],
+      "results": [
+        {
+          "metric": "Visit Lift (Randomized Campaign)",
+          "value": "+4.5 pp",
+          "context": "Estimated across ~43,000 customers in the Hillstrom MineThatData experiment (95% CI: 3.9 to 5.2) with $0.42 additional spend per customer."
+        },
+        {
+          "metric": "Uplift Discrimination (Qini AUC)",
+          "value": "2.5x (0.045 vs. 0.018)",
+          "context": "S-Learner vs. T-Learner XGBoost uplift models evaluated strictly on held-out data."
+        },
+        {
+          "metric": "Incremental Net Value",
+          "value": "$95 / 1,000 customers",
+          "context": "Bootstrap-validated cost analysis at ~$0.30/email (95% interval: $36 to $151), outperforming blanket emailing."
+        }
+      ],
+      "media": [],
+      "resources": [],
+      "sections": {
+        "problem": "Evaluating randomized marketing experiments goes beyond average treatment effects: teams must answer whether the email worked, who responds positively, and whether targeted sending is net profitable.",
+        "methodology": "- Audited the Hillstrom MineThatData experiment (`n ≈ 43,000` customers) using randomization checks, covariate balance diagnostics, power analysis, and FDR-corrected subgroup tests.\n- Trained and compared XGBoost T-Learner and S-Learner uplift models via held-out Qini AUC and bootstrap cost modeling at ~$0.30/email.",
+        "implementation": "- Published an interactive Streamlit dashboard displaying treatment heterogeneity, Qini uplift curves, and profit-validated targeting thresholds."
+      }
+    },
+    "rag-ablation-lab": {
+      "slug": "rag-ablation-lab",
+      "contributions": [
+        "Built a framework-free RAG retrieval benchmark implementing 11 retrieval pipelines, including BM25, dense retrieval (BAAI/bge-small-en-v1.5 with FAISS), hybrid RRF, dense & hybrid cross-encoder reranking, Multi-Query, RAG-Fusion, HyDE, Step-Back, Query Decomposition, and KMeans-based RAPTOR; evaluated 31 dataset-method runs across SciFact, NFCorpus, and a 300-query HotpotQA subset.",
+        "Engineered reproducible evaluation tooling with SHA-256 SQLite caching, estimated uncached-latency accounting, paired 1,000-resample bootstrap confidence intervals, and 59 Pytest unit tests; implemented Recall@k, MRR@10, nDCG@10, and All-Gold Recall@k.",
+        "Found no expensive extension reliably beat dense retrieval after multiple-testing adjustment (HyDE on SciFact lifted nDCG@10 from 0.7127 to 0.7453 at ~60x estimated latency [2.0002 vs. 0.0333 s/query], with nominal 95% CI [+0.0036, +0.0602] crossing zero under Bonferroni adjustment [-0.0060, +0.0694]); showed BM25 collapses on low lexical-overlap queries (-0.1832 on SciFact) and raised HotpotQA decomposition nDCG@10 from 0.6862 to 0.8675 (vs. 0.8833 dense) through in-sample-tuned RRF with k=5 and original-query weighting."
+      ],
+      "results": [
+        {
+          "metric": "HyDE vs. Dense nDCG@10 (SciFact)",
+          "value": "0.7453 vs. 0.7127",
+          "context": "Nominal 95% CI [+0.0036, +0.0602] crossed zero under Bonferroni adjustment [-0.0060, +0.0694] at ~60x estimated latency (2.0002 vs. 0.0333 s/query)."
+        },
+        {
+          "metric": "HotpotQA Query Decomposition nDCG@10",
+          "value": "0.8675 (vs. 0.8833 dense)",
+          "context": "Raised from 0.6862 baseline across a 300-query HotpotQA subset using in-sample-tuned RRF (k=5) and original-query weighting."
+        },
+        {
+          "metric": "Evaluation Coverage",
+          "value": "31 dataset-method runs",
+          "context": "Evaluated across 11 retrieval pipelines on SciFact, NFCorpus, and a 300-query HotpotQA subset backed by 59 Pytest unit tests and SHA-256 SQLite caching."
+        }
+      ],
+      "media": [],
+      "resources": [],
+      "sections": {
+        "problem": "Evaluating whether multi-step RAG query rewriting or hierarchical indexing genuinely outperforms dense retrieval requires controlled statistical benchmarking across ranking quality, query time, and LLM use rather than framework abstractions.",
+        "architecture": "- Core retrievers implemented directly from scratch without LangChain, LlamaIndex, or Haystack.\n- Implements 11 retrieval pipelines: BM25, dense retrieval (`BAAI/bge-small-en-v1.5` with FAISS), hybrid RRF, dense and hybrid cross-encoder reranking, Multi-Query, RAG-Fusion, HyDE, Step-Back, Query Decomposition, and KMeans-based RAPTOR.\n- Uses SHA-256 SQLite response caching and estimated uncached-latency accounting for reproducible runs.",
+        "methodology": "- Executed 31 dataset-method runs across SciFact, NFCorpus, and a 300-query HotpotQA subset.\n- Reported Recall@k, MRR@10, nDCG@10, and All-Gold Recall@k with paired 1,000-resample bootstrap confidence intervals and Bonferroni multiple-testing adjustment against the dense baseline.",
+        "implementation": "- Backed by 59 Pytest unit tests validating retrieval pipelines, SQLite SHA-256 caching, and statistical comparison harnesses."
+      }
+    },
+    "vriksha": {
+      "slug": "vriksha",
+      "contributions": [],
+      "results": [],
+      "media": [],
+      "resources": [],
+      "sections": {}
+    }
+  },
+  "writing": {},
+  "aboutStory": ""
+}

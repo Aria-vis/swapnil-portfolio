@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://swapnil-portfolio-psi.vercel.app/</loc></url>
   <url><loc>https://swapnil-portfolio-psi.vercel.app/projects</loc></url>
+  <url><loc>https://swapnil-portfolio-psi.vercel.app/projects/backprop</loc></url>
+  <url><loc>https://swapnil-portfolio-psi.vercel.app/projects/bards-llm</loc></url>
+  <url><loc>https://swapnil-portfolio-psi.vercel.app/projects/naive-bayes-from-scratch</loc></url>
+  <url><loc>https://swapnil-portfolio-psi.vercel.app/projects/persuadable</loc></url>
+  <url><loc>https://swapnil-portfolio-psi.vercel.app/projects/rag-ablation-lab</loc></url>
+  <url><loc>https://swapnil-portfolio-psi.vercel.app/projects/vriksha</loc></url>
   <url><loc>https://swapnil-portfolio-psi.vercel.app/writing</loc></url>
   <url><loc>https://swapnil-portfolio-psi.vercel.app/designs</loc></url>
   <url><loc>https://swapnil-portfolio-psi.vercel.app/about</loc></url>

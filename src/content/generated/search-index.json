@@ -1,5 +1,91 @@
 [
   {
+    "kind": "project",
+    "slug": "backprop",
+    "route": "/projects/backprop",
+    "title": "Backprop",
+    "category": "ironwood",
+    "summary": "",
+    "tags": [],
+    "body": ""
+  },
+  {
+    "kind": "project",
+    "slug": "bards-llm",
+    "route": "/projects/bards-llm",
+    "title": "Bard's LLM",
+    "category": "tinkers-reach",
+    "summary": "Lightweight decoder-only Transformer (GPT) built from scratch in PyTorch with FlashAttention, Weight Tying, Pre-LayerNorm pathways, Zero-RAM mmap dataloading, and GPT-2 weight import.",
+    "tags": [
+      "PyTorch",
+      "Python",
+      "Transformers"
+    ],
+    "body": "- Decoder-only Transformer (GPT) implemented directly in PyTorch without external modeling wrappers.\n- Incorporates FlashAttention, Weight Tying between input embeddings and output projection heads, and Pre-LayerNorm residual pathways. - Features Zero-RAM memory-mapped dataloading for large token corpora.\n- Includes a custom checkpoint importer compatible with official OpenAI GPT-2 weights."
+  },
+  {
+    "kind": "project",
+    "slug": "naive-bayes-from-scratch",
+    "route": "/projects/naive-bayes-from-scratch",
+    "title": "Naive Bayes From Scratch",
+    "category": "ironwood",
+    "summary": "Pure Python and NumPy implementation of a Multinomial Naive Bayes classifier built from the ground up with Laplace smoothing and log probabilities.",
+    "tags": [
+      "Python",
+      "NumPy"
+    ],
+    "body": "- Built from the ground up in pure Python and NumPy without high-level ML classifier libraries.\n- Applies Laplace smoothing to handle unseen vocabulary probabilities and computes posteriors in log-probability space for numerical stability."
+  },
+  {
+    "kind": "project",
+    "slug": "persuadable",
+    "route": "/projects/persuadable",
+    "title": "Persuadable",
+    "category": "saltglass-coast",
+    "summary": "Causal analysis of the Hillstrom MineThatData randomized email campaign (~43,000 customers): testing treatment lift, subgroup targeting, and uplift economics.",
+    "tags": [
+      "Python",
+      "XGBoost",
+      "Scikit-learn",
+      "Statsmodels",
+      "Causal Inference",
+      "Uplift Modeling",
+      "A/B Testing",
+      "Streamlit"
+    ],
+    "body": "Evaluating randomized marketing experiments goes beyond average treatment effects: teams must answer whether the email worked, who responds positively, and whether targeted sending is net profitable. - Audited the Hillstrom MineThatData experiment (`n ≈ 43,000` customers) using randomization checks, covariate balance diagnostics, power analysis, and FDR-corrected subgroup tests.\n- Trained and compared XGBoost T-Learner and S-Learner uplift models via held-out Qini AUC and bootstrap cost modeling at ~$0.30/email. - Published an interactive Streamlit dashboard displaying treatment heterogeneity, Qini uplift curves, and profit-validated targeting thresholds."
+  },
+  {
+    "kind": "project",
+    "slug": "rag-ablation-lab",
+    "route": "/projects/rag-ablation-lab",
+    "title": "RAG Ablation Lab",
+    "category": "aurelian-highlands",
+    "summary": "Framework-free retrieval benchmark comparing 11 search methods on public datasets across ranking quality, query time, LLM use, and statistical comparisons against dense search.",
+    "tags": [
+      "Python",
+      "FAISS",
+      "Sentence-Transformers",
+      "BM25",
+      "Cross-Encoder Reranking",
+      "Reciprocal Rank Fusion",
+      "SQLite",
+      "Pytest",
+      "Bootstrap Evaluation"
+    ],
+    "body": "Evaluating whether multi-step RAG query rewriting or hierarchical indexing genuinely outperforms dense retrieval requires controlled statistical benchmarking across ranking quality, query time, and LLM use rather than framework abstractions. - Core retrievers implemented directly from scratch without LangChain, LlamaIndex, or Haystack.\n- Implements 11 retrieval pipelines: BM25, dense retrieval (`BAAI/bge-small-en-v1.5` with FAISS), hybrid RRF, dense and hybrid cross-encoder reranking, Multi-Query, RAG-Fusion, HyDE, Step-Back, Query Decomposition, and KMeans-based RAPTOR.\n- Uses SHA-256 SQLite response caching and estimated uncached-latency accounting for reproducible runs. - Executed 31 dataset-method runs across SciFact, NFCorpus, and a 300-query HotpotQA subset.\n- Reported Recall@k, MRR@10, nDCG@10, and All-Gold Recall@k with paired 1,000-resample bootstrap confidence intervals and Bonferroni multiple-testing adjustment against the dense baseline. - Backed by 59 Pytest unit tests validating retrieval pipelines, SQLite SHA-256 caching, and statistical comparison harnesses."
+  },
+  {
+    "kind": "project",
+    "slug": "vriksha",
+    "route": "/projects/vriksha",
+    "title": "Vriksha",
+    "category": "gilt-plains",
+    "summary": "\"Google Maps for trees and plants\" across India for everyday, puja, festival, and home remedy needs.",
+    "tags": [],
+    "body": ""
+  },
+  {
     "kind": "about",
     "slug": "skills",
     "route": "/about/skills",
@@ -50,5 +136,21 @@
       "FastAPI"
     ],
     "body": "Programming Languages: Python, C++, JavaScript, TypeScript ML & Deep Learning: PyTorch, Scikit-learn, XGBoost, Pandas, NumPy, SciPy, Matplotlib, Statsmodels NLP & Information Retrieval: Transformers, Sentence-Transformers, Word Embeddings, TF-IDF, RAG, FAISS, BM25, Cross-Encoder Reranking, Reciprocal Rank Fusion ML Concepts & Evaluation: Neural Networks, Regression, Classification, Clustering, A/B Testing, Causal Inference, Uplift Modeling, Recall@k, MRR, nDCG, Bootstrap Evaluation Tools & Development: Hugging Face, SQLite, Git, GitHub, Docker, Pytest, Ruff, Streamlit, FastAPI"
+  },
+  {
+    "kind": "about",
+    "slug": "experience",
+    "route": "/about/experience",
+    "title": "Experience & Positions",
+    "category": "Chronicles",
+    "summary": "Roles, internships, leadership, and milestones.",
+    "tags": [
+      "SPIC MACAY, BIT Mesra Chapter",
+      "IET, BIT Mesra Chapter",
+      "IEEE, BIT Mesra Chapter",
+      "Codeforces",
+      "Department of Science and Technology, Government of India"
+    ],
+    "body": "General Secretary SPIC MACAY, BIT Mesra Chapter General Secretary for SPIC MACAY, BIT Mesra Chapter. Joint Treasurer IET, BIT Mesra Chapter Joint Treasurer for IET, BIT Mesra Chapter. Design Head IEEE, BIT Mesra Chapter Design Head for IEEE, BIT Mesra Chapter. Codeforces Rating 1328 (Pupil) Codeforces Achieved a peak rating of 1328 (Pupil) on Codeforces competitive programming platform. INSPIRE Awards – MANAK Recipient Department of Science and Technology, Government of India Recipient of INSPIRE Awards – MANAK (2021), Department of Science and Technology, Government of India."
   }
 ]

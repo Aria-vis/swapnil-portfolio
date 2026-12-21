@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { resolveWritingBody } from '@/content/contentBodies';
 import { extractMarkdownHeadings } from '@/content/markdownHeadings';
 import type { PortfolioWriting } from '@/content/portfolioTypes';
 import { usePrefsStore } from '@/core/stores';
@@ -31,10 +32,12 @@ export function ReadingView({
   const [progress, setProgress] = useState(0);
   const articleRef = useRef<HTMLElement | null>(null);
 
-  const headings = useMemo(
-    () => extractMarkdownHeadings(article.body),
-    [article.body],
+  const body = useMemo(
+    () => resolveWritingBody(article.slug, article.body),
+    [article.body, article.slug],
   );
+
+  const headings = useMemo(() => extractMarkdownHeadings(body), [body]);
   const showToc = headings.length >= 3;
 
   useEffect(() => {
@@ -205,7 +208,7 @@ export function ReadingView({
             <div className={styles.measure}>
               <Suspense fallback={<p>Preparing scroll…</p>}>
                 <LazyMarkdown
-                  content={article.body}
+                  content={body}
                   surface={isParchment ? 'parchment' : 'basalt'}
                 />
               </Suspense>

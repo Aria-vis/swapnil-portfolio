@@ -86,6 +86,9 @@ export function buildJourneyMilestones(
   }
 
   for (const [idx, exp] of (about.experience?.items ?? []).entries()) {
+    if (!/\d{4}/.test(exp.start)) {
+      continue;
+    }
     items.push({
       id: `exp-${idx}`,
       dateLabel: exp.end ? `${exp.start} – ${exp.end}` : exp.start,

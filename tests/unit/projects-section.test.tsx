@@ -25,10 +25,8 @@ describe('Unit 5b: The Map of Ariaros & Project Dossiers', () => {
     });
     fireEvent.click(coastalChip);
     expect(coastalChip).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/saltglass beacon/i)).toBeInTheDocument();
-    expect(
-      screen.queryByText(/aurelian sky observatory/i),
-    ).not.toBeInTheDocument();
+    expect(screen.getByText(/persuadable/i)).toBeInTheDocument();
+    expect(screen.queryByText(/rag ablation lab/i)).not.toBeInTheDocument();
 
     const audit = await axe.run(container);
     expect(audit.violations).toEqual([]);
@@ -81,7 +79,7 @@ describe('Unit 5b: The Map of Ariaros & Project Dossiers', () => {
     expect(onOpenDossier).toHaveBeenCalledTimes(1);
   });
 
-  it('renders full 14-field Showcase dossier via ProjectDetailPage route with zero axe violations', async () => {
+  it('renders full Showcase dossier via ProjectDetailPage route with zero axe violations', async () => {
     const data = getPortfolioData();
     const showcase = data.projects.find((p) => p.depth === 'showcase');
     expect(showcase).toBeDefined();
@@ -98,14 +96,11 @@ describe('Unit 5b: The Map of Ariaros & Project Dossiers', () => {
     await waitFor(
       () => {
         expect(
-          screen.getByRole('heading', { name: /problem statement/i }),
+          screen.getByRole('heading', { name: /technical architecture/i }),
         ).toBeInTheDocument();
       },
       { timeout: 8000 },
     );
-    expect(
-      screen.getByRole('heading', { name: /technical architecture/i }),
-    ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /results & impact/i }),
     ).toBeInTheDocument();
@@ -114,9 +109,11 @@ describe('Unit 5b: The Map of Ariaros & Project Dossiers', () => {
     expect(audit.violations).toEqual([]);
   }, 15000);
 
-  it('handles ProjectDossierView clean omission when optional showcase sections are absent', () => {
+  it('handles ProjectDossierView clean omission when optional sections and live links are absent', () => {
     const data = getPortfolioData();
-    const compact = data.projects.find((p) => p.depth === 'compact');
+    const compact =
+      data.projects.find((p) => p.slug === 'backprop') ??
+      data.projects.find((p) => p.depth === 'compact');
     expect(compact).toBeDefined();
     if (!compact) return;
 
@@ -131,6 +128,9 @@ describe('Unit 5b: The Map of Ariaros & Project Dossiers', () => {
     ).not.toBeInTheDocument();
     expect(
       screen.queryByRole('heading', { name: /media gallery/i }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /live demo/i }),
     ).not.toBeInTheDocument();
   });
 });

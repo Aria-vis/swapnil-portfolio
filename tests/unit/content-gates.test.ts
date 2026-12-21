@@ -127,7 +127,7 @@ describe('Section 19.8 build-time content gates', () => {
       includeFixtures: false,
     });
     expect(outcome.ok).toBe(true);
-    expect(outcome.bundle?.projects).toEqual([]);
+    expect(outcome.bundle?.projects.every((p) => !p.isFixture)).toBe(true);
     expect(outcome.bundle?.fixtureProjects).toEqual([]);
 
     const devOutcome = validateContent({

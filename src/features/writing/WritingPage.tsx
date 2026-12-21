@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import MiniSearch from 'minisearch';
 import { Link } from 'react-router';
+import { resolveWritingBody } from '@/content/contentBodies';
 import { getPortfolioData } from '@/content/portfolioData';
 import type { PortfolioWriting } from '@/content/portfolioTypes';
 import { Button, ButtonLink, Chip, Divider, Panel } from '@/ui';
@@ -36,7 +37,12 @@ export function WritingPage({
         fuzzy: 0.2,
       },
     });
-    index.addAll([...data.writing]);
+    index.addAll(
+      data.writing.map((item) => ({
+        ...item,
+        body: resolveWritingBody(item.slug, item.body),
+      })),
+    );
     return index;
   }, [data.writing]);
 

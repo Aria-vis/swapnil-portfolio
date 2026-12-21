@@ -32,7 +32,7 @@ export function ProjectQuickCard({
         {project.projectStatus && <Chip>{project.projectStatus}</Chip>}
       </div>
 
-      <p className={styles.summary}>{project.summary}</p>
+      {project.summary && <p className={styles.summary}>{project.summary}</p>}
 
       {(project.role || project.timeframe) && (
         <p className={styles.roleMeta}>
@@ -40,11 +40,13 @@ export function ProjectQuickCard({
         </p>
       )}
 
-      <div className={styles.stack} aria-label="Core stack">
-        {project.stack.slice(0, 5).map((item) => (
-          <Chip key={item.name}>{item.name}</Chip>
-        ))}
-      </div>
+      {project.stack.length > 0 && (
+        <div className={styles.stack} aria-label="Core stack">
+          {project.stack.slice(0, 5).map((item) => (
+            <Chip key={item.name}>{item.name}</Chip>
+          ))}
+        </div>
+      )}
 
       <div className={styles.linksRow}>
         {project.links.repo && (

@@ -99,12 +99,16 @@ export function HomePage() {
                     {project.title}
                   </Link>
                 </h3>
-                <p className={styles.cardSummary}>{project.summary}</p>
-                <div className={styles.chipRow}>
-                  {project.stack.slice(0, 3).map((tech) => (
-                    <Chip key={tech.name}>{tech.name}</Chip>
-                  ))}
-                </div>
+                {project.summary && (
+                  <p className={styles.cardSummary}>{project.summary}</p>
+                )}
+                {project.stack.length > 0 && (
+                  <div className={styles.chipRow}>
+                    {project.stack.slice(0, 3).map((tech) => (
+                      <Chip key={tech.name}>{tech.name}</Chip>
+                    ))}
+                  </div>
+                )}
               </Panel>
             ))}
           </div>

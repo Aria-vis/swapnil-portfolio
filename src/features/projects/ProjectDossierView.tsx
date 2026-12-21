@@ -1,5 +1,6 @@
 import { lazy, Suspense, useMemo } from 'react';
 import { Link } from 'react-router';
+import { mergeProjectBodies } from '@/content/contentBodies';
 import type { PortfolioProject } from '@/content/portfolioTypes';
 import { ButtonLink, Chip, Divider, Panel } from '@/ui';
 import styles from './ProjectDossierView.module.css';
@@ -24,7 +25,7 @@ interface TocItem {
 }
 
 export function ProjectDossierView({
-  project,
+  project: projectProp,
   regionName,
   prevProject,
   nextProject,
@@ -32,6 +33,7 @@ export function ProjectDossierView({
   onClose,
   insideDialog = false,
 }: ProjectDossierViewProps) {
+  const project = useMemo(() => mergeProjectBodies(projectProp), [projectProp]);
   const stackGroups = useMemo(() => {
     const grouped = new Map<string, string[]>();
     for (const item of project.stack) {
@@ -56,7 +58,9 @@ export function ProjectDossierView({
     if (project.architecture?.diagram || project.sections.architecture) {
       list.push({ id: 'architecture', label: 'Technical Architecture' });
     }
-    list.push({ id: 'stack', label: 'Technologies & Tools' });
+    if (stackGroups.length > 0) {
+      list.push({ id: 'stack', label: 'Technologies & Tools' });
+    }
     if (project.sections.methodology) {
       list.push({ id: 'methodology', label: 'Methodology' });
     }
@@ -115,7 +119,9 @@ export function ProjectDossierView({
 
               <HeadingTag className={styles.title}>{project.title}</HeadingTag>
               {project.role && <p className={styles.role}>{project.role}</p>}
-              <p className={styles.summary}>{project.summary}</p>
+              {project.summary && (
+                <p className={styles.summary}>{project.summary}</p>
+              )}
 
               <div className={styles.actionBar}>
                 {project.links.repo && (
@@ -225,25 +231,27 @@ export function ProjectDossierView({
           )}
 
           {/* 9. Key Technologies & Tools */}
-          <section id="dossier-stack" className={styles.section}>
-            <Panel surface="basalt">
-              <h2 className={styles.sectionHeading}>
-                Key Technologies &amp; Tools
-              </h2>
-              <div className={styles.stackGroups}>
-                {stackGroups.map(([group, items]) => (
-                  <div key={group} className={styles.stackGroup}>
-                    <h3 className={styles.groupHeading}>{group}</h3>
-                    <div className={styles.chipRow}>
-                      {items.map((tech) => (
-                        <Chip key={tech}>{tech}</Chip>
-                      ))}
+          {stackGroups.length > 0 && (
+            <section id="dossier-stack" className={styles.section}>
+              <Panel surface="basalt">
+                <h2 className={styles.sectionHeading}>
+                  Key Technologies &amp; Tools
+                </h2>
+                <div className={styles.stackGroups}>
+                  {stackGroups.map(([group, items]) => (
+                    <div key={group} className={styles.stackGroup}>
+                      <h3 className={styles.groupHeading}>{group}</h3>
+                      <div className={styles.chipRow}>
+                        {items.map((tech) => (
+                          <Chip key={tech}>{tech}</Chip>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </Panel>
-          </section>
+                  ))}
+                </div>
+              </Panel>
+            </section>
+          )}
 
           {/* 10. Methodology */}
           {project.sections.methodology && (
