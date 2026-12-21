@@ -1,0 +1,127 @@
+.markdown {
+  display: grid;
+  gap: var(--space-4);
+  line-height: 1.75;
+}
+
+.markdown > :first-child {
+  margin-top: 0;
+}
+
+.markdown > :last-child {
+  margin-bottom: 0;
+}
+
+.markdown h2 {
+  margin-top: var(--space-6);
+  margin-bottom: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--c-border-gold);
+  scroll-margin-top: calc(var(--wayfinder-height) + var(--space-6));
+}
+
+.markdown h3 {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-1);
+  scroll-margin-top: calc(var(--wayfinder-height) + var(--space-6));
+}
+
+.markdown p {
+  margin: 0;
+}
+
+.markdown ul,
+.markdown ol {
+  margin: 0;
+  padding-left: var(--space-6);
+  display: grid;
+  gap: var(--space-2);
+}
+
+.markdown blockquote {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-left: 3px solid var(--c-gold);
+  background: rgb(201 162 75 / 8%);
+  font-family: var(--font-accent);
+  font-size: 1.08em;
+}
+
+.markdown code {
+  padding: 0.12em 0.35em;
+  border-radius: 2px;
+  font-size: 0.9em;
+}
+
+.onBasalt code {
+  background-color: var(--c-obsidian);
+  border: 1px solid var(--c-iron);
+  color: var(--c-vellum);
+}
+
+.onParchment {
+  color: var(--c-ink);
+}
+
+.onParchment a {
+  color: #6b1d1f;
+  font-weight: 600;
+}
+
+.onParchment code {
+  background-color: rgb(42 33 24 / 10%);
+  border: 1px solid rgb(42 33 24 / 22%);
+  color: var(--c-ink);
+}
+
+.pre {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  background-color: var(--c-obsidian);
+  color: var(--c-vellum);
+  border: 1px solid var(--c-iron);
+}
+
+.pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-mono);
+}
+
+.onParchment .pre {
+  background-color: #1c1713;
+  color: var(--c-vellum);
+  border-color: var(--c-bronze);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-small);
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--c-iron);
+}
+
+.table th {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-bottom-color: var(--c-gold);
+}
+
+.externalLink {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

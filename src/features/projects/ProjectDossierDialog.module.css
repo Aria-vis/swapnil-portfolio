@@ -1,0 +1,44 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  top: var(--wayfinder-height);
+  z-index: 820;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: rgb(11 10 9 / 84%);
+  backdrop-filter: blur(4px);
+}
+
+.sheet {
+  width: min(100%, var(--width-dossier));
+  max-height: calc(100dvh - var(--wayfinder-height) - var(--space-8));
+  background-color: var(--c-obsidian);
+  border: 1px solid var(--c-border-gold);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  overflow: hidden;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-6);
+  background-color: var(--c-basalt);
+  border-bottom: 1px solid var(--c-border-gold);
+}
+
+.topbarLabel {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.scrollBody {
+  overflow-y: auto;
+  padding: var(--space-6);
+}

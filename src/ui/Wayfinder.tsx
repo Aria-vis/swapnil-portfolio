@@ -15,6 +15,7 @@ export interface WayfinderProps {
   readonly resumeIsExternal?: boolean;
   readonly onOpenSettings: () => void;
   readonly onOpenHelp: () => void;
+  readonly onOpenSearch?: () => void;
   readonly onHoverRoute?: (route: string) => void;
   readonly hidden?: boolean;
 }
@@ -32,6 +33,7 @@ export function Wayfinder({
   resumeIsExternal = false,
   onOpenSettings,
   onOpenHelp,
+  onOpenSearch,
   onHoverRoute,
   hidden = false,
 }: WayfinderProps) {
@@ -158,6 +160,17 @@ export function Wayfinder({
               )}
             </Tooltip>
 
+            {onOpenSearch && (
+              <Button
+                variant="ghost"
+                iconLeft="search"
+                iconOnly
+                aria-label="Search portfolio (Ctrl+K)"
+                className={styles.desktopOnlyControl}
+                onClick={onOpenSearch}
+              />
+            )}
+
             <Button
               variant="ghost"
               iconLeft="help"
@@ -244,6 +257,18 @@ export function Wayfinder({
             </ul>
 
             <div className={styles.mobileActions}>
+              {onOpenSearch && (
+                <Button
+                  variant="secondary"
+                  iconLeft="search"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenSearch();
+                  }}
+                >
+                  Search
+                </Button>
+              )}
               {githubUrl && (
                 <ButtonLink
                   external

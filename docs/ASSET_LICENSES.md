@@ -18,3 +18,23 @@ Every third-party font, texture, model, and open-source library asset used in pr
 | Sigil of Ariavis (4 SVG forms + favicon)   | All rights reserved (Swapnil Arya) | Hand-built geometric SVG paths   | 2026-12-21   | `src/ui/sigil/`, `public/favicon.svg` | Centered `GAME OF ARIAVIS` plaque + gate "A", 8-point star, wing-blades, dial  |
 | 24px Engraved Icon Set                     | All rights reserved (Swapnil Arya) | Hand-built SVG strokes (`1.5px`) | 2026-12-21   | `src/ui/Icon.tsx`                     | Custom location shield glyphs & UI controls                                    |
 | Phase 3 3D Extruded Crest, Rings & Shaders | All rights reserved (Swapnil Arya) | Procedural WebGL geometry & GLSL | 2026-12-21   | `src/three/intro/`                    | Extruded SVG layers, astrolabe rings, sunburst god-rays, hammered metal canvas |
+| Static Dawn & Map Posters + Raven Glyph    | All rights reserved (Swapnil Arya) | Deterministic SVG builders       | 2026-12-21   | `public/posters/`, `ContactPage.tsx`  | Zero-external-dependency Realm poster fallback and dispatch animation glyph    |
+
+## Open-Source Content & Build Libraries
+
+| Package                                 | Licence                            | Version                    | Purpose                                              |
+| --------------------------------------- | ---------------------------------- | -------------------------- | ---------------------------------------------------- |
+| `react-markdown` & `remark-gfm`         | MIT                                | `10.1.0`                   | Lazy Markdown & GFM table/code rendering             |
+| `minisearch`                            | MIT                                | `7.2.0`                    | Build/client full-text search & Council Search       |
+| `nodemailer`                            | MIT-0                              | `10.6.10`                  | Vercel Serverless `/api/contact` SMTP mail transport |
+| `sharp` (dev/build only)                | Apache-2.0                         | `0.35.6`                   | Build-time WebP/AVIF resizing & image metadata       |
+| Static Dawn & Map Posters + Raven Glyph | All rights reserved (Swapnil Arya) | Deterministic SVG builders | 2026-12-21                                           | `public/posters/`, `ContactPage.tsx` | Zero-external-dependency Realm poster fallback and dispatch animation glyph |
+
+## Open-Source Content & Build Libraries
+
+| Package                         | Licence    | Version   | Purpose                                              |
+| ------------------------------- | ---------- | --------- | ---------------------------------------------------- |
+| `react-markdown` & `remark-gfm` | MIT        | `10.1.0`  | Lazy Markdown & GFM table/code rendering             |
+| `minisearch`                    | MIT        | `7.2.0`   | Build/client full-text search & Council Search       |
+| `nodemailer`                    | MIT-0      | `10.6.10` | Vercel Serverless `/api/contact` SMTP mail transport |
+| `sharp` (dev/build only)        | Apache-2.0 | `0.35.6`  | Build-time WebP/AVIF resizing & image metadata       |

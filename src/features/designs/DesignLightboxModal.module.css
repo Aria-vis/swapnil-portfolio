@@ -1,0 +1,70 @@
+.zoomBar {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.zoomReadout {
+  min-width: 48px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: var(--text-small);
+  color: var(--c-gold);
+}
+
+.viewport {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+}
+
+.zoomImg {
+  max-width: 100%;
+  max-height: calc(100vh - 150px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 90ms ease-out;
+}
+
+.sidebar {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.chips,
+.linkActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.description {
+  margin: 0;
+  color: var(--c-bone);
+}
+
+.metaHeading {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.context {
+  margin: 0;
+  color: var(--c-text-muted);
+  font-size: var(--text-small);
+}
+
+.dims {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--c-text-muted);
+}

@@ -15,6 +15,10 @@ const LazyWorldCanvasHost = lazy(async () => {
   return { default: mod.WorldCanvasHost };
 });
 
+const LazyCouncilSearchDialog = lazy(
+  () => import('@/features/search/CouncilSearchDialog'),
+);
+
 export function ClassicLayout() {
   const { pathname } = useLocation();
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -25,6 +29,9 @@ export function ClassicLayout() {
   const setSelectedLandmark = useWorldStore((s) => s.setSelectedLandmark);
   const openPrimary = useOverlayStore((s) => s.openPrimary);
   const closePrimary = useOverlayStore((s) => s.closePrimary);
+  const utilityOverlay = useOverlayStore((s) => s.utility);
+  const openUtility = useOverlayStore((s) => s.openUtility);
+  const closeUtility = useOverlayStore((s) => s.closeUtility);
 
   const mapped = mapPathnameToWorld(pathname);
 
@@ -55,6 +62,15 @@ export function ClassicLayout() {
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        if (utilityOverlay === 'search') {
+          closeUtility();
+        } else {
+          openUtility('search');
+        }
+        return;
+      }
       if (
         event.target instanceof HTMLInputElement ||
         event.target instanceof HTMLTextAreaElement ||
@@ -69,7 +85,7 @@ export function ClassicLayout() {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [closeUtility, openUtility, utilityOverlay]);
 
   const handleHoverRoute = useCallback(
     (route: string) => {
@@ -104,6 +120,7 @@ export function ClassicLayout() {
         onHoverRoute={handleHoverRoute}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenHelp={() => setHelpOpen(true)}
+        onOpenSearch={() => openUtility('search')}
       />
 
       <main id="main-content" tabIndex={-1} className={styles.main}>
@@ -139,6 +156,11 @@ export function ClassicLayout() {
         onClose={() => setSettingsOpen(false)}
       />
       <HelpDialog isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
+      {utilityOverlay === 'search' && (
+        <Suspense fallback={null}>
+          <LazyCouncilSearchDialog isOpen onClose={closeUtility} />
+        </Suspense>
+      )}
     </div>
   );
 }

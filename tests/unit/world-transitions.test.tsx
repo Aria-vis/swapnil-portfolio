@@ -99,7 +99,7 @@ describe('WorldView section switching & door curtain lifecycle', () => {
       await act(async () => {
         vi.advanceTimersByTime(1000);
       });
-      expect(screen.getByText(expectedText)).toBeInTheDocument();
+      expect(screen.getAllByText(expectedText).length).toBeGreaterThan(0);
       // Curtain element with opacity > 0 MUST NOT remain in DOM once settled!
       const curtains = container.querySelectorAll('[class*="curtain"]');
       expect(curtains.length).toBe(0);
@@ -110,6 +110,9 @@ describe('WorldView section switching & door curtain lifecycle', () => {
     await navigateAndSettle('/about', /Tower of Chronicles/i);
     await navigateAndSettle('/contact', /The Rookery Chamber/i);
     await navigateAndSettle('/', /Swapnil Arya/i);
+    expect(
+      screen.getByRole('heading', { name: /swapnil arya/i }),
+    ).toBeInTheDocument();
   });
 
   it('replays intro cleanly from hero and Compass without staying stuck in world mode', async () => {

@@ -1,0 +1,203 @@
+.page {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.heroBand {
+  background: radial-gradient(
+    ellipse at 65% 25%,
+    rgb(232 176 74 / 10%) 0%,
+    transparent 65%
+  );
+}
+
+.heroPanel {
+  padding: var(--space-6);
+}
+
+.heroGrid {
+  display: grid;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .heroGrid {
+    grid-template-columns: minmax(0, 1.5fr) auto;
+  }
+}
+
+.crestColumn {
+  display: flex;
+  justify-content: center;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.sectionTitle {
+  margin: 0;
+}
+
+.sectionSub {
+  margin: var(--space-1) 0 0;
+  color: var(--c-text-muted);
+}
+
+.viewAll {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cardsGrid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.twoColGrid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.itemCard {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.cardTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.metaTag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.cardTitle {
+  margin: 0;
+  font-size: var(--text-h3);
+}
+
+.cardLink {
+  color: var(--c-bone);
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  color: var(--c-amber);
+  text-decoration: underline;
+}
+
+.cardSummary {
+  margin: 0;
+  color: var(--c-text-muted);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.strengthGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.strengthItem {
+  padding: var(--space-3);
+  border: 1px solid var(--c-iron);
+  background-color: var(--c-obsidian);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.strengthName {
+  font-family: var(--font-display);
+  color: var(--c-bone);
+}
+
+.strengthEvidence {
+  font-size: var(--text-small);
+  color: var(--c-gold);
+}
+
+.storySnippet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+}
+
+.portrait {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border: 1px solid var(--c-gold);
+}
+
+.storyText {
+  margin: 0;
+  max-width: var(--measure-reading);
+}
+
+.designCard {
+  display: grid;
+  gap: var(--space-3);
+  overflow: hidden;
+}
+
+.designThumbWrap {
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: var(--c-obsidian);
+}
+
+.designThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.designBody {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.contactStrip {
+  margin-top: var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

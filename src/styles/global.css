@@ -103,3 +103,24 @@ samp {
 .skip-link:focus {
   top: var(--space-4);
 }
+
+@media print {
+  header,
+  footer,
+  aside,
+  nav,
+  button {
+    display: none !important;
+  }
+
+  body,
+  html {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+
+  a {
+    color: #111111 !important;
+    text-decoration: underline;
+  }
+}

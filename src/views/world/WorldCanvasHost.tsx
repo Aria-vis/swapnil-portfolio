@@ -10,20 +10,23 @@ import {
   type ErrorInfo,
   type ReactNode,
 } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 import { Canvas, type RootState } from '@react-three/fiber';
 import * as THREE from 'three';
 import manifest from '@/content/generated/manifest.json';
+import { getPortfolioData } from '@/content/portfolioData';
 import {
   buildPlacedWorldProjects,
   type WorldProjectEntry,
 } from '@/content/devWorldFixtures';
 import {
+  type AboutChapter,
   CAMERA_CONFIG,
   PERFORMANCE_THRESHOLDS,
   QUALITY_TIERS,
 } from '@/core/config';
 import { clearIntroSeenStorage } from '@/core/introGate';
+import { isAboutChapter } from '@/core/routeToWorld';
 import { readStorage, writeStorage } from '@/core/storage';
 import {
   useOverlayStore,
@@ -32,7 +35,8 @@ import {
   useViewStore,
   useWorldStore,
 } from '@/core/stores';
-import { Button, ButtonLink, Chip, Compass, Divider, Panel } from '@/ui';
+import { HeroContent } from '@/features/home/HeroContent';
+import { Button, Chip, Compass, Divider, Panel } from '@/ui';
 import { CameraRig } from '@/world/engine/CameraRig';
 import {
   DebugHudOverlay,
@@ -73,6 +77,17 @@ const LazyTowerShell = lazy(
 const LazyRookeryShell = lazy(
   () => import('@/world/scenes/interiors/RookeryShell'),
 );
+
+const LazyWritingPage = lazy(() => import('@/features/writing/WritingPage'));
+const LazyWritingReadingDialog = lazy(
+  () => import('@/features/writing/WritingReadingDialog'),
+);
+const LazyDesignsPage = lazy(() => import('@/features/designs/DesignsPage'));
+const LazyDesignLightboxModal = lazy(
+  () => import('@/features/designs/DesignLightboxModal'),
+);
+const LazyAboutPage = lazy(() => import('@/features/about/AboutPage'));
+const LazyContactPage = lazy(() => import('@/features/contact/ContactPage'));
 
 interface WorldErrorBoundaryProps {
   readonly onSwitchClassic: () => void;
@@ -170,6 +185,7 @@ const CHAMBER_LABELS: Record<
 };
 
 export function WorldCanvasHost() {
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const toggleView = useViewStore((s) => s.toggleView);
   const setViewMode = useViewStore((s) => s.setMode);
@@ -179,6 +195,7 @@ export function WorldCanvasHost() {
     (s) => s.dismissClassicSuggestion,
   );
 
+  const primaryOverlay = useOverlayStore((s) => s.primary);
   const location = useWorldStore((s) => s.location);
   const selectedLandmarkSlug = useWorldStore((s) => s.selectedLandmarkSlug);
   const focusedLandmarkSlug = useWorldStore((s) => s.focusedLandmarkSlug);
@@ -189,6 +206,10 @@ export function WorldCanvasHost() {
   const transitions = usePrefsStore((s) => s.transitions);
   const reduceMotion = usePrefsStore((s) => s.reduceMotion);
 
+  const [chamberPanelOpen, setChamberPanelOpen] = useState(true);
+  const [hoveredInteriorLabel, setHoveredInteriorLabel] = useState<
+    string | null
+  >(null);
   const [overrideVantage, setOverrideVantage] = useState<CameraVantage | null>(
     null,
   );
@@ -216,6 +237,8 @@ export function WorldCanvasHost() {
   const lensDomRefs = useRef<Map<string, HTMLElement>>(new Map());
   const prevLocationRef = useRef(location);
   const activeInteriorRef = useRef<InteriorKind | null>(activeInterior);
+
+  const portfolioData = useMemo(() => getPortfolioData(), []);
 
   const projects = useMemo(() => {
     const rawProjects = manifest.projects as Array<{
@@ -480,13 +503,44 @@ export function WorldCanvasHost() {
       ? Math.min(window.devicePixelRatio || 1, tierCfg.dprCap)
       : 1;
 
+  const activeAboutChapter: AboutChapter = useMemo(() => {
+    const segs = pathname.split('/').filter(Boolean);
+    if (segs[0] === 'about' && segs[1] && isAboutChapter(segs[1])) {
+      return segs[1];
+    }
+    return 'story';
+  }, [pathname]);
+
+  const activeArticle = useMemo(() => {
+    if (primaryOverlay?.type !== 'reading') {
+      return null;
+    }
+    return (
+      portfolioData.writing.find((w) => w.slug === primaryOverlay.slug) ?? null
+    );
+  }, [portfolioData.writing, primaryOverlay]);
+
+  const activeDesignIndex = useMemo(() => {
+    if (primaryOverlay?.type !== 'lightbox') {
+      return -1;
+    }
+    return portfolioData.designs.findIndex(
+      (d) => d.slug === primaryOverlay.slug,
+    );
+  }, [portfolioData.designs, primaryOverlay]);
+
+  const activeDesign =
+    activeDesignIndex >= 0
+      ? (portfolioData.designs[activeDesignIndex] ?? null)
+      : null;
+
   const combinedCurtain = Math.max(fadeOpacity, doorMaskOpacity);
   const chamberMeta = activeInterior ? CHAMBER_LABELS[activeInterior] : null;
   const activeHintText = hoveredHotspot
     ? `${hoveredHotspot.label} (${hoveredHotspot.fantasy})`
     : hoveredLandmark
       ? `${hoveredLandmark.title} — ${hoveredLandmark.summary}`
-      : null;
+      : hoveredInteriorLabel;
 
   return (
     <WorldErrorBoundary onSwitchClassic={toggleView}>
@@ -538,11 +592,32 @@ export function WorldCanvasHost() {
             />
 
             <Suspense fallback={null}>
-              {activeInterior === 'archive' && <LazyArchiveShell tier={tier} />}
-              {activeInterior === 'banner-hall' && (
-                <LazyBannerHallShell tier={tier} />
+              {activeInterior === 'archive' && (
+                <LazyArchiveShell
+                  tier={tier}
+                  articles={portfolioData.writing}
+                  onSelectArticle={(slug) => void navigate(`/writing/${slug}`)}
+                  onHoverArticle={setHoveredInteriorLabel}
+                />
               )}
-              {activeInterior === 'tower' && <LazyTowerShell tier={tier} />}
+              {activeInterior === 'banner-hall' && (
+                <LazyBannerHallShell
+                  tier={tier}
+                  designs={portfolioData.designs}
+                  onSelectDesign={(slug) => void navigate(`/designs/${slug}`)}
+                  onHoverDesign={setHoveredInteriorLabel}
+                />
+              )}
+              {activeInterior === 'tower' && (
+                <LazyTowerShell
+                  tier={tier}
+                  activeChapter={activeAboutChapter}
+                  onSelectChapter={(ch) =>
+                    void navigate(ch === 'story' ? '/about' : `/about/${ch}`)
+                  }
+                  onHoverChapter={setHoveredInteriorLabel}
+                />
+              )}
               {activeInterior === 'rookery' && <LazyRookeryShell tier={tier} />}
             </Suspense>
 
@@ -555,39 +630,13 @@ export function WorldCanvasHost() {
           <>
             <div className={styles.heroScrim} aria-hidden="true" />
             <Panel surface="basalt" className={styles.heroCard}>
-              <h1 className={styles.heroName}>Swapnil Arya</h1>
-              <p className={styles.heroSub}>The Realm of Ariavis — Home</p>
-              <p className={styles.heroNote}>
-                Explore the continent of Ariaros by flying directly to any
-                citadel tower, project landmark, or chamber — or switch to
-                Classic View at any time.
-              </p>
-              <div className={styles.row}>
-                <ButtonLink
-                  to="/projects"
-                  variant="primary"
-                  iconRight="arrow-right"
-                >
-                  Explore My Work
-                </ButtonLink>
-                <ButtonLink
-                  to="/about/resume"
-                  variant="secondary"
-                  iconLeft="resume"
-                >
-                  View Resume
-                </ButtonLink>
-                <ButtonLink to="/contact" variant="tertiary">
-                  Contact
-                </ButtonLink>
-                <Button
-                  variant="ghost"
-                  iconLeft="view-mode"
-                  onClick={handleReplayIntro}
-                >
-                  Replay Intro
-                </Button>
-              </div>
+              <HeroContent
+                ownerName={portfolioData.ownerName}
+                hero={portfolioData.hero}
+                hasResume={Boolean(portfolioData.about.resume)}
+                onReplayIntro={handleReplayIntro}
+                variant="world"
+              />
               <Divider />
               <div
                 className={styles.hotspotBar}
@@ -634,64 +683,159 @@ export function WorldCanvasHost() {
           </>
         )}
 
-        {/* Interior Shell Orientation & Rail Controls (Unit 4e) */}
+        {/* Interior Shell Orientation & Synchronized Section Panels (Unit 4e + Phase 5) */}
         {chamberMeta && (
-          <Panel surface="basalt" className={styles.chamberCard}>
-            <h1 style={{ margin: 0, fontSize: 'var(--text-h2)' }}>
-              {chamberMeta.title}
-            </h1>
-            <p
-              style={{
-                margin: 0,
-                color: 'var(--c-gold)',
-                fontFamily: 'var(--font-display)',
-              }}
-            >
-              {chamberMeta.plain}
-            </p>
-            <p
-              style={{
-                margin: 0,
-                fontSize: 'var(--text-small)',
-                color: 'var(--c-text-muted)',
-              }}
-            >
-              {chamberMeta.railHint}
-            </p>
-            <div className={styles.row}>
-              {chamberMeta.hasRail && (
-                <>
-                  <Button
-                    variant="secondary"
-                    iconLeft="arrow-left"
-                    onClick={() => {
-                      sessionRef.current.railProgress = Math.max(
-                        0,
-                        sessionRef.current.railProgress - 0.2,
-                      );
-                    }}
-                  >
-                    Step Back
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    iconRight="arrow-right"
-                    onClick={() => {
-                      sessionRef.current.railProgress = Math.min(
-                        1,
-                        sessionRef.current.railProgress + 0.2,
-                      );
-                    }}
-                  >
-                    Advance Rail
-                  </Button>
-                </>
-              )}
-              <Button variant="primary" onClick={() => void navigate('/')}>
-                Return to Realm
-              </Button>
-            </div>
-          </Panel>
+          <>
+            <Panel surface="basalt" className={styles.chamberCard}>
+              <h2 style={{ margin: 0, fontSize: 'var(--text-h2)' }}>
+                {chamberMeta.title}
+              </h2>
+              <p
+                style={{
+                  margin: 0,
+                  color: 'var(--c-gold)',
+                  fontFamily: 'var(--font-display)',
+                }}
+              >
+                {chamberMeta.plain}
+              </p>
+              <p
+                style={{
+                  margin: 0,
+                  fontSize: 'var(--text-small)',
+                  color: 'var(--c-text-muted)',
+                }}
+              >
+                {chamberMeta.railHint}
+              </p>
+              <div className={styles.row}>
+                {chamberMeta.hasRail && (
+                  <>
+                    <Button
+                      variant="secondary"
+                      iconLeft="arrow-left"
+                      onClick={() => {
+                        sessionRef.current.railProgress = Math.max(
+                          0,
+                          sessionRef.current.railProgress - 0.2,
+                        );
+                      }}
+                    >
+                      Step Back
+                    </Button>
+                    <Button
+                      variant="secondary"
+                      iconRight="arrow-right"
+                      onClick={() => {
+                        sessionRef.current.railProgress = Math.min(
+                          1,
+                          sessionRef.current.railProgress + 0.2,
+                        );
+                      }}
+                    >
+                      Advance Rail
+                    </Button>
+                  </>
+                )}
+                <Button
+                  variant="ghost"
+                  onClick={() => setChamberPanelOpen((open) => !open)}
+                >
+                  {chamberPanelOpen ? 'Inspect 3D Room' : 'Open Section Panel'}
+                </Button>
+                <Button variant="primary" onClick={() => void navigate('/')}>
+                  Return to Realm
+                </Button>
+              </div>
+            </Panel>
+
+            {chamberPanelOpen && (
+              <Panel surface="basalt" className={styles.chamberPanel}>
+                <Suspense
+                  fallback={
+                    <p style={{ margin: 0, color: 'var(--c-text-muted)' }}>
+                      Opening section panel…
+                    </p>
+                  }
+                >
+                  {activeInterior === 'archive' && (
+                    <LazyWritingPage
+                      compact
+                      onSelectArticle={(slug) =>
+                        void navigate(`/writing/${slug}`)
+                      }
+                    />
+                  )}
+                  {activeInterior === 'banner-hall' && (
+                    <LazyDesignsPage
+                      compact
+                      onSelectDesign={(slug) =>
+                        void navigate(`/designs/${slug}`)
+                      }
+                    />
+                  )}
+                  {activeInterior === 'tower' && (
+                    <LazyAboutPage
+                      compact
+                      activeChapterOverride={activeAboutChapter}
+                      onSelectChapter={(ch) =>
+                        void navigate(
+                          ch === 'story' ? '/about' : `/about/${ch}`,
+                        )
+                      }
+                    />
+                  )}
+                  {activeInterior === 'rookery' && <LazyContactPage compact />}
+                </Suspense>
+              </Panel>
+            )}
+
+            {activeInterior === 'archive' && activeArticle && (
+              <Suspense fallback={null}>
+                <LazyWritingReadingDialog
+                  isOpen
+                  article={activeArticle}
+                  onClose={() => void navigate('/writing')}
+                />
+              </Suspense>
+            )}
+
+            {activeInterior === 'banner-hall' && activeDesign && (
+              <Suspense fallback={null}>
+                <LazyDesignLightboxModal
+                  isOpen
+                  design={activeDesign}
+                  onClose={() => void navigate('/designs')}
+                  onPrev={
+                    portfolioData.designs.length > 1
+                      ? () => {
+                          const prev =
+                            portfolioData.designs[
+                              (activeDesignIndex -
+                                1 +
+                                portfolioData.designs.length) %
+                                portfolioData.designs.length
+                            ];
+                          if (prev) void navigate(`/designs/${prev.slug}`);
+                        }
+                      : undefined
+                  }
+                  onNext={
+                    portfolioData.designs.length > 1
+                      ? () => {
+                          const next =
+                            portfolioData.designs[
+                              (activeDesignIndex + 1) %
+                                portfolioData.designs.length
+                            ];
+                          if (next) void navigate(`/designs/${next.slug}`);
+                        }
+                      : undefined
+                  }
+                />
+              </Suspense>
+            )}
+          </>
         )}
 
         {activeHintText && (

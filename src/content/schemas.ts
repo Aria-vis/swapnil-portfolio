@@ -280,6 +280,17 @@ export const siteSchema = z.object({
       )
       .optional(),
   }),
+  contact: z
+    .object({
+      emailParts: z
+        .object({
+          user: z.string().min(1),
+          domain: z.string().min(1),
+          tld: z.string().min(1),
+        })
+        .optional(),
+    })
+    .optional(),
 });
 
 export type RegionData = z.infer<typeof regionSchema>;

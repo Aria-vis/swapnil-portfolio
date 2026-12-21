@@ -1,19 +1,20 @@
 # Project State
 
-- **Active Phase:** Phase 4 — Main World (**complete, ready for Phase 4 verification & checkpoint**)
-- **Active Branch:** `phase-4-world` (branched off updated `main` `6126d1a`)
-- **Live Production URL (Phases 1–3 merged on `main`):** `https://swapnil-portfolio-psi.vercel.app`
+- **Active Phase:** Phase 5 — Portfolio Sections Built; Ready for Real Content Intake (`Section 27`)
+- **Active Branch:** `phase-5-sections` (branched off updated `main` `4203c83` containing merged Phase 4)
+- **Live Production URL (Phases 0–4 merged on `main`):** `https://swapnil-portfolio-psi.vercel.app`
 
 ## Completed Milestones
 
-1. **Phase 0–3 (Merged on `main`):** Repository setup, Vite 8 + React 19 + TypeScript 6 foundation, CSS tokens & self-hosted WOFF2 fonts, centered carved-plaque `GAME OF ARIAVIS` Sigil, UI kit, WCAG 2.2 AA contrast & `axe-core` tests, and lazy R3F 3D sunburst + astrolabe ring opening reveal with 2D/reduced-motion fallbacks.
-2. **Phase 4 (Main World — Units 4a to 4e on `phase-4-world`):**
-   - **Unit 4a (Overworld):** Deterministic terrain (`sampleTerrainHeight`, Crown Tor plateau `y=140`, 5 region biomes, Inkwater Lake, road network ribbon, tier-capped instanced trees & boulders), 6 location atmosphere presets, GLSL Fresnel/ripple/static water, and `?debug` HUD (`window.__ARIAVIS_PERF__`).
-   - **Unit 4b (`CameraRig` & Flight Planner):** Single rig driving `Stationed`, `Orbit`, `Flight` (Catmull-Rom arcs), and `Rail` modes; Brisk/Off crossfades; overlay input arbitration; `Esc`/`Space`/click flight interrupt.
-   - **Unit 4c (Citadel & Exteriors):** Stepped Citadel of Ariavis on Crown Tor, hero terrace balustrade with hotspots, Tower of Chronicles, Archive of Inkwater, Banner Court, and The Rookery.
-   - **Unit 4d (Landmarks & Overlays):** All 10 parametric archetypes (`<= 3,000` Low / `<= 6,000` High tris) with invisible hit proxies, single-loop `CartographersLensOverlay`, `MapHud` + collapsible Project Index + Drawer preview, and collapsible `Compass` widget.
-   - **Unit 4e (Interior Framework):** Lazy single-interior residency (`ArchiveShell`, `BannerHallShell`, `TowerShell`, `RookeryShell`), door/gate curtain masks, zero-Three hover prefetcher, `webglcontextlost` recovery, and verified 20-cycle GPU resource disposal test.
+1. **Phase 0–4 (Merged on `main`):** Foundation, fonts, centered `GAME OF ARIAVIS` Sigil, WCAG 2.2 AA UI kit, lazy R3F 3D intro reveal, deterministic `2400x2400` WebGL continent, Citadel, CameraRig flights/rail, all 10 parametric project archetypes, Cartographer's Lens, MapHud, Compass, and 4 lazy single-resident interior chambers.
+2. **Phase 5 Architecture & Features (Units `5a`–`5f` on `phase-5-sections`):**
+   - **Unit `5a` (Realm / Home Parity):** Shared `HeroContent` + Classic `HomePage` (`Featured Works`, `Technical Strengths`, `About Snippet`, omitted-when-empty Writing/Designs previews, `Contact` strip) synced with World Hero Terrace.
+   - **Unit `5b` (Projects / Map / Dossier):** `ProjectsIndexPage`, Quick-Inspect Drawer `ProjectQuickCard`, and full 14-field lazy `ProjectDossierView` + World View `ProjectDossierDialog` with sticky TOC & Markdown code/architecture rendering.
+   - **Unit `5c` (Writing / Archive / Search):** `CouncilSearchDialog` (`Ctrl+K` / `Cmd+K` MiniSearch across all sections), `WritingPage` search/filter/sort, `ReadingView` (Parchment/Basalt toggle, `S/M/L` typography, `>= 3` heading TOC, scroll progress hairline, print styles), and clickable 3D shelf tomes in `ArchiveShell`.
+   - **Unit `5d` (Designs / Banner Hall / Lightbox):** `sharp` image pipeline (`scripts/build-images.ts`), `getSafeCanvaUrl` `/edit` guard, aspect-preserving `DesignsPage`, zoom/pan `DesignLightboxModal`, and `<= 24` resident texture-capped cloth banners in `BannerHallShell`.
+   - **Unit `5e` (About / Chronicles / Tower):** `AboutPage` 6 chapters with case-insensitive skill-to-project evidence links (zero proficiency bars), >= 3 dated-item `Journey` builder, Resume View + PDF download, and 6 clickable spiral floors in `TowerShell`.
+   - **Unit `5f` (Contact / Rookery / Serverless Relay):** Runtime email obfuscation (`decodeEmailAddress`), accessible validated `ContactPage` form with honeypot + dwell guard, `api/contact.ts` Vercel SMTP relay, static `scripts/capture-posters.ts`, and `docs/CONTENT_GUIDE.md`.
 
 ## Next Action
 
-- **Owner Phase 4 Review:** Test World View navigation across `/`, `/projects` (Orbit + Map HUD + landmark flights), `/writing`, `/designs`, `/about`, and `/contact` locally (`npm run dev`), then approve starting **Phase 5 (Portfolio Sections & Real Content Intake)**.
+- **Section 27 Owner Content Intake:** Collect verified owner details unit-by-unit (`L-07` Identity -> `L-08` Resume -> `L-09` Projects -> `L-11` Writing -> `L-12` Designs -> `L-13` About -> `L-14` Contact), write approved YAML/Markdown under `content/`, verify with `ARIAVIS_REQUIRE_LAUNCH=true npm run content:check`, and deploy live.

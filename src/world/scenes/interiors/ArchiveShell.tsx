@@ -1,14 +1,28 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
+import type { PortfolioWriting } from '@/content/portfolioTypes';
 import { QUALITY_TIERS, type QualityTier } from '@/core/config';
 import { disposeObject3DTree } from '@/world/engine/residencyManager';
 import { InteriorDustMotes } from './InteriorShared';
 
+export interface ArchiveShellProps {
+  readonly tier: QualityTier;
+  readonly articles?: readonly PortfolioWriting[];
+  readonly onSelectArticle?: (slug: string) => void;
+  readonly onHoverArticle?: (title: string | null) => void;
+}
+
 /**
- * Great Reading Hall (Scripts & Scrolls / Archive of Inkwater shell — Section 8.5 & 26.7 Unit 4e).
+ * Great Reading Hall (Scripts & Scrolls / Archive of Inkwater shell — Section 8.5 & 12).
  */
-export function ArchiveShell({ tier }: { readonly tier: QualityTier }) {
+export function ArchiveShell({
+  tier,
+  articles = [],
+  onSelectArticle,
+  onHoverArticle,
+}: ArchiveShellProps) {
   const rootRef = useRef<THREE.Group | null>(null);
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
   useEffect(() => {
     const node = rootRef.current;
@@ -18,6 +32,15 @@ export function ArchiveShell({ tier }: { readonly tier: QualityTier }) {
       }
     };
   }, []);
+
+  useEffect(() => {
+    document.body.style.cursor = hoveredSlug ? 'pointer' : '';
+    return () => {
+      document.body.style.cursor = '';
+    };
+  }, [hoveredSlug]);
+
+  const bayZs = [-30, -15, 0, 15, 30];
 
   return (
     <group ref={rootRef} name="interior-archive">
@@ -52,10 +75,9 @@ export function ArchiveShell({ tier }: { readonly tier: QualityTier }) {
         <meshStandardMaterial color="#231D18" roughness={0.86} />
       </mesh>
 
-      {/* Vaulted stone walls & oak reading bay bays */}
-      {[-30, -15, 0, 15, 30].map((zPos, i) => (
+      {/* Vaulted stone walls & oak reading bays */}
+      {bayZs.map((zPos, i) => (
         <group key={i} position={[0, 0, zPos]}>
-          {/* Left & right oak bookshelf alcoves */}
           <mesh position={[-17, 10, 0]}>
             <boxGeometry args={[3.5, 20, 11]} />
             <meshStandardMaterial color="#3B291B" roughness={0.84} />
@@ -64,7 +86,6 @@ export function ArchiveShell({ tier }: { readonly tier: QualityTier }) {
             <boxGeometry args={[3.5, 20, 11]} />
             <meshStandardMaterial color="#3B291B" roughness={0.84} />
           </mesh>
-          {/* Overhead arched rib beams */}
           <mesh position={[0, 22, 0]}>
             <boxGeometry args={[38, 1.8, 1.8]} />
             <meshStandardMaterial color="#2E2219" roughness={0.88} />
@@ -85,6 +106,48 @@ export function ArchiveShell({ tier }: { readonly tier: QualityTier }) {
           roughness={0.35}
         />
       </mesh>
+
+      {/* Interactive bound scrolls placed along reading alcoves */}
+      {articles.slice(0, 10).map((article, idx) => {
+        const side = idx % 2 === 0 ? -1 : 1;
+        const bayIndex = Math.floor(idx / 2);
+        const zPos = bayZs[bayIndex % bayZs.length] ?? 0;
+        const isHovered = hoveredSlug === article.slug;
+        return (
+          <group
+            key={article.slug}
+            position={[side * 14.8, 7.2, zPos]}
+            onPointerOver={(event) => {
+              event.stopPropagation();
+              setHoveredSlug(article.slug);
+              onHoverArticle?.(article.title);
+            }}
+            onPointerOut={(event) => {
+              event.stopPropagation();
+              setHoveredSlug(null);
+              onHoverArticle?.(null);
+            }}
+            onClick={(event) => {
+              event.stopPropagation();
+              onSelectArticle?.(article.slug);
+            }}
+          >
+            <mesh>
+              <boxGeometry args={[1.4, 3.6, 4.4]} />
+              <meshStandardMaterial
+                color={isHovered ? '#E8B04A' : '#8E1B1F'}
+                emissive={isHovered ? '#C9A24B' : '#3A2116'}
+                emissiveIntensity={isHovered ? 0.65 : 0.2}
+                roughness={0.55}
+              />
+            </mesh>
+            <mesh position={[-side * 0.75, 0, 0]}>
+              <boxGeometry args={[0.16, 3.2, 3.8]} />
+              <meshStandardMaterial color="#E6D9B8" roughness={0.85} />
+            </mesh>
+          </group>
+        );
+      })}
 
       <InteriorDustMotes count={QUALITY_TIERS[tier].interiorParticles} />
     </group>

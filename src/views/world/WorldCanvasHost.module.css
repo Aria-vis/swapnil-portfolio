@@ -99,6 +99,22 @@
   gap: var(--space-3);
 }
 
+.chamberPanel {
+  position: absolute;
+  top: var(--space-4);
+  right: var(--space-6);
+  width: min(560px, 48vw);
+  max-height: calc(100% - var(--space-8) - 120px);
+  overflow-y: auto;
+  z-index: 530;
+}
+
+@media (max-width: 1180px) {
+  .chamberPanel {
+    width: min(480px, 52vw);
+  }
+}
+
 .curtain {
   position: fixed;
   inset: 0;

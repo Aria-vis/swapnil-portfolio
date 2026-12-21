@@ -1,7 +1,13 @@
-import { useMemo, useState } from 'react';
+import { lazy, Suspense, useMemo, useState } from 'react';
+import { getPortfolioData } from '@/content/portfolioData';
 import { type WorldProjectEntry } from '@/content/devWorldFixtures';
+import { ProjectQuickCard } from '@/features/projects/ProjectQuickCard';
 import { Button, Chip, Divider, Drawer } from '@/ui';
 import styles from './MapHud.module.css';
+
+const LazyProjectDossierDialog = lazy(
+  () => import('@/features/projects/ProjectDossierDialog'),
+);
 
 export interface RegionMeta {
   readonly id: string;
@@ -37,6 +43,12 @@ export function MapHud({
   onResetView,
 }: MapHudProps) {
   const [indexOpen, setIndexOpen] = useState(true);
+  const [expandedSlug, setExpandedSlug] = useState<string | null>(null);
+  const portfolio = useMemo(() => getPortfolioData(), []);
+  const regionNameMap = useMemo(
+    () => new Map(regions.map((r) => [r.id, r.name])),
+    [regions],
+  );
 
   const visibleProjects = useMemo(
     () =>
@@ -49,6 +61,54 @@ export function MapHud({
   const activeIndex = selectedProject
     ? visibleProjects.findIndex((p) => p.slug === selectedProject.slug)
     : -1;
+
+  const fullSelectedProject = useMemo(() => {
+    if (!selectedProject) {
+      return null;
+    }
+    const found = portfolio.projects.find(
+      (p) => p.slug === selectedProject.slug,
+    );
+    if (found) {
+      return found;
+    }
+    return {
+      slug: selectedProject.slug,
+      title: selectedProject.title,
+      summary: selectedProject.summary,
+      depth: 'compact' as const,
+      featured: false,
+      rank: selectedProject.rank,
+      stack: selectedProject.stack.map((name) => ({ name, group: 'Stack' })),
+      links: {},
+      contributions: [],
+      results: [],
+      media: [],
+      resources: [],
+      sections: {},
+      world: {
+        region: selectedProject.region,
+        archetype: selectedProject.archetype,
+        accent: selectedProject.accent,
+      },
+      position: selectedProject.position,
+      isFixture: selectedProject.isFixture,
+    };
+  }, [portfolio.projects, selectedProject]);
+
+  const prevWorldProject =
+    visibleProjects.length > 1 && activeIndex >= 0
+      ? visibleProjects[
+          (activeIndex - 1 + visibleProjects.length) % visibleProjects.length
+        ]
+      : undefined;
+  const nextWorldProject =
+    visibleProjects.length > 1 && activeIndex >= 0
+      ? visibleProjects[(activeIndex + 1) % visibleProjects.length]
+      : undefined;
+
+  const dossierIsOpen =
+    selectedProject !== null && expandedSlug === selectedProject.slug;
 
   const handlePrev = () => {
     if (visibleProjects.length === 0 || activeIndex < 0) {
@@ -157,68 +217,66 @@ export function MapHud({
 
       <Drawer
         isOpen={selectedProject !== null}
-        onClose={onBackToMap}
+        onClose={() => {
+          setExpandedSlug(null);
+          onBackToMap();
+        }}
         title={selectedProject?.title ?? ''}
         subtitle={
           selectedProject
-            ? `${selectedProject.archetype} · ${selectedProject.region}`
+            ? `${selectedProject.archetype} · ${
+                regionNameMap.get(selectedProject.region) ??
+                selectedProject.region
+              }`
             : undefined
         }
       >
-        {selectedProject && (
-          <div className={styles.drawerBody}>
-            <p style={{ margin: 0 }}>{selectedProject.summary}</p>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 'var(--space-2)',
-              }}
-            >
-              {selectedProject.stack.map((tech) => (
-                <Chip key={tech}>{tech}</Chip>
-              ))}
-            </div>
-            <Divider />
-            <p
-              style={{
-                margin: 0,
-                fontSize: 'var(--text-small)',
-                color: 'var(--c-text-muted)',
-              }}
-            >
-              {selectedProject.isFixture
-                ? 'Development fixture landmark verifying camera framing and Phase 4 dossier flow. Full project dossiers arrive in Phase 5.'
-                : 'Dossier architecture verified; full owner sections populate in Phase 5.'}
-            </p>
-            <div
-              style={{
-                display: 'flex',
-                flexWrap: 'wrap',
-                gap: 'var(--space-3)',
-              }}
-            >
-              <Button
-                variant="secondary"
-                iconLeft="arrow-left"
-                onClick={handlePrev}
-              >
-                Previous
-              </Button>
-              <Button
-                variant="secondary"
-                iconRight="arrow-right"
-                onClick={handleNext}
-              >
-                Next
-              </Button>
-              <Button variant="primary" onClick={onBackToMap}>
-                Back to Map
-              </Button>
-            </div>
-          </div>
+        {fullSelectedProject && (
+          <ProjectQuickCard
+            project={fullSelectedProject}
+            regionName={regionNameMap.get(fullSelectedProject.world.region)}
+            onOpenDossier={() => setExpandedSlug(fullSelectedProject.slug)}
+            onPrev={handlePrev}
+            onNext={handleNext}
+            onBackToMap={() => {
+              setExpandedSlug(null);
+              onBackToMap();
+            }}
+          />
         )}
       </Drawer>
+
+      {dossierIsOpen && (
+        <Suspense fallback={null}>
+          <LazyProjectDossierDialog
+            isOpen={dossierIsOpen}
+            project={fullSelectedProject}
+            regionName={
+              fullSelectedProject
+                ? regionNameMap.get(fullSelectedProject.world.region)
+                : undefined
+            }
+            prevProject={
+              prevWorldProject
+                ? { slug: prevWorldProject.slug, title: prevWorldProject.title }
+                : undefined
+            }
+            nextProject={
+              nextWorldProject
+                ? { slug: nextWorldProject.slug, title: nextWorldProject.title }
+                : undefined
+            }
+            onSelectProject={(targetSlug) => {
+              const found = projects.find((p) => p.slug === targetSlug);
+              if (found) {
+                setExpandedSlug(found.slug);
+                onSelectProject(found);
+              }
+            }}
+            onClose={() => setExpandedSlug(null)}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

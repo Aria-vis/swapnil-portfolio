@@ -1,0 +1,147 @@
+.wrap {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.progressTrack {
+  position: sticky;
+  top: var(--wayfinder-height);
+  z-index: 40;
+  height: 3px;
+  background-color: var(--c-basalt);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--c-bronze), var(--c-amber));
+  transition: width 80ms linear;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.backLink {
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.controls,
+.controlGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.gridSingle {
+  display: grid;
+  justify-items: center;
+}
+
+.gridWithToc {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .gridWithToc {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+
+  .tocAside {
+    position: sticky;
+    top: calc(var(--wayfinder-height) + var(--space-6));
+  }
+}
+
+.tocTitle {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.tocList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+.tocNested {
+  padding-left: var(--space-3);
+}
+
+.tocLink {
+  font-size: var(--text-small);
+  color: var(--c-bone);
+  text-decoration: none;
+}
+
+.tocLink:hover {
+  color: var(--c-amber);
+  text-decoration: underline;
+}
+
+.sheet {
+  width: min(100%, 760px);
+  padding: var(--space-6);
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    padding: var(--space-8);
+  }
+}
+
+.sizeSm {
+  font-size: 1rem;
+}
+
+.sizeMd {
+  font-size: var(--text-longform);
+}
+
+.sizeLg {
+  font-size: 1.32rem;
+}
+
+.metaRow,
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: var(--space-4) 0 var(--space-2);
+}
+
+.summary {
+  margin: 0;
+  font-size: 1.05em;
+  opacity: 0.88;
+}
+
+.cover {
+  width: 100%;
+  height: auto;
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--c-iron);
+}
+
+.measure {
+  max-width: var(--measure-reading);
+}
