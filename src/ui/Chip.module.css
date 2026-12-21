@@ -1,0 +1,61 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 4px 10px;
+  border: 1px solid var(--c-iron);
+  background-color: var(--c-slate-ash);
+  color: var(--c-bone);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  clip-path: polygon(
+    5px 0,
+    calc(100% - 5px) 0,
+    100% 5px,
+    100% calc(100% - 5px),
+    calc(100% - 5px) 100%,
+    5px 100%,
+    0 calc(100% - 5px),
+    0 5px
+  );
+}
+
+.interactive {
+  min-height: var(--target-min);
+  padding: 8px 14px;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-micro) var(--ease-standard),
+    border-color var(--dur-micro) var(--ease-standard),
+    color var(--dur-micro) var(--ease-standard);
+}
+
+.interactive:hover {
+  border-color: var(--c-gold);
+  color: var(--c-amber);
+}
+
+.active {
+  background-color: var(--c-gold);
+  border-color: var(--c-gold);
+  color: var(--c-ink);
+  font-weight: 600;
+}
+
+.active:hover {
+  background-color: var(--c-amber);
+  color: var(--c-ink);
+}
+
+.onParchment {
+  background-color: var(--c-vellum);
+  border-color: rgb(140 90 43 / 50%);
+  color: var(--c-ink);
+}
+
+.onParchment.active {
+  background-color: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-vellum);
+}

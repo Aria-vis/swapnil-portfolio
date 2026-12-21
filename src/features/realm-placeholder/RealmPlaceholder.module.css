@@ -1,0 +1,59 @@
+.backdrop {
+  position: relative;
+  min-height: calc(100dvh - var(--wayfinder-height) - 96px);
+  display: grid;
+  place-items: center;
+  padding: var(--space-8) var(--space-4);
+  background:
+    radial-gradient(
+      ellipse at 50% 24%,
+      rgb(232 176 74 / 14%) 0%,
+      rgb(140 90 43 / 8%) 34%,
+      var(--c-obsidian) 76%
+    ),
+    var(--c-obsidian);
+}
+
+.card {
+  width: min(100%, 760px);
+  display: grid;
+  gap: var(--space-4);
+}
+
+.headerRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-small);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+}
+
+.title {
+  margin: 0;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--c-text-muted);
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.copy {
+  margin: 0;
+  max-width: var(--measure-reading);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}

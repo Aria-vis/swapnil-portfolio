@@ -122,6 +122,19 @@ export function mapPathnameToWorld(pathname: string): RouteWorldMapping {
     };
   }
 
+  if (
+    import.meta.env.DEV &&
+    section === 'style-guide' &&
+    segments.length === 1
+  ) {
+    return {
+      location: null,
+      overlay: null,
+      title: 'Style Guide (Dev)',
+      plainLabel: 'Style Guide',
+    };
+  }
+
   return {
     location: null,
     overlay: null,

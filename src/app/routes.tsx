@@ -29,6 +29,19 @@ export const appRoutes: RouteObject[] = [
       { path: '/about/:chapter', element: <AboutStub /> },
       { path: '/contact', element: <ContactStub /> },
       { path: '/credits', element: <CreditsStub /> },
+      ...(import.meta.env.DEV
+        ? [
+            {
+              path: '/style-guide',
+              lazy: async () => {
+                const mod =
+                  await import('@/features/style-guide/StyleGuidePage');
+                return { Component: mod.StyleGuidePage };
+              },
+              HydrateFallback: () => <p>Loading style guide…</p>,
+            },
+          ]
+        : []),
       { path: '*', element: <NotFoundStub /> },
     ],
   },

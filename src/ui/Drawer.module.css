@@ -1,0 +1,73 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 940;
+  display: flex;
+  justify-content: flex-end;
+  background-color: var(--c-scrim-drawer);
+  animation: fadeIn var(--dur-panel) var(--ease-standard);
+}
+
+.drawer {
+  width: min(100vw, var(--width-drawer));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--c-basalt);
+  color: var(--c-bone);
+  border-left: 1px solid var(--c-border-gold);
+  animation: slideLeft var(--dur-panel) var(--ease-standard);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-6);
+  border-bottom: 1px solid var(--c-border-subtle);
+}
+
+.title {
+  margin: 0;
+  color: var(--c-gold);
+  font-size: var(--text-h2);
+}
+
+.subtitle {
+  margin: var(--space-1) 0 0;
+  color: var(--c-ash);
+  font-size: var(--text-small);
+}
+
+.body {
+  flex: 1;
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideLeft {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer {
+    animation: fadeIn var(--dur-panel) var(--ease-standard);
+  }
+}

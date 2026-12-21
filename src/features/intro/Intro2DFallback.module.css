@@ -1,0 +1,77 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  background:
+    radial-gradient(
+      circle at 50% 48%,
+      rgb(201 162 75 / 16%) 0%,
+      rgb(26 22 19 / 35%) 42%,
+      var(--c-obsidian) 78%
+    ),
+    var(--c-obsidian);
+  transition: opacity 350ms var(--ease-standard);
+}
+
+.fadingOut {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.center {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  text-align: center;
+  animation: gentleReveal 600ms var(--ease-standard) both;
+}
+
+.sigilWrap {
+  width: min(72vw, 520px);
+  max-height: 62vh;
+  display: grid;
+  place-items: center;
+}
+
+.sigilSvg {
+  width: 100%;
+  height: auto;
+  max-height: 62vh;
+}
+
+.credit {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--c-bone);
+  opacity: 0.82;
+  animation: gentleReveal 400ms var(--ease-standard) 450ms both;
+}
+
+.skipWrap {
+  position: fixed;
+  right: var(--space-6);
+  bottom: var(--space-6);
+  z-index: 1010;
+}
+
+@keyframes gentleReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .center,
+  .credit {
+    animation-duration: 300ms;
+  }
+}

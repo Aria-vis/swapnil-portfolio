@@ -1,0 +1,7 @@
+.panel {
+  padding: var(--space-6);
+}
+
+.compact {
+  padding: var(--space-4);
+}
