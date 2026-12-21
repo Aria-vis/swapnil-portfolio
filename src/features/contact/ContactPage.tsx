@@ -32,7 +32,7 @@ type SubmitState =
   | { kind: 'idle' }
   | { kind: 'submitting' }
   | { kind: 'sent' }
-  | { kind: 'error'; message: string };
+  | { kind: 'error'; message: string; fallbackMailto?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -136,14 +136,26 @@ export function ContactPage({
       });
       const payload = (await response.json().catch(() => ({}))) as {
         ok?: boolean;
+        configured?: boolean;
         error?: string;
       };
       if (!response.ok || !payload.ok) {
+        const isUnconfigured = payload.configured === false;
+        const fallbackMailto =
+          isUnconfigured && revealedEmail
+            ? `mailto:${revealedEmail}?subject=${encodeURIComponent(
+                subject.trim() || `Portfolio inquiry from ${name.trim()}`,
+              )}&body=${encodeURIComponent(
+                `${message.trim()}\n\n— ${name.trim()} (${email.trim()})`,
+              )}`
+            : undefined;
         setSubmitState({
           kind: 'error',
-          message:
-            payload.error ??
-            'The letter could not be dispatched through the relay right now.',
+          message: isUnconfigured
+            ? 'Direct server mail relay is not configured yet — send via your email app below or use Direct Channels.'
+            : (payload.error ??
+              'The letter could not be dispatched through the relay right now.'),
+          fallbackMailto,
         });
         return;
       }
@@ -395,7 +407,20 @@ export function ContactPage({
                 )}
 
                 {submitState.kind === 'error' && (
-                  <p className={styles.errorBanner}>{submitState.message}</p>
+                  <div className={styles.errorBanner}>
+                    <p style={{ margin: 0 }}>{submitState.message}</p>
+                    {submitState.fallbackMailto && (
+                      <div style={{ marginTop: 'var(--space-2)' }}>
+                        <ButtonLink
+                          external
+                          href={submitState.fallbackMailto}
+                          variant="secondary"
+                        >
+                          Send via Email App Instead
+                        </ButtonLink>
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
             </form>
