@@ -69,3 +69,10 @@ Format: **ID, Date, Context, Options considered, Decision, Consequences, Approve
 - **Bundle Architecture:** `IntroCanvasHost` is lazy-loaded via `React.lazy`, and `vite.config.ts` splits `node_modules/three` (`three-core`) and `node_modules/@react-three` (`r3f-vendor`) into separate async chunks so app shell JS stays under `120 kB` gzipped and deep links never load WebGL bundles.
 - **Procedural Environment & Forged Title:** Uses `THREE.PMREMGenerator` from an in-memory warm/cool strip scene (no `.hdr` fetch) and renders the forged inline `"GAME OF ARIAVIS"` title via a high-DPI `Cinzel` canvas mask + custom GLSL lighting sweep on the center-crossed carved plaque (zero ~400 KB runtime typeface JSON).
 - **WCAG 2.3.1 Safety:** Peak golden light surge uses monotonic `smoothstep` easing over `>= 0.90 s` into pale gold `#F6E7B4` (`<= 0.92` opacity) before crossfading into `RealmPlaceholder`.
+
+## D-28: Phase 4 World Architecture, Single-Interior Residency & Bundle Split (2026-12-21)
+
+- **Deterministic Overworld:** Seeded terrain height-field (`WORLD_CONFIG.seed`), biome vertex colours with simple baked AO, draped road spline ribbon, and Poisson/stratified instanced conifers + boulders built in `src/world/generators/terrain.ts`.
+- **CameraRig & Travel:** Unified 4-mode rig (`Stationed`, `Orbit`, `Flight`, `Rail`) with overlay input arbitration, first-visit Cinematic spline flights vs Brisk repeat crossfades, and saved Map orbit pose restoration on landmark exit.
+- **10 Parametric Landmark Archetypes:** Seeded modular geometry builders (`src/world/generators/landmarkBuilders.ts`) staying under `3,000` (Low LOD) / `6,000` (High) triangles with simplified invisible cylinder hit proxies and a single-loop DOM `CartographersLensOverlay`.
+- **Single-Interior Residency & Chunk Isolation:** Wayfinder hover prefetch runs from zero-`three` `src/world/engine/interiorPrefetch.ts` so `index-*.js` app shell stays under `120 kB` gzipped (`WorldCanvasHost` and the 4 interior shells load strictly on demand and dispose all GPU resources via `disposeObject3DTree`).

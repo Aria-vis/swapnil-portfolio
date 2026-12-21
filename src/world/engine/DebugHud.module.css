@@ -1,0 +1,30 @@
+.hud {
+  position: fixed;
+  top: calc(var(--wayfinder-height) + var(--space-3));
+  right: var(--space-4);
+  z-index: 820;
+  min-width: 220px;
+  padding: var(--space-3);
+  border: 1px solid var(--c-border-gold);
+  background: rgb(11 10 9 / 88%);
+  color: var(--c-bone);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0 0 var(--space-2);
+  color: var(--c-gold);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}

@@ -1,0 +1,140 @@
+.stage {
+  position: fixed;
+  inset: 0;
+  top: var(--wayfinder-height);
+  z-index: 1;
+  background-color: var(--c-obsidian);
+  overflow: hidden;
+}
+
+.canvasHost {
+  position: absolute;
+  inset: 0;
+}
+
+.heroScrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgb(11 10 9 / 55%) 0%,
+    rgb(11 10 9 / 34%) 38%,
+    rgb(11 10 9 / 0%) 66%
+  );
+}
+
+.heroCard {
+  position: absolute;
+  left: var(--space-8);
+  bottom: var(--space-8);
+  max-width: min(40vw, 520px);
+  z-index: 520;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.heroName {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  line-height: 1.04;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-bone);
+}
+
+.heroSub {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  color: var(--c-gold);
+}
+
+.heroNote {
+  margin: 0;
+  color: var(--c-text-muted);
+  max-width: 48ch;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.hotspotBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.hotspotTooltip {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--wayfinder-height) + var(--space-4));
+  transform: translateX(-50%);
+  z-index: 700;
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--c-border-gold);
+  background: rgb(26 22 19 / 92%);
+  color: var(--c-bone);
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+}
+
+.chamberCard {
+  position: absolute;
+  left: var(--space-6);
+  bottom: var(--space-6);
+  max-width: min(420px, 88vw);
+  z-index: 540;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 950;
+  background-color: var(--c-obsidian);
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-standard);
+}
+
+.recoveryCard {
+  position: fixed;
+  inset: 0;
+  z-index: 980;
+  display: grid;
+  place-items: center;
+  background: rgb(11 10 9 / 92%);
+  padding: var(--space-6);
+}
+
+.lowFpsBanner {
+  position: fixed;
+  left: 50%;
+  bottom: var(--space-6);
+  transform: translateX(-50%);
+  z-index: 840;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--c-border-gold);
+  background: var(--c-basalt);
+  color: var(--c-bone);
+}
+
+@media (max-width: 1023px) {
+  .heroCard {
+    max-width: 90vw;
+    left: var(--space-4);
+    right: var(--space-4);
+    bottom: var(--space-4);
+  }
+}

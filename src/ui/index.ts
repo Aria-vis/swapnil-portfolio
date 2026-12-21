@@ -2,6 +2,8 @@ export { Button, ButtonLink } from './Button';
 export type { ButtonLinkProps, ButtonProps, ButtonVariant } from './Button';
 export { Chip } from './Chip';
 export type { ChipProps } from './Chip';
+export { Compass } from './Compass';
+export type { CompassProps } from './Compass';
 export { Dialog } from './Dialog';
 export type { DialogProps } from './Dialog';
 export { Divider } from './Divider';
