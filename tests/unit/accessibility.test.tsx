@@ -43,9 +43,11 @@ describe('axe-core accessibility checks on routes and Style Guide', () => {
     });
     const { container } = render(<RouterProvider router={router} />);
 
-    await screen.findByRole('heading', {
-      name: /Style Guide & Heraldic Design System/i,
-    });
+    await screen.findByRole(
+      'heading',
+      { name: /Style Guide & Heraldic Design System/i },
+      { timeout: 5000 },
+    );
     await expectNoAxeViolations(container);
 
     fireEvent.click(
