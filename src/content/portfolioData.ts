@@ -262,7 +262,11 @@ function resolveAbout(rawAbout: RawManifestAbout | undefined): PortfolioAbout {
         }
       : undefined;
 
-  if (!import.meta.env.DEV) {
+  const hasAnyRealAbout = Boolean(
+    realStory || realEducation || realSkills || realExperience || realResume,
+  );
+
+  if (!import.meta.env.DEV || hasAnyRealAbout) {
     return {
       story: realStory,
       education: realEducation,

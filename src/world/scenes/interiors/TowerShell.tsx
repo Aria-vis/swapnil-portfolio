@@ -55,72 +55,98 @@ export function TowerShell({
     };
   }, [hoveredChapter]);
 
-  const steps = Array.from({ length: 24 }, (_, idx) => {
-    const angle = idx * 0.42;
-    const y = 2 + idx * 2.5;
+  const steps = Array.from({ length: 44 }, (_, idx) => {
+    const angle = 0.2 + idx * 0.22;
+    const y = 3 + idx * 1.35;
     return { angle, y };
   });
 
+  const pillars = Array.from(
+    { length: 12 },
+    (_, idx) => (idx / 12) * Math.PI * 2,
+  );
+
   return (
     <group ref={rootRef} name="interior-tower">
-      <color attach="background" args={['#10131C']} />
-      <fogExp2 attach="fog" args={['#10131C', 0.0085]} />
-      <hemisphereLight args={['#8AA2C4', '#4B3C2E', 1.35]} />
+      <color attach="background" args={['#0E121B']} />
+      <fogExp2 attach="fog" args={['#0E121B', 0.006]} />
+      <hemisphereLight args={['#8CA6CC', '#3E3124', 1.25]} />
       <pointLight
         position={[0, 14, 0]}
-        intensity={2.8}
+        intensity={2.4}
         decay={0}
-        distance={65}
+        distance={80}
         color="#E8B04A"
       />
       <pointLight
         position={[0, 36, 0]}
-        intensity={2.4}
+        intensity={2.2}
         decay={0}
-        distance={65}
+        distance={80}
         color="#D4AE5A"
       />
       <pointLight
         position={[0, 58, 0]}
-        intensity={2.6}
+        intensity={2.4}
         decay={0}
-        distance={65}
+        distance={80}
         color="#9CBBE0"
       />
 
       {/* Exterior cylindrical stone tower interior wall */}
-      <mesh position={[0, 36, 0]}>
-        <cylinderGeometry args={[20, 20, 74, 16, 1, true]} />
+      <mesh position={[0, 38, 0]}>
+        <cylinderGeometry args={[30, 30, 82, 24, 1, true]} />
         <meshStandardMaterial
-          color="#38322C"
-          roughness={0.9}
+          color="#242225"
+          roughness={0.92}
           side={THREE.BackSide}
         />
       </mesh>
 
-      {/* Central brass astrolabe spine */}
-      <mesh position={[0, 36, 0]}>
-        <cylinderGeometry args={[1.6, 2.2, 74, 12]} />
-        <meshStandardMaterial
-          color="#C9A24B"
-          metalness={0.78}
-          roughness={0.35}
-        />
-      </mesh>
-
-      {/* Spiral stair treads rising toward Lantern Room */}
-      {steps.map(({ angle, y }, idx) => (
+      {/* Perimeter gothic wall buttress ribs */}
+      {pillars.map((pAngle, i) => (
         <mesh
-          key={idx}
-          position={[Math.cos(angle) * 10, y, Math.sin(angle) * 10]}
-          rotation={[0, -angle, 0]}
+          key={i}
+          position={[Math.cos(pAngle) * 28.6, 38, Math.sin(pAngle) * 28.6]}
         >
-          <boxGeometry args={[8.5, 0.9, 4.5]} />
-          <meshStandardMaterial color="#5A5146" roughness={0.84} />
+          <boxGeometry args={[1.6, 82, 1.6]} />
+          <meshStandardMaterial color="#342E28" roughness={0.88} />
         </mesh>
       ))}
 
-      {/* Interactive Chapter Chambers synced with active floor */}
+      {/* Central slender brass astrolabe spine */}
+      <mesh position={[0, 38, 0]}>
+        <cylinderGeometry args={[1.1, 1.45, 82, 16]} />
+        <meshStandardMaterial
+          color="#C9A24B"
+          metalness={0.8}
+          roughness={0.34}
+        />
+      </mesh>
+
+      {/* Open spiral stair treads + delicate brass balustrade posts */}
+      {steps.map(({ angle, y }, idx) => (
+        <group
+          key={idx}
+          position={[Math.cos(angle) * 8.2, y, Math.sin(angle) * 8.2]}
+          rotation={[0, -angle, 0]}
+        >
+          <mesh>
+            <boxGeometry args={[4.2, 0.48, 2.2]} />
+            <meshStandardMaterial color="#5C5347" roughness={0.82} />
+          </mesh>
+          <mesh position={[1.9, 0.85, 0]}>
+            <cylinderGeometry args={[0.06, 0.06, 1.3, 6]} />
+            <meshStandardMaterial
+              color="#C9A24B"
+              metalness={0.85}
+              roughness={0.35}
+            />
+          </mesh>
+        </group>
+      ))}
+
+      {/* Interactive Chapter Balconies synced with active floor */}
       {chamberPlacements.map(({ chapter, label, y, x, z }) => {
         const isLanded = chapter === resolvedActive;
         const active = isLanded || chapter === hoveredChapter;
@@ -146,15 +172,15 @@ export function TowerShell({
           >
             {isLanded && (
               <pointLight
-                position={[0, 4.5, 0]}
-                intensity={7}
-                distance={30}
+                position={[0, 3.8, 0]}
+                intensity={7.5}
+                distance={36}
                 decay={1.2}
                 color={isLantern ? '#9EC2EA' : '#FFD16E'}
               />
             )}
             <mesh>
-              <cylinderGeometry args={[3.3, 3.7, 1.1, 12]} />
+              <cylinderGeometry args={[2.3, 2.6, 0.72, 16]} />
               <meshStandardMaterial
                 color={active ? '#F0BD59' : isLantern ? '#6D88AB' : '#5E5346'}
                 emissive={
@@ -171,13 +197,13 @@ export function TowerShell({
               />
             </mesh>
             {isLanded && (
-              <mesh position={[0, 0.65, 0]} rotation={[Math.PI / 2, 0, 0]}>
-                <torusGeometry args={[3.5, 0.14, 8, 24]} />
+              <mesh position={[0, 0.46, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[2.45, 0.08, 8, 28]} />
                 <meshBasicMaterial color={isLantern ? '#B3D4F7' : '#FFE084'} />
               </mesh>
             )}
-            <mesh position={[0, 1.6, 0]}>
-              <octahedronGeometry args={[0.92, 0]} />
+            <mesh position={[0, 1.35, 0]}>
+              <octahedronGeometry args={[0.62, 0]} />
               <meshStandardMaterial
                 color="#F6EED8"
                 emissive={

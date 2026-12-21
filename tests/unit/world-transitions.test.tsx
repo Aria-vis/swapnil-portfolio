@@ -115,19 +115,19 @@ describe('WorldView section switching & door curtain lifecycle', () => {
     expect(
       screen.getByRole('region', { name: /Active chamber details/i }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Chamber 1 of 5/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Chamber 1 of \d+/i).length).toBeGreaterThan(0);
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Advance Rail/i }));
       await Promise.resolve();
     });
-    expect(screen.getByText(/Chamber 2 of 5/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Chamber 2 of \d+/i).length).toBeGreaterThan(0);
 
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Step Back/i }));
       await Promise.resolve();
     });
-    expect(screen.getByText(/Chamber 1 of 5/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Chamber 1 of \d+/i).length).toBeGreaterThan(0);
 
     await navigateAndSettle('/contact', /The Rookery Chamber/i);
     expect(

@@ -92,10 +92,24 @@
   position: absolute;
   left: var(--space-4);
   bottom: var(--space-4);
-  width: min(320px, 28vw);
+  width: min(300px, 26vw);
   z-index: 540;
   display: grid;
   gap: var(--space-2);
+}
+
+.chamberTower {
+  position: absolute;
+  top: 50%;
+  left: 52%;
+  transform: translate(-50%, -50%);
+  width: min(600px, 48vw);
+  max-height: calc(100% - var(--space-8));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  z-index: 530;
+  background: rgb(16 14 12 / 80%);
+  backdrop-filter: blur(8px);
 }
 
 .chamberCenter {

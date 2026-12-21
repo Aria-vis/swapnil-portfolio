@@ -781,17 +781,17 @@ export function WorldCanvasHost() {
                   ? `Chamber ${activeChamberIndex + 1} of ${availableAboutChapters.length} · ${TOWER_CHAMBER_META[activeAboutChapter].title}`
                   : chamberMeta.plain}
               </p>
-              <p
-                style={{
-                  margin: 0,
-                  fontSize: 'var(--text-small)',
-                  color: 'var(--c-text-muted)',
-                }}
-              >
-                {activeInterior === 'tower'
-                  ? 'Step Back or Advance Rail (or scroll wheel) to ascend and light each chamber.'
-                  : chamberMeta.railHint}
-              </p>
+              {activeInterior !== 'tower' && (
+                <p
+                  style={{
+                    margin: 0,
+                    fontSize: 'var(--text-small)',
+                    color: 'var(--c-text-muted)',
+                  }}
+                >
+                  {chamberMeta.railHint}
+                </p>
+              )}
               <div className={styles.row}>
                 {activeInterior === 'tower' && (
                   <>
@@ -861,7 +861,7 @@ export function WorldCanvasHost() {
             {activeInterior === 'tower' && (
               <Panel
                 surface="basalt"
-                className={styles.chamberCenter}
+                className={styles.chamberTower}
                 role="region"
                 aria-label="Active chamber details"
               >

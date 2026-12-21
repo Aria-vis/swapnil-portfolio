@@ -28,7 +28,7 @@ export function getTowerPoseAtProgress(progress: number): {
   y: number;
 } {
   const clamped = Math.max(0, Math.min(1, progress));
-  const angle = 0.55 + clamped * Math.PI * 2.7;
+  const angle = 0.6 + clamped * Math.PI * 2.5;
   const y = 10 + clamped * 44;
   return { angle, y };
 }
@@ -47,8 +47,8 @@ export function buildTowerChamberPlacements(
       label: `Chamber ${index + 1} · ${meta.title}`,
       angle,
       y,
-      x: Math.cos(angle) * 12,
-      z: Math.sin(angle) * 12,
+      x: Math.cos(angle) * 13.8,
+      z: Math.sin(angle) * 13.8,
     };
   });
 }
@@ -58,10 +58,10 @@ export function getTowerCameraPose(progress: number): {
   target: readonly [number, number, number];
 } {
   const { angle, y } = getTowerPoseAtProgress(progress);
-  const camAngle = angle - 0.58;
+  const camAngle = angle - 1.45;
   return {
-    position: [Math.cos(camAngle) * 14.5, y + 3.6, Math.sin(camAngle) * 14.5],
-    target: [Math.cos(angle) * 9.5, y + 1.2, Math.sin(angle) * 9.5],
+    position: [Math.cos(camAngle) * 23.5, y + 3.2, Math.sin(camAngle) * 23.5],
+    target: [Math.cos(angle - 0.5) * 4.5, y - 0.5, Math.sin(angle - 0.5) * 4.5],
   };
 }
 
@@ -75,7 +75,7 @@ export function getInteriorInitialVantage(
 } {
   switch (interior) {
     case 'tower':
-      return { ...getTowerCameraPose(railProgress), fov: 48 };
+      return { ...getTowerCameraPose(railProgress), fov: 56 };
     case 'rookery':
       return {
         position: [0, 7.2, 9.5],
