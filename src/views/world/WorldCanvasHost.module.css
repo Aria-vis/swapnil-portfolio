@@ -16,48 +16,53 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    rgb(11 10 9 / 55%) 0%,
-    rgb(11 10 9 / 34%) 38%,
-    rgb(11 10 9 / 0%) 66%
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgb(11 10 9 / 68%) 0%,
+    rgb(11 10 9 / 44%) 44%,
+    rgb(11 10 9 / 10%) 80%
   );
 }
 
-.heroCard {
+.heroCenter {
   position: absolute;
-  left: var(--space-6);
-  top: var(--space-4);
-  bottom: auto;
-  max-width: min(39vw, 490px);
-  max-height: calc(100% - var(--space-8));
-  overflow-y: auto;
+  left: 50%;
+  top: 48%;
+  transform: translate(-50%, -50%);
+  width: min(740px, 88vw);
   z-index: 520;
   display: grid;
-  gap: var(--space-3);
+  justify-items: center;
+  text-align: center;
+  gap: var(--space-4);
+  pointer-events: none;
 }
 
-.heroName {
+.heroCenterName {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 3.25rem);
+  font-size: clamp(2.25rem, 4.4vw, 4rem);
   line-height: 1.06;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--c-bone);
+  text-shadow: 0 2px 18px rgb(11 10 9 / 92%);
 }
 
-.heroSub {
+.heroCenterCopy {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: var(--text-h3);
-  color: var(--c-gold);
+  max-width: 62ch;
+  color: var(--c-bone);
+  font-size: var(--text-longform);
+  line-height: 1.65;
+  text-shadow: 0 2px 12px rgb(11 10 9 / 90%);
 }
 
-.heroNote {
-  margin: 0;
-  color: var(--c-text-muted);
-  max-width: 48ch;
+.heroCenterChips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
 }
 
 .row {
@@ -65,12 +70,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3);
-}
-
-.hotspotBar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .hotspotTooltip {

@@ -130,7 +130,7 @@ describe('WorldView section switching & door curtain lifecycle', () => {
     render(<RouterProvider router={router} />);
 
     const replayBtns = screen.getAllByRole('button', { name: /Replay Intro/i });
-    expect(replayBtns.length).toBeGreaterThanOrEqual(2);
+    expect(replayBtns.length).toBeGreaterThanOrEqual(1);
     await act(async () => {
       fireEvent.click(replayBtns[0]!);
       await Promise.resolve();

@@ -11,19 +11,15 @@ hero:
   provenance: owner-edited-with-assistance
   headline: AIML Undergrad Student
   valueProposition: >-
-    I build framework-free information retrieval systems, NLP pipelines grounded
-    in neural networks and transformer architectures, and causal ML models
-    backed by rigorous statistical evaluation. I help AI and data teams move
-    past unverified prototypes by shipping reproducible, benchmark-tested
-    systems—from hybrid RAG architectures to uplift models—that prove
-    measurable impact.
+    Building reproducible, framework-free information retrieval systems, hybrid
+    RAG pipelines, and causal ML models backed by statistical evaluation.
   intro: >-
     Artificial Intelligence and Machine Learning undergraduate at Birla
-    Institute of Technology, Mesra, with interests in Deep Learning, NLP,
-    Information Retrieval, and Applied Machine Learning. Experienced in building
-    retrieval benchmarking systems, applying pretrained transformer encoders and
-    cross-encoders, and developing end-to-end ML pipelines with statistical
-    evaluation.
+    Institute of Technology, Mesra, focused on Deep Learning, NLP, neural
+    networks, and transformer architectures. I build framework-free information
+    retrieval and hybrid RAG systems alongside causal uplift models—helping
+    teams move past unverified prototypes by shipping reproducible,
+    statistically evaluated ML systems that prove measurable impact.
   highlights:
     - RAG & Information Retrieval
     - Statistical & Causal Evaluation

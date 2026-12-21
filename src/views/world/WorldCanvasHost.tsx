@@ -35,8 +35,7 @@ import {
   useViewStore,
   useWorldStore,
 } from '@/core/stores';
-import { HeroContent } from '@/features/home/HeroContent';
-import { Button, Chip, Compass, Divider, Panel } from '@/ui';
+import { Button, Chip, Compass, Panel } from '@/ui';
 import { CameraRig } from '@/world/engine/CameraRig';
 import {
   DebugHudOverlay,
@@ -625,38 +624,35 @@ export function WorldCanvasHost() {
           </Canvas>
         </div>
 
-        {/* Realm Hero Terrace Foreground (Section 9.3) */}
+        {/* Centered Realm Hero Foreground */}
         {location === 'realm' && activeInterior === null && (
           <>
             <div className={styles.heroScrim} aria-hidden="true" />
-            <Panel surface="basalt" className={styles.heroCard}>
-              <HeroContent
-                ownerName={portfolioData.ownerName}
-                hero={portfolioData.hero}
-                hasResume={Boolean(portfolioData.about.resume)}
-                onReplayIntro={handleReplayIntro}
-                variant="world"
-              />
-              <Divider />
-              <div
-                className={styles.hotspotBar}
-                role="group"
-                aria-label="In-world landmarks"
-              >
-                <Chip onClick={() => void navigate('/about')}>
-                  Tower of Chronicles (About)
-                </Chip>
-                <Chip onClick={() => void navigate('/contact')}>
-                  The Rookery (Contact)
-                </Chip>
-                <Chip onClick={() => void navigate('/writing')}>
-                  Archive (Writing)
-                </Chip>
-                <Chip onClick={() => void navigate('/designs')}>
-                  Banner Court (Designs)
-                </Chip>
-              </div>
-            </Panel>
+            <section
+              className={styles.heroCenter}
+              aria-label="Portfolio introduction"
+            >
+              <h1 className={styles.heroCenterName}>
+                {portfolioData.ownerName}
+              </h1>
+              {(portfolioData.hero.intro ??
+                portfolioData.hero.valueProposition) && (
+                <p className={styles.heroCenterCopy}>
+                  {portfolioData.hero.intro ??
+                    portfolioData.hero.valueProposition}
+                </p>
+              )}
+              {portfolioData.hero.highlights.length > 0 && (
+                <div
+                  className={styles.heroCenterChips}
+                  aria-label="Core highlights"
+                >
+                  {portfolioData.hero.highlights.slice(0, 6).map((item) => (
+                    <Chip key={item}>{item}</Chip>
+                  ))}
+                </div>
+              )}
+            </section>
           </>
         )}
 
