@@ -3,9 +3,45 @@ ownerName: Swapnil Arya
 repository: swapnil-portfolio
 siteUrl: https://swapnil-portfolio-psi.vercel.app
 tabTitle: Swapnil Arya — Game of Ariavis
-seoDefaultDescription: Personal portfolio of Swapnil Arya.
+seoDefaultDescription: Personal portfolio of Swapnil Arya — AI/ML systems, retrieval benchmarking, NLP, and causal evaluation.
 hero:
-  status: draft
+  status: review
   ownerApproved: false
-  resumeLinked: false
-links: {}
+  provenance: owner-edited-with-assistance
+  headline: AIML Undergrad Student
+  valueProposition: >-
+    I build framework-free information retrieval systems, NLP pipelines grounded
+    in neural networks and transformer architectures, and causal ML models
+    backed by rigorous statistical evaluation. I help AI and data teams move
+    past unverified prototypes by shipping reproducible, benchmark-tested
+    systems—from hybrid RAG architectures to uplift models—that prove
+    measurable impact.
+  intro: >-
+    Artificial Intelligence and Machine Learning undergraduate at Birla
+    Institute of Technology, Mesra, with interests in Deep Learning, NLP,
+    Information Retrieval, and Applied Machine Learning. Experienced in building
+    retrieval benchmarking systems, applying pretrained transformer encoders and
+    cross-encoders, and developing end-to-end ML pipelines with statistical
+    evaluation.
+  highlights:
+    - RAG & Information Retrieval
+    - Statistical & Causal Evaluation
+    - NLP & Deep Learning
+    - Applied Machine Learning
+    - Reproducible ML Engineering
+  resumeLinked: true
+links:
+  github: https://github.com/Aria-vis
+  linkedin: https://www.linkedin.com/in/swapnil-arya-980186219/
+  other:
+    - label: Codeforces
+      url: https://codeforces.com/profile/Ariavis
+    - label: LeetCode
+      url: https://leetcode.com/u/Swapnil_172117
+    - label: CodeChef
+      url: https://www.codechef.com/users/aria_vis
+contact:
+  emailParts:
+    user: swapnilarya123456789
+    domain: gmail
+    tld: com

@@ -238,6 +238,17 @@ export function ContactPage({
                   LinkedIn
                 </ButtonLink>
               )}
+              {data.links.other.map((profile) => (
+                <ButtonLink
+                  key={profile.url}
+                  external
+                  href={profile.url}
+                  variant="secondary"
+                  iconLeft="external-link"
+                >
+                  {profile.label}
+                </ButtonLink>
+              ))}
               {data.about.resume && (
                 <ButtonLink
                   to="/about/resume"

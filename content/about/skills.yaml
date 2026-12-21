@@ -1,0 +1,63 @@
+status: published
+ownerApproved: true
+approvedAt: '2026-12-21'
+provenance: owner-provided
+coreStrengths:
+  - PyTorch
+  - RAG
+  - FAISS
+  - XGBoost
+  - Causal Inference
+  - TypeScript
+categories:
+  - name: Programming Languages
+    skills:
+      - Python
+      - C++
+      - JavaScript
+      - TypeScript
+  - name: ML & Deep Learning
+    skills:
+      - PyTorch
+      - Scikit-learn
+      - XGBoost
+      - Pandas
+      - NumPy
+      - SciPy
+      - Matplotlib
+      - Statsmodels
+  - name: NLP & Information Retrieval
+    skills:
+      - Transformers
+      - Sentence-Transformers
+      - Word Embeddings
+      - TF-IDF
+      - RAG
+      - FAISS
+      - BM25
+      - Cross-Encoder Reranking
+      - Reciprocal Rank Fusion
+  - name: ML Concepts & Evaluation
+    skills:
+      - Neural Networks
+      - Regression
+      - Classification
+      - Clustering
+      - A/B Testing
+      - Causal Inference
+      - Uplift Modeling
+      - Recall@k
+      - MRR
+      - nDCG
+      - Bootstrap Evaluation
+  - name: Tools & Development
+    skills:
+      - Hugging Face
+      - SQLite
+      - Git
+      - GitHub
+      - Docker
+      - Pytest
+      - Ruff
+      - Streamlit
+      - FastAPI

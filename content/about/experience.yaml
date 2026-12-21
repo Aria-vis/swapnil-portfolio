@@ -1,0 +1,34 @@
+status: review
+ownerApproved: false
+provenance: owner-provided
+items:
+  - type: position
+    title: General Secretary
+    organisation: SPIC MACAY, BIT Mesra Chapter
+    start: 'Current Term'
+    bullets:
+      - General Secretary for SPIC MACAY, BIT Mesra Chapter.
+  - type: position
+    title: Joint Treasurer
+    organisation: IET, BIT Mesra Chapter
+    start: 'Current Term'
+    bullets:
+      - Joint Treasurer for IET, BIT Mesra Chapter.
+  - type: position
+    title: Design Head
+    organisation: IEEE, BIT Mesra Chapter
+    start: 'Current Term'
+    bullets:
+      - Design Head for IEEE, BIT Mesra Chapter.
+  - type: achievement
+    title: 'Codeforces Rating 1328 (Pupil)'
+    organisation: Codeforces
+    start: 'Competitive Programming'
+    bullets:
+      - Achieved a peak rating of 1328 (Pupil) on Codeforces competitive programming platform.
+  - type: achievement
+    title: 'INSPIRE Awards – MANAK Recipient'
+    organisation: Department of Science and Technology, Government of India
+    start: '2021'
+    bullets:
+      - Recipient of INSPIRE Awards – MANAK (2021), Department of Science and Technology, Government of India.

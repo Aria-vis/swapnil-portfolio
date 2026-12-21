@@ -5,13 +5,48 @@
     "repository": "swapnil-portfolio",
     "siteUrl": "https://swapnil-portfolio-psi.vercel.app",
     "tabTitle": "Swapnil Arya — Game of Ariavis",
-    "seoDefaultDescription": "Personal portfolio of Swapnil Arya.",
+    "seoDefaultDescription": "Personal portfolio of Swapnil Arya — AI/ML systems, retrieval benchmarking, NLP, and causal evaluation.",
     "hero": {
-      "status": "draft",
+      "status": "review",
       "ownerApproved": false,
-      "resumeLinked": false
+      "provenance": "owner-edited-with-assistance",
+      "headline": "AIML Undergrad Student",
+      "valueProposition": "I build framework-free information retrieval systems, NLP pipelines grounded in neural networks and transformer architectures, and causal ML models backed by rigorous statistical evaluation. I help AI and data teams move past unverified prototypes by shipping reproducible, benchmark-tested systems—from hybrid RAG architectures to uplift models—that prove measurable impact.",
+      "intro": "Artificial Intelligence and Machine Learning undergraduate at Birla Institute of Technology, Mesra, with interests in Deep Learning, NLP, Information Retrieval, and Applied Machine Learning. Experienced in building retrieval benchmarking systems, applying pretrained transformer encoders and cross-encoders, and developing end-to-end ML pipelines with statistical evaluation.",
+      "highlights": [
+        "RAG & Information Retrieval",
+        "Statistical & Causal Evaluation",
+        "NLP & Deep Learning",
+        "Applied Machine Learning",
+        "Reproducible ML Engineering"
+      ],
+      "resumeLinked": true
     },
-    "links": {}
+    "links": {
+      "github": "https://github.com/Aria-vis",
+      "linkedin": "https://www.linkedin.com/in/swapnil-arya-980186219/",
+      "other": [
+        {
+          "label": "Codeforces",
+          "url": "https://codeforces.com/profile/Ariavis"
+        },
+        {
+          "label": "LeetCode",
+          "url": "https://leetcode.com/u/Swapnil_172117"
+        },
+        {
+          "label": "CodeChef",
+          "url": "https://www.codechef.com/users/aria_vis"
+        }
+      ]
+    },
+    "contact": {
+      "emailParts": {
+        "user": "swapnilarya123456789",
+        "domain": "gmail",
+        "tld": "com"
+      }
+    }
   },
   "regions": [
     {
@@ -305,7 +340,168 @@
   "projects": [],
   "writing": [],
   "designs": [],
-  "about": {},
+  "about": {
+    "education": {
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "items": [
+        {
+          "institution": "Birla Institute of Technology, Mesra",
+          "degree": "Bachelor of Technology",
+          "programme": "Artificial Intelligence and Machine Learning",
+          "start": "2024",
+          "end": "2028",
+          "location": "Ranchi, Jharkhand",
+          "grade": "CGPA: 8.57 (up to the fifth semester) | Class XII: 92% (2024) | Class X: 96% (2022)"
+        }
+      ]
+    },
+    "skills": {
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "coreStrengths": [
+        "PyTorch",
+        "RAG",
+        "FAISS",
+        "XGBoost",
+        "Causal Inference",
+        "TypeScript"
+      ],
+      "categories": [
+        {
+          "name": "Programming Languages",
+          "skills": [
+            "Python",
+            "C++",
+            "JavaScript",
+            "TypeScript"
+          ]
+        },
+        {
+          "name": "ML & Deep Learning",
+          "skills": [
+            "PyTorch",
+            "Scikit-learn",
+            "XGBoost",
+            "Pandas",
+            "NumPy",
+            "SciPy",
+            "Matplotlib",
+            "Statsmodels"
+          ]
+        },
+        {
+          "name": "NLP & Information Retrieval",
+          "skills": [
+            "Transformers",
+            "Sentence-Transformers",
+            "Word Embeddings",
+            "TF-IDF",
+            "RAG",
+            "FAISS",
+            "BM25",
+            "Cross-Encoder Reranking",
+            "Reciprocal Rank Fusion"
+          ]
+        },
+        {
+          "name": "ML Concepts & Evaluation",
+          "skills": [
+            "Neural Networks",
+            "Regression",
+            "Classification",
+            "Clustering",
+            "A/B Testing",
+            "Causal Inference",
+            "Uplift Modeling",
+            "Recall@k",
+            "MRR",
+            "nDCG",
+            "Bootstrap Evaluation"
+          ]
+        },
+        {
+          "name": "Tools & Development",
+          "skills": [
+            "Hugging Face",
+            "SQLite",
+            "Git",
+            "GitHub",
+            "Docker",
+            "Pytest",
+            "Ruff",
+            "Streamlit",
+            "FastAPI"
+          ]
+        }
+      ]
+    },
+    "experience": {
+      "status": "review",
+      "ownerApproved": false,
+      "provenance": "owner-provided",
+      "items": [
+        {
+          "type": "position",
+          "title": "General Secretary",
+          "organisation": "SPIC MACAY, BIT Mesra Chapter",
+          "start": "Current Term",
+          "bullets": [
+            "General Secretary for SPIC MACAY, BIT Mesra Chapter."
+          ]
+        },
+        {
+          "type": "position",
+          "title": "Joint Treasurer",
+          "organisation": "IET, BIT Mesra Chapter",
+          "start": "Current Term",
+          "bullets": [
+            "Joint Treasurer for IET, BIT Mesra Chapter."
+          ]
+        },
+        {
+          "type": "position",
+          "title": "Design Head",
+          "organisation": "IEEE, BIT Mesra Chapter",
+          "start": "Current Term",
+          "bullets": [
+            "Design Head for IEEE, BIT Mesra Chapter."
+          ]
+        },
+        {
+          "type": "achievement",
+          "title": "Codeforces Rating 1328 (Pupil)",
+          "organisation": "Codeforces",
+          "start": "Competitive Programming",
+          "bullets": [
+            "Achieved a peak rating of 1328 (Pupil) on Codeforces competitive programming platform."
+          ]
+        },
+        {
+          "type": "achievement",
+          "title": "INSPIRE Awards – MANAK Recipient",
+          "organisation": "Department of Science and Technology, Government of India",
+          "start": "2021",
+          "bullets": [
+            "Recipient of INSPIRE Awards – MANAK (2021), Department of Science and Technology, Government of India."
+          ]
+        }
+      ]
+    },
+    "resume": {
+      "status": "published",
+      "ownerApproved": true,
+      "approvedAt": "2026-12-21",
+      "provenance": "owner-provided",
+      "file": "/Swapnil_Arya_Resume.pdf",
+      "updatedAt": "2026-12-21",
+      "contactDetailsConfirmed": true
+    }
+  },
   "routes": [
     "/",
     "/projects",
