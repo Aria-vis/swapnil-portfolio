@@ -144,11 +144,14 @@ describe('WorldView section switching & door curtain lifecycle', () => {
       screen.getByRole('heading', { name: /swapnil arya/i }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole('button', { name: /Replay Intro/i }),
+    ).toBeInTheDocument();
+    expect(
       screen.queryByRole('complementary', { name: /Ariaros Compass/i }),
     ).toBeNull();
   });
 
-  it('replays intro cleanly from Settings without Compass or getting stuck in world mode', async () => {
+  it('replays intro cleanly from Hero button and Settings without getting stuck in world mode', async () => {
     window.localStorage.setItem(STORAGE_KEYS.introSeen, '1');
     useViewStore.getState().setMode('world');
 
@@ -162,10 +165,28 @@ describe('WorldView section switching & door curtain lifecycle', () => {
           ],
         },
       ],
-      { initialEntries: ['/projects'] },
+      { initialEntries: ['/'] },
     );
 
     render(<RouterProvider router={router} />);
+
+    const heroReplayBtn = screen.getByRole('button', {
+      name: /Replay Intro/i,
+    });
+    await act(async () => {
+      fireEvent.click(heroReplayBtn);
+      await Promise.resolve();
+    });
+
+    expect(window.localStorage.getItem(STORAGE_KEYS.introSeen)).toBeNull();
+    expect(useViewStore.getState().mode).toBe('intro');
+    expect(router.state.location.pathname).toBe('/');
+
+    window.localStorage.setItem(STORAGE_KEYS.introSeen, '1');
+    useViewStore.getState().setMode('world');
+    await act(async () => {
+      await router.navigate('/projects');
+    });
 
     fireEvent.click(screen.getByRole('button', { name: /^Settings$/i }));
     const replayBtn = screen.getByRole('button', {

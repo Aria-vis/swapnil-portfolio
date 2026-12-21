@@ -25,6 +25,7 @@ import {
   PERFORMANCE_THRESHOLDS,
   QUALITY_TIERS,
 } from '@/core/config';
+import { clearIntroSeenStorage } from '@/core/introGate';
 import { isAboutChapter } from '@/core/routeToWorld';
 import { buildJourneyMilestones } from '@/core/skillsEvidence';
 import { readStorage, writeStorage } from '@/core/storage';
@@ -188,6 +189,7 @@ export function WorldCanvasHost() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const toggleView = useViewStore((s) => s.toggleView);
+  const setViewMode = useViewStore((s) => s.setMode);
   const tier = useQualityStore((s) => s.tier);
   const suggestClassic = useQualityStore((s) => s.suggestClassic);
   const dismissClassicSuggestion = useQualityStore(
@@ -362,6 +364,13 @@ export function WorldCanvasHost() {
     setOverrideVantage(null);
     void navigate('/projects');
   }, [navigate]);
+
+  const handleReplayIntro = useCallback(() => {
+    clearIntroSeenStorage();
+    void Promise.resolve(navigate('/')).then(() => {
+      setViewMode('intro');
+    });
+  }, [navigate, setViewMode]);
 
   const handleResetView = useCallback(() => {
     setRegionFilter(null);
@@ -736,6 +745,16 @@ export function WorldCanvasHost() {
                   ))}
                 </div>
               )}
+              <div className={styles.heroCenterActions}>
+                <Button
+                  variant="ghost"
+                  iconLeft="view-mode"
+                  className={styles.heroReplayBtn}
+                  onClick={handleReplayIntro}
+                >
+                  Replay Intro
+                </Button>
+              </div>
             </section>
           </>
         )}
