@@ -139,7 +139,7 @@ export function OverworldScene({
   return (
     <group>
       <AtmosphereRig location={location} tier={tier} />
-      <WaterPlane tier={tier} />
+      <WaterPlane tier={tier} location={location} />
 
       <mesh
         geometry={worldAssets.terrainGeom}

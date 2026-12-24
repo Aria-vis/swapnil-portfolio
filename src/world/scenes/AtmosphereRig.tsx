@@ -112,7 +112,7 @@ export function AtmosphereRig({ location, tier }: AtmosphereRigProps) {
   const tierCfg = QUALITY_TIERS[tier];
 
   const skyResources = useMemo(() => {
-    const geometry = new THREE.SphereGeometry(2800, 24, 16);
+    const geometry = new THREE.SphereGeometry(3650, 24, 16);
     const material = new THREE.ShaderMaterial({
       side: THREE.BackSide,
       depthWrite: false,
@@ -247,6 +247,7 @@ export function AtmosphereRig({ location, tier }: AtmosphereRigProps) {
         ref={skyDomeRef}
         geometry={skyResources.geometry}
         material={skyResources.material}
+        renderOrder={-2}
       />
       <hemisphereLight
         ref={hemiLightRef}
