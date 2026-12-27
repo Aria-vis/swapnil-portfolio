@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { ErrorBoundary } from '@/app/ErrorBoundary';
 import { appRoutes } from '@/app/routes';
@@ -10,6 +10,8 @@ import {
 } from '@/core/introGate';
 import { usePrefsStore, useQualityStore, useViewStore } from '@/core/stores';
 import { IntroExperience } from '@/features/intro/IntroExperience';
+
+const LazyWolfCursor = lazy(() => import('@/components/cursor/WolfCursor'));
 
 const router = createBrowserRouter(appRoutes);
 
@@ -124,6 +126,9 @@ export function App() {
       <div inert={inIntro ? true : undefined}>
         <RouterProvider router={router} />
       </div>
+      <Suspense fallback={null}>
+        <LazyWolfCursor />
+      </Suspense>
     </ErrorBoundary>
   );
 }

@@ -1,0 +1,64 @@
+:global(html.wolf-cursor-active),
+:global(html.wolf-cursor-active) * {
+  cursor: none !important;
+}
+
+:global(html.wolf-cursor-active) input,
+:global(html.wolf-cursor-active) textarea,
+:global(html.wolf-cursor-active) select,
+:global(html.wolf-cursor-active) [contenteditable='true'] {
+  cursor: text !important;
+}
+
+.trailCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.wolfPointer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 44px;
+  height: 44px;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-120px, -120px, 0);
+  transition: opacity 120ms ease-out;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 3px 6px rgb(0 0 0 / 72%));
+}
+
+.wolfVisible {
+  opacity: 1;
+}
+
+.wolfInner {
+  width: 100%;
+  height: 100%;
+  transform-origin: 4px 4px;
+  transition:
+    transform 110ms ease-out,
+    filter 140ms ease-out;
+}
+
+.wolfInteractive .wolfInner {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 6px rgb(244 214 138 / 55%));
+}
+
+.wolfPressed .wolfInner {
+  transform: scale(0.91);
+}
+
+@media print {
+  .trailCanvas,
+  .wolfPointer {
+    display: none !important;
+  }
+}
