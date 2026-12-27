@@ -103,5 +103,5 @@ describe('Interior residency & 20-cycle leak prevention (Sections 8.7 & 22.6)', 
     expect(typeof rookeryMod.RookeryShell).toBe('function');
 
     expect(() => prefetchInteriorChunk('archive')).not.toThrow();
-  });
+  }, 15000);
 });

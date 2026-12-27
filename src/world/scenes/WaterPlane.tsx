@@ -25,7 +25,7 @@ const SEA_THEMES: Record<
     mid: '#184A60',
     shallow: '#2F767B',
     glint: '#F6E2AC',
-    mist: '#20323D',
+    mist: '#696662',
     sunDir: [260, 235, -360],
   },
   map: {
@@ -33,7 +33,7 @@ const SEA_THEMES: Record<
     mid: '#174B61',
     shallow: '#2D757B',
     glint: '#F5DFAA',
-    mist: '#192E3C',
+    mist: '#58758A',
     sunDir: [-480, 560, 420],
   },
   writing: {
@@ -41,7 +41,7 @@ const SEA_THEMES: Record<
     mid: '#1A4E63',
     shallow: '#327A80',
     glint: '#F6E7B4',
-    mist: '#1F3440',
+    mist: '#6E8592',
     sunDir: [-220, 480, 320],
   },
   designs: {
@@ -49,7 +49,7 @@ const SEA_THEMES: Record<
     mid: '#205164',
     shallow: '#37797E',
     glint: '#EDE6D6',
-    mist: '#293944',
+    mist: '#75838B',
     sunDir: [360, 440, 260],
   },
   about: {
@@ -57,7 +57,7 @@ const SEA_THEMES: Record<
     mid: '#143B50',
     shallow: '#27616B',
     glint: '#E8B04A',
-    mist: '#172531',
+    mist: '#5D4F4C',
     sunDir: [-420, 140, -180],
   },
   contact: {
@@ -65,7 +65,7 @@ const SEA_THEMES: Record<
     mid: '#0F2C3F',
     shallow: '#1E4C58',
     glint: '#B8CCE0',
-    mist: '#0D1924',
+    mist: '#1A2B3D',
     sunDir: [-280, 360, -680],
   },
 };
@@ -87,7 +87,7 @@ export function WaterPlane({ tier, location = 'map' }: WaterPlaneProps) {
   );
 
   const waterRes = useMemo(() => {
-    const geometry = new THREE.CircleGeometry(3600, 96);
+    const geometry = new THREE.CircleGeometry(5400, 128);
     geometry.rotateX(-Math.PI / 2);
 
     if (waterMode === 'static' || waterMode === 'none') {
@@ -187,10 +187,10 @@ export function WaterPlane({ tier, location = 'map' }: WaterPlaneProps) {
             waterCol = mix(waterCol, mix(uMid, uGlint, 0.24), fresnel * 0.32);
           }
 
-          // Smooth horizon mist fade while staying opaque against underlying skyDome
+          // Blend far ocean seamlessly into sky horizon without any gap
           float dist = length(p);
-          float horizonMist = smoothstep(1900.0, 3550.0, dist);
-          waterCol = mix(waterCol, uMist, horizonMist * 0.82);
+          float horizonMist = smoothstep(2100.0, 5100.0, dist);
+          waterCol = mix(waterCol, uMist, horizonMist * 0.92);
 
           // Slight coastal translucency right along shallow beach; 100% opaque sea offshore
           float offshoreAlpha = mix(0.86, 1.0, smoothstep(1040.0, 1140.0, islandRadial));

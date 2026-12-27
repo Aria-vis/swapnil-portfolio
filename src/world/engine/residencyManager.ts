@@ -46,6 +46,12 @@ export function disposeObject3DTree(root: THREE.Object3D): {
   materials: number;
   textures: number;
 } {
+  if (
+    !root ||
+    typeof (root as { traverse?: unknown }).traverse !== 'function'
+  ) {
+    return { geometries: 0, materials: 0, textures: 0 };
+  }
   const disposedGeoms = new Set<THREE.BufferGeometry>();
   const disposedMats = new Set<THREE.Material>();
   const disposedTex = new Set<THREE.Texture>();

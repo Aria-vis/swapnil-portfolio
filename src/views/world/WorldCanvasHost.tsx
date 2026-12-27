@@ -643,7 +643,7 @@ export function WorldCanvasHost() {
             camera={{
               fov: CAMERA_CONFIG.heroFov,
               near: 0.8,
-              far: 4500,
+              far: 12000,
             }}
             gl={{
               antialias: tierCfg.msaa,
